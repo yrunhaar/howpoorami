@@ -1,9 +1,10 @@
 /** Prebuild: committed snapshots -> src/generated/*.json (gitignored). Pure and offline. */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { COUNTRIES, COUNTRY_NAMES } from "@family/i18n/countries";
+import { COUNTRIES, getCountryByIso2 } from "@family/i18n/countries";
 import { readProvenance, readSnapshot, type Row } from "@family/data";
 import { CURRENCY_BY_ISO2 } from "./currency";
+import { assertMetadata, widIsOutlier, type MetaEntry } from "./metadata-checks";
 
 const root = process.cwd();
 const out = join(root, "src", "generated");
@@ -63,6 +64,7 @@ const worldPop = [...pop.values()].reduce((s, m) => s + (m.get("population_milli
 const KNOWN: Record<string, true> = Object.fromEntries(COUNTRIES.map((c) => [c.iso2, true as const]));
 const published = [...wealth.keys()].filter((g) => g !== "WO" && g in KNOWN).sort();
 
+const eurostat = latestTable(load("eurostat-income"));
 const metaOut: Record<string, unknown> = {};
 const sharesOut: Record<string, unknown> = {};
 const detailedOut: Record<string, unknown> = {};
@@ -75,14 +77,21 @@ for (const geo of [...published, "WO"]) {
   const iv = (m: string) => get(income, geo, m)?.value ?? NaN;
   const median = usd(wealth, geo, "median");
   const mean = usd(wealth, geo, "mean");
-  const medI = usd(income, geo, "median");
+  const widI = usd(income, geo, "median");
+  // WID income is rejected when it is > 2.5x Eurostat's EUR median (Luxembourg: 148k vs 50k EUR);
+  // Eurostat equivalised disposable median (EUR/yr) is used instead and flagged via incomeBasis.
+  const esRow = geo === "WO" ? undefined : get(eurostat, geo, "median_eur");
+  const widEur = widI != null && esRow ? (widI * (fxByGeo.get("DE")?.get(get(income, geo, "median")?.year ?? 0) ?? NaN)) : NaN;
+  const useEs = esRow != null && Number.isFinite(widEur) && widIsOutlier(widEur, esRow.value);
+  const medI = useEs ? toUsd(geo, esRow.year, esRow.value) : widI;
   if (median == null || mean == null || medI == null) throw new Error(`generate: incomplete data for ${geo}`);
   metaOut[key] = {
-    name: geo === "WO" ? "Global" : (COUNTRY_NAMES[geo]?.en ?? geo),
+    name: geo === "WO" ? "Global" : (getCountryByIso2(geo)?.forms.en.name ?? geo),
     flag: flag(geo),
     currency: CURRENCY_BY_ISO2[geo] ?? "USD",
     population: geo === "WO" ? Math.round(worldPop) : r1(get(pop, geo, "population_millions")?.value ?? NaN),
     medianIncome: Math.round(medI),
+    incomeBasis: useEs ? "eurostat-median" : "wid-p50",
     medianWealthPerAdult: Math.round(median),
     meanWealthPerAdult: Math.round(mean),
     giniWealth: Math.round(wv("gini") * 100) / 100,
@@ -130,6 +139,12 @@ for (const geo of published) {
 // WID writes Kosovo as KS; the family table uses ISO XK.
 const iso2Of = (geo: string): string => (geo === "KS" ? "XK" : geo);
 const pip = latestTable(pipRows);
+{
+  const pipMedians = [...pip.values()].map((m) => (m.get("median_day")?.value ?? NaN) * 365).filter((v) => Number.isFinite(v) && v > 0);
+  const us = metaOut["US"] as MetaEntry | undefined;
+  if (!us || pipMedians.length === 0) throw new Error("generate: cannot bound-check country-metadata (US or PIP missing)");
+  assertMetadata(metaOut as Record<string, MetaEntry>, { usMedian: us.medianIncome, pipFloor: Math.min(...pipMedians), maxEurostatRatio: 2.5 });
+}
 const num = (v: number | null | undefined): number | null => (v == null || !Number.isFinite(v) ? null : v);
 const sharesOf = (t: Table, geo: string, scale = 100) => {
   const g = (m: string) => (get(t, geo, m)?.value ?? NaN) * scale;
