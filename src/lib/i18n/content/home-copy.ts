@@ -15,7 +15,6 @@ export interface HomeCopy {
   readonly poor: readonly string[];
   readonly beliefLink: string;
   readonly sourceLabel: string;
-  readonly otherWays: string;
 }
 
 export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
@@ -40,7 +39,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     ],
     beliefLink: "What we believe",
     sourceLabel: "Source",
-    otherWays: "Other ways to ask",
   },
   es: {
     eyebrow: "INGRESOS Y PATRIMONIO",
@@ -63,7 +61,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     ],
     beliefLink: "En qué creemos",
     sourceLabel: "Fuente",
-    otherWays: "Otras formas de preguntar",
   },
   de: {
     eyebrow: "EINKOMMEN & VERMÖGEN",
@@ -86,7 +83,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     ],
     beliefLink: "Was wir glauben",
     sourceLabel: "Quelle",
-    otherWays: "Andere Wege zu fragen",
   },
   fr: {
     eyebrow: "REVENU ET PATRIMOINE",
@@ -109,7 +105,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     ],
     beliefLink: "Ce que nous croyons",
     sourceLabel: "Source",
-    otherWays: "Autres façons de poser la question",
   },
   "zh-cn": {
     eyebrow: "收入与财富",
@@ -132,7 +127,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     ],
     beliefLink: "我们的信念",
     sourceLabel: "来源",
-    otherWays: "其他提问方式",
   },
   ja: {
     eyebrow: "所得と資産",
@@ -155,7 +149,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     ],
     beliefLink: "私たちの考え",
     sourceLabel: "出典",
-    otherWays: "ほかの尋ね方",
   },
   pt: {
     eyebrow: "RENDA E PATRIMÔNIO",
@@ -178,7 +171,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     ],
     beliefLink: "No que acreditamos",
     sourceLabel: "Fonte",
-    otherWays: "Outras formas de perguntar",
   },
   it: {
     eyebrow: "REDDITO E PATRIMONIO",
@@ -201,6 +193,5 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     ],
     beliefLink: "In cosa crediamo",
     sourceLabel: "Fonte",
-    otherWays: "Altri modi di chiedere",
   },
 };

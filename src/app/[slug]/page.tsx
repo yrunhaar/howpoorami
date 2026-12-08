@@ -8,7 +8,6 @@ import { countryBlocks, homeBlocks } from "@/lib/jsonld-site";
 import { router } from "@/site.config";
 import CountryCrossLinks from "@/components/CountryCrossLinks";
 import HomeClient from "@/components/HomeClient";
-import HomeOtherWays from "@/components/HomeOtherWays";
 import HomeTopics from "@/components/HomeTopics";
 import WealthCountryPage from "@/components/WealthCountryPage";
 import IncomeCountryPage from "@/components/IncomeCountryPage";
@@ -47,7 +46,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
     return (
       <>
         <JsonLd blocks={homeBlocks(route.locale)} />
-        <HomeClient initialLocale={route.locale} topics={<HomeTopics locale={route.locale} />} otherWays={<HomeOtherWays locale={route.locale} />} />
+        <HomeClient initialLocale={route.locale} topics={<HomeTopics locale={route.locale} />} />
       </>
     );
   }
