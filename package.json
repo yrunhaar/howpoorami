@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && tsx --tsconfig tsconfig.json scripts/seo/postbuild.ts && tsx --tsconfig tsconfig.json scripts/seo/audit-html.ts && tsx --tsconfig tsconfig.json scripts/seo/budget.ts",
     "seo:redirects": "tsx --tsconfig tsconfig.json scripts/seo/redirects.ts",
     "prebuild": "node scripts/family-sync.mjs check && pnpm data:verify && pnpm data:generate",
     "data:slo": "tsx --tsconfig tsconfig.json scripts/data/slo.ts",
@@ -15,11 +15,15 @@
     "test:watch": "vitest",
     "data:refresh": "tsx --tsconfig tsconfig.json scripts/data/refresh.ts",
     "data:verify": "tsx --tsconfig tsconfig.json scripts/data/verify.ts",
-    "data:generate": "tsx --tsconfig tsconfig.json scripts/data/generate.ts",
+    "data:generate": "tsx --tsconfig tsconfig.json scripts/data/generate.ts && tsx --tsconfig tsconfig.json scripts/data/catalog.ts && tsx --tsconfig tsconfig.json scripts/seo/routes.ts",
     "predev": "pnpm data:generate",
-    "pretest": "pnpm data:generate"
+    "pretest": "pnpm data:generate",
+    "seo:routes": "tsx --tsconfig tsconfig.json scripts/seo/routes.ts",
+    "seo:sisters": "tsx --tsconfig tsconfig.json scripts/seo/sisters.ts",
+    "deploy": "tsx --tsconfig tsconfig.json scripts/seo/indexnow.ts prepare && wrangler deploy && tsx --tsconfig tsconfig.json scripts/seo/indexnow.ts submit"
   },
   "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@visx/axis": "^3.12.0",
     "@visx/curve": "^3.12.0",
     "@visx/event": "^3.12.0",
@@ -32,13 +36,16 @@
     "@visx/tooltip": "^3.12.0",
     "d3-geo": "^3.1.1",
     "framer-motion": "^12.38.0",
+    "gray-matter": "^4.0.3",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.7",
     "lucide-react": "^1.89.0",
     "next": "16.2.1",
+    "next-mdx-remote-client": "^3.0.0",
     "qrcode": "^1.5.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "satori": "^0.64.3",
     "topojson-client": "^3.1.0",
     "zod": "^4.6.7"
   },

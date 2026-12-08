@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocaleCode, type LocaleCode } from "@/lib/i18n";
 import { getMethodologyContent } from "@/lib/i18n/content/methodology";
 import MethodologyContent from "@/components/MethodologyContent";
+import MethodologyDataSection from "@/components/MethodologyDataSection";
 import { sectionMetadata } from "@/lib/page-meta";
 import { router } from "@/site.config";
 
@@ -28,9 +29,9 @@ export default async function LocaleMethodologyPage({
   const { slug } = await params;
   if (!isLocaleCode(slug) || slug === "en") notFound();
   return (
-    <MethodologyContent
-      content={getMethodologyContent(slug)}
-      locale={slug as LocaleCode}
-    />
+    <>
+      <MethodologyContent content={getMethodologyContent(slug)} locale={slug as LocaleCode} />
+      <MethodologyDataSection locale={slug as LocaleCode} />
+    </>
   );
 }

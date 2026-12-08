@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryMetadata } from "@/lib/page-meta";
 import { resolveCountryCode } from "@/lib/seo";
+import { getCountryBySlug } from "@family/i18n/countries";
+import { JsonLd } from "@family/ui/JsonLd";
+import { countryBlocks } from "@/lib/jsonld-site";
 import { router } from "@/site.config";
+import CountryCrossLinks from "@/components/CountryCrossLinks";
 import HomeClient from "@/components/HomeClient";
 import IncomeCountryPage from "@/components/IncomeCountryPage";
 import { isAllCountryCode } from "@/data/countries-extended";
@@ -33,10 +37,13 @@ export default async function LocaleCountryPage({ params }: LocaleCountryPagePro
   const { slug, child } = await params;
   const route = router.resolve([slug, child]);
   const code = route?.kind === "country" ? resolveCountryCode(child) : null;
-  if (!route || !code) notFound();
-  return isAllCountryCode(code) ? (
-    <HomeClient initialLocale={route.locale} initialCountry={code} />
-  ) : (
-    <IncomeCountryPage code={code} />
+  const country = getCountryBySlug(child);
+  if (!route || !code || !country) notFound();
+  return (
+    <>
+      {isAllCountryCode(code) ? <HomeClient initialLocale={route.locale} initialCountry={code} /> : <IncomeCountryPage code={code} />}
+      <CountryCrossLinks slug={country.slug} locale={route.locale} />
+      <JsonLd blocks={countryBlocks(route.locale, country, code)} />
+    </>
   );
 }

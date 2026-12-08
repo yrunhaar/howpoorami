@@ -8,7 +8,7 @@ import { COUNTRIES, type Country } from "@family/i18n/countries";
 import { createRouter } from "@family/i18n/routes";
 
 export const SITE_URL = "https://howpoorami.org";
-export const SITE_OG_IMAGE = "/og-image.png";
+export const SITE_OG_IMAGE = "/og/en/home.png";
 
 /** Top-level static pages (each has an English and a localized version). */
 export const SECTIONS = [
@@ -18,6 +18,8 @@ export const SECTIONS = [
   "about",
   "faq",
   "methodology",
+  "data",
+  "changelog",
 ] as const;
 
 /** Sections that also have a `/{section}/{country}` page. */

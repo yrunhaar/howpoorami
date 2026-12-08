@@ -53,3 +53,4 @@ copilot-*
 # generated data modules (rebuilt by prebuild)
 src/generated/
 data/.refresh-result.json
+.indexnow/

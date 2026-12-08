@@ -10,6 +10,7 @@ import { buildMetadata } from "@family/seo/metadata";
 import { SITE_OG_IMAGE, SITE_URL } from "@/site.config";
 import { resolveCountryCode } from "@/lib/seo";
 import { getIncomePage } from "@/lib/income-page";
+import { DATA_PAGES } from "@family/i18n/data-pages";
 
 type Meta = Dictionary["meta"];
 
@@ -39,9 +40,13 @@ export function homeMetadata(locale: LocaleCode): Metadata {
 }
 
 export function sectionMetadata(locale: LocaleCode, section: string): Metadata {
+  const { meta, common } = base(locale, `/${section}`);
+  if (section === "data" || section === "changelog") {
+    const c = DATA_PAGES[locale][section];
+    return buildMetadata({ ...common, title: c.title, description: c.description, ogImage: section === "data" ? "/og/en/data.png" : common.ogImage });
+  }
   const keys = SECTION_KEYS[section];
   if (!keys) return {};
-  const { meta, common } = base(locale, `/${section}`);
   return buildMetadata({ ...common, title: meta[keys[0]], description: meta[keys[1]] });
 }
 
@@ -55,6 +60,7 @@ export function countryMetadata(locale: LocaleCode, countrySlug: string): Metada
   const neutral = country.grammar === "neutral" || getIncomePage(country.iso2)?.wealth !== true;
   return buildMetadata({
     ...common,
+    ogImage: `/og/en/${countrySlug}.png`,
     title: interpolate(neutral ? meta.countryNeutralTitleTemplate : meta.countryTitleTemplate, vars),
     description: interpolate(neutral ? meta.countryNeutralDescriptionTemplate : meta.countryDescriptionTemplate, vars),
     ogTitle: interpolate(neutral ? meta.countryNeutralOgTitleTemplate : meta.countryOgTitleTemplate, vars),
