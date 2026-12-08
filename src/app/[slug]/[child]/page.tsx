@@ -4,6 +4,8 @@ import { countryMetadata } from "@/lib/page-meta";
 import { resolveCountryCode } from "@/lib/seo";
 import { router } from "@/site.config";
 import HomeClient from "@/components/HomeClient";
+import IncomeCountryPage from "@/components/IncomeCountryPage";
+import { isAllCountryCode } from "@/data/countries-extended";
 
 interface LocaleCountryPageProps {
   readonly params: Promise<{ slug: string; child: string }>;
@@ -32,5 +34,9 @@ export default async function LocaleCountryPage({ params }: LocaleCountryPagePro
   const route = router.resolve([slug, child]);
   const code = route?.kind === "country" ? resolveCountryCode(child) : null;
   if (!route || !code) notFound();
-  return <HomeClient initialLocale={route.locale} initialCountry={code} />;
+  return isAllCountryCode(code) ? (
+    <HomeClient initialLocale={route.locale} initialCountry={code} />
+  ) : (
+    <IncomeCountryPage code={code} />
+  );
 }

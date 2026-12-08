@@ -1,8 +1,7 @@
 /** Prebuild: committed snapshots -> src/generated/*.json (gitignored). Pure and offline. */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { COUNTRY_META } from "@family/i18n/country-meta";
-import { COUNTRY_NAMES } from "@family/i18n/countries";
+import { COUNTRIES, COUNTRY_NAMES } from "@family/i18n/countries";
 import { readProvenance, readSnapshot, type Row } from "@family/data";
 import { CURRENCY_BY_ISO2 } from "./currency";
 
@@ -60,8 +59,9 @@ const usd = (t: Table, geo: string, metric: string): number | null => {
 const pop = latestTable(load("wb-pop"));
 const worldPop = [...pop.values()].reduce((s, m) => s + (m.get("population_millions")?.value ?? 0), 0);
 
-// Published = wealth coverage (WID, quality>0) that the site has localized grammar for.
-const published = [...wealth.keys()].filter((g) => g !== "WO" && g in COUNTRY_META).sort();
+// Published (wealth) = WID wealth coverage for any country in the family table.
+const KNOWN: Record<string, true> = Object.fromEntries(COUNTRIES.map((c) => [c.iso2, true as const]));
+const published = [...wealth.keys()].filter((g) => g !== "WO" && g in KNOWN).sort();
 
 const metaOut: Record<string, unknown> = {};
 const sharesOut: Record<string, unknown> = {};
@@ -127,20 +127,47 @@ for (const geo of published) {
 }
 
 // Income coverage: WID where present (pre-tax, per adult), else PIP (survey consumption/income per person).
+// WID writes Kosovo as KS; the family table uses ISO XK.
+const iso2Of = (geo: string): string => (geo === "KS" ? "XK" : geo);
 const pip = latestTable(pipRows);
-const coverage = [...new Set([...income.keys(), ...pip.keys()])].filter((g) => g !== "WO").sort().map((geo) => {
+const num = (v: number | null | undefined): number | null => (v == null || !Number.isFinite(v) ? null : v);
+const sharesOf = (t: Table, geo: string, scale = 100) => {
+  const g = (m: string) => (get(t, geo, m)?.value ?? NaN) * scale;
+  const top10 = g("top10"), bottom50 = g("bottom50"), top1 = g("top1");
+  return [top1, top10, bottom50].every(Number.isFinite)
+    ? { top1: r1(top1), top10: r1(top10), middle40: r1(100 - top10 - bottom50), bottom50: r1(bottom50) } : null;
+};
+const WID_P = [10, 20, 30, 40, 60, 70, 80, 90, 95, 99] as const;
+const incomePages: Record<string, unknown> = {};
+for (const geo of [...new Set([...income.keys(), ...pip.keys()])].filter((g) => g !== "WO" && iso2Of(g) in KNOWN).sort()) {
+  const iso2 = iso2Of(geo);
   const w = income.has(geo);
-  const med = w ? usd(income, geo, "median") : (get(pip, geo, "median_day")?.value ?? 0) * 365;
-  return {
-    geo,
-    source: w ? "wid-income" : "pip-dist",
-    concept: w ? "pre-tax national income per adult" : `${get(pip, geo, "median_day")?.tag ?? "survey"} per person`,
-    year: (w ? get(income, geo, "median") : get(pip, geo, "median_day"))?.year ?? 0,
-    median_usd: med == null ? null : Math.round(med),
-    unit: w ? "USD (market exchange rate)" : "USD (2021 PPP)",
-    wealth: published.includes(geo),
-  };
-});
+  const med = w ? usd(income, geo, "median") : num((get(pip, geo, "median_day")?.value ?? NaN) * 365);
+  const tag = get(pip, geo, "median_day")?.tag ?? "survey";
+  incomePages[iso2] = w
+    ? {
+        geo: iso2, source: "wid-income", concept: "pre-tax national income per adult", unit: "USD (market exchange rate)",
+        year: get(income, geo, "median")?.year ?? 0,
+        medianUsd: med == null ? null : Math.round(med),
+        meanUsd: num(usd(income, geo, "mean")) == null ? null : Math.round(usd(income, geo, "mean") as number),
+        gini: num(get(income, geo, "gini")?.value),
+        shares: sharesOf(income, geo),
+        thresholds: WID_P.map((p) => ({ p, usd: num(usd(income, geo, `p${p}`)) })).filter((x) => x.usd != null).map((x) => ({ p: x.p, usd: Math.round(x.usd as number) })),
+        deciles: null, wealth: published.includes(iso2),
+      }
+    : {
+        geo: iso2, source: "pip-dist", concept: tag, unit: "USD (2021 PPP)",
+        year: get(pip, geo, "median_day")?.year ?? 0,
+        medianUsd: med == null ? null : Math.round(med),
+        meanUsd: Math.round((get(pip, geo, "mean_day")?.value ?? NaN) * 365) || null,
+        gini: num(get(pip, geo, "gini")?.value),
+        shares: null,
+        thresholds: [],
+        deciles: Array.from({ length: 10 }, (_, i) => r1((get(pip, geo, `decile${i + 1}`)?.value ?? NaN) * 100)),
+        wealth: published.includes(iso2),
+      };
+}
+const coverage = Object.values(incomePages) as { geo: string; source: string; concept: string; year: number; medianUsd: number | null; unit: string; wealth: boolean }[];
 
 const provenance: Record<string, unknown> = {};
 for (const id of ["wid-wealth", "wid-income", "wid-fx-ppp", "pip-dist", "wb-ppp", "wb-cpi", "wb-pop", "frankfurter-fx", "eurostat-income"]) {
@@ -157,5 +184,6 @@ write("exchange-rates.json", { date: ecbDate, rates });
 write("ppp-factors.json", { factors });
 write("published.json", published);
 write("income-coverage.json", coverage);
+write("income-pages.json", incomePages);
 write("provenance.json", provenance);
 console.log(`data:generate ok: ${published.length} published countries (wealth), ${coverage.length} income countries`);

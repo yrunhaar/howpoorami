@@ -3,6 +3,7 @@
  * countries are published; everything else asks the router.
  */
 import publishedCodes from "@/generated/published.json";
+import incomePages from "@/generated/income-pages.json";
 import { COUNTRIES, type Country } from "@family/i18n/countries";
 import { createRouter } from "@family/i18n/routes";
 
@@ -26,14 +27,20 @@ export const NESTED_COUNTRY_SECTIONS = [] as const;
 export const REMOVED_SECTIONS: Readonly<Record<string, string>> = { "how-long": "/compare-countries" };
 
 /**
- * Which countries get pages: those with sourced wealth data (WID, quality > 0)
- * in the committed snapshots, as built into `src/generated/published.json`.
- * Countries without a sourced figure are not emitted (404, no redirect).
+ * Which countries get pages: those with sourced wealth data (WID, quality > 0,
+ * `published.json`) plus those with sourced income data only (WID income or
+ * World Bank PIP, `income-pages.json`). Countries without a sourced figure
+ * are not emitted (404, no redirect).
  */
+const PUBLISHED_ISO2: ReadonlySet<string> = new Set([
+  ...(publishedCodes as readonly string[]),
+  ...Object.keys(incomePages),
+]);
+
 export type PublishedCountrySource = () => readonly Country[];
 
 export const currentDatasetCountries: PublishedCountrySource = () =>
-  COUNTRIES.filter((c) => (publishedCodes as readonly string[]).includes(c.iso2));
+  COUNTRIES.filter((c) => PUBLISHED_ISO2.has(c.iso2));
 
 export function createSiteRouter(source: PublishedCountrySource = currentDatasetCountries) {
   return createRouter({

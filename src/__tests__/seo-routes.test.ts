@@ -1,23 +1,26 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COUNTRIES, getCountryBySlug } from "@family/i18n/countries";
+import { COUNTRIES, getCountryByIso2, getCountryBySlug } from "@family/i18n/countries";
 import { LOCALE_CODES } from "@family/i18n/locales";
 import { buildRedirects, legacyToNew, renderRedirectsFile, toPathname } from "@family/seo/redirects";
 import { ALL_COUNTRY_MAP } from "@/data/countries-extended";
+import { legacyIso2ToSlug } from "@/lib/legacy-countries";
+import { getIncomePage } from "@/lib/income-page";
 import { countrySlug, resolveCountryCode } from "@/lib/seo";
 import { countryMetadata, homeMetadata, sectionMetadata } from "@/lib/page-meta";
 import { REMOVED_SECTIONS, createSiteRouter, router } from "@/site.config";
 
 const root = resolve(__dirname, "../..");
 const legacy = readFileSync(resolve(root, "data/legacy-urls.txt"), "utf8").split("\n").filter(Boolean);
-const iso2ToSlug = Object.fromEntries(COUNTRIES.map((c) => [c.iso2.toLowerCase(), c.slug]));
+const iso2ToSlug = legacyIso2ToSlug(legacy);
 const ctx = { router, iso2ToSlug, removedSections: REMOVED_SECTIONS };
 const existing = new Set(router.routes().map((r) => r.url));
 
 describe("slug <-> ISO mapping", () => {
   it("round-trips every published country", () => {
-    const countries = COUNTRIES.filter((c) => c.iso2 in ALL_COUNTRY_MAP);
+    const published = new Set(router.config.countrySlugs);
+    const countries = COUNTRIES.filter((c) => published.has(c.slug));
     expect(countries.length).toBe(router.config.countrySlugs.length);
     for (const c of countries) {
       expect(countrySlug(c.iso2)).toBe(c.slug);
@@ -91,7 +94,7 @@ describe("legacy redirect map", () => {
   });
 
   it("does not redirect a removed country", () => {
-    const fewer = { router: createSiteRouter(() => COUNTRIES.filter((c) => c.iso2 !== "AT" && c.iso2 in ALL_COUNTRY_MAP)), iso2ToSlug, removedSections: REMOVED_SECTIONS };
+    const fewer = { router: createSiteRouter(() => COUNTRIES.filter((c) => c.iso2 !== "AT" && router.config.countrySlugs.includes(c.slug))), iso2ToSlug, removedSections: REMOVED_SECTIONS };
     const build = buildRedirects(legacy, fewer);
     expect(build.lines.some((l) => l.includes("austria"))).toBe(false);
     expect(build.gone).toEqual(expect.arrayContaining(["/at", "/de/at"]));
@@ -133,5 +136,44 @@ describe("page metadata", () => {
     expect(langs["x-default"]).toBe("https://howpoorami.org/germany");
     expect(langs.de).toBe("https://howpoorami.org/de/germany");
     expect(countryMetadata("es", "germany").alternates?.canonical).toBe("https://howpoorami.org/es/germany");
+  });
+});
+
+describe("coverage and grammar-free metadata", () => {
+  const title = (m: ReturnType<typeof homeMetadata>) => (m.title as { absolute: string }).absolute;
+
+  it("publishes every income country and every wealth country", () => {
+    const slugs = new Set(router.config.countrySlugs);
+    expect(slugs.size).toBeGreaterThanOrEqual(160);
+    for (const c of ["AU", "BR", "CL", "CZ", "JP", "MX", "NZ", "SG", "LU"]) {
+      expect(slugs.has(getCountryByIso2(c)?.slug ?? ""), c).toBe(true);
+    }
+    for (const code of Object.keys(ALL_COUNTRY_MAP).filter((c) => c !== "GLOBAL")) {
+      expect(slugs.has(countrySlug(code)), code).toBe(true);
+    }
+  });
+
+  it("page model parity: a wealth country has both, an income-only country has only income", () => {
+    expect(ALL_COUNTRY_MAP.DE).toBeDefined();
+    expect(getIncomePage("DE")?.wealth).toBe(true);
+    expect(ALL_COUNTRY_MAP.AU).toBeUndefined();
+    expect(getIncomePage("AU")?.wealth).toBe(false);
+    expect(Object.keys(ALL_COUNTRY_MAP).filter((c) => c !== "GLOBAL").every((c) => getIncomePage(c)?.wealth)).toBe(true);
+  });
+
+  it("uses grammar-free titles for countries without curated phrases, in every locale", () => {
+    for (const loc of LOCALE_CODES) {
+      for (const slug of ["australia", "luxembourg", "brazil"]) {
+        const m = countryMetadata(loc, slug);
+        const t = title(m);
+        const name = getCountryBySlug(slug)?.forms[loc].name ?? "";
+        expect(t, `${loc} ${slug}`).toContain(name);
+        expect(t).not.toMatch(/undefined|\{|\}/);
+        expect(String(m.description)).not.toMatch(/undefined|\{|\}/);
+      }
+    }
+    expect(title(countryMetadata("fr", "australia"))).toContain("Australie");
+    expect(title(countryMetadata("en", "australia"))).not.toMatch(/wealth/i);
+    expect(title(countryMetadata("en", "germany"))).toContain("in Germany");
   });
 });

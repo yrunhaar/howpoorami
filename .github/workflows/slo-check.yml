@@ -1,0 +1,40 @@
+name: slo-check
+
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  slo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --prefer-offline
+      - name: Check dataset freshness and open one issue per breached dataset (deduped by title)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          OUT=$(pnpm --silent data:slo)
+          CODE=$?
+          echo "$OUT"
+          [ "$CODE" -eq 0 ] && exit 0
+          echo "$OUT" | while IFS= read -r line; do
+            ID="${line%%:*}"
+            TITLE="slo-breach: $ID"
+            N=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number')
+            if [ -n "$N" ]; then gh issue comment "$N" --body "$line"; else gh issue create --title "$TITLE" --label slo-breach --body "$line"; fi
+          done

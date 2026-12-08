@@ -5,6 +5,8 @@ import { countryMetadata, homeMetadata } from "@/lib/page-meta";
 import { resolveCountryCode, SITE_URL } from "@/lib/seo";
 import { router } from "@/site.config";
 import HomeClient from "@/components/HomeClient";
+import IncomeCountryPage from "@/components/IncomeCountryPage";
+import { isAllCountryCode } from "@/data/countries-extended";
 
 interface SlugPageProps {
   readonly params: Promise<{ slug: string }>;
@@ -54,7 +56,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
 
   return (
     <>
-      <HomeClient initialCountry={code} />
+      {isAllCountryCode(code) ? <HomeClient initialCountry={code} /> : <IncomeCountryPage code={code} />}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

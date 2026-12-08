@@ -26,6 +26,11 @@ export interface Dictionary {
     readonly countryDescriptionTemplate: string;
     readonly countryOgTitleTemplate: string;
     readonly countryOgDescriptionTemplate: string;
+    /** Grammar-free variants for countries without curated phrases; only {country}. */
+    readonly countryNeutralTitleTemplate: string;
+    readonly countryNeutralDescriptionTemplate: string;
+    readonly countryNeutralOgTitleTemplate: string;
+    readonly countryNeutralOgDescriptionTemplate: string;
 
     // Compare (How Long?) page
     readonly compareTitle: string;
@@ -785,6 +790,37 @@ export interface Dictionary {
     readonly closingLine: string;
     /** "Accessed: {date}" */
     readonly accessedTemplate: string;
+  };
+
+  /** Income-only country pages (WID/PIP); {country}, {amount}, {pct} placeholders. */
+  readonly incomePage: {
+    readonly h1: string;
+    readonly subtitle: string;
+    readonly inputLabel: string;
+    readonly resultAbove: string;
+    readonly resultBottom: string;
+    readonly resultTop1: string;
+    readonly statMedian: string;
+    readonly statMean: string;
+    readonly statGini: string;
+    readonly statTop1: string;
+    readonly statTop10: string;
+    readonly statBottom50: string;
+    readonly thresholdsTitle: string;
+    readonly colPercentile: string;
+    readonly colIncome: string;
+    readonly decilesTitle: string;
+    readonly colDecile: string;
+    readonly colShare: string;
+    readonly medianPerDay: string;
+    readonly conceptWid: string;
+    readonly conceptConsumption: string;
+    readonly conceptIncome: string;
+    readonly surveyNote: string;
+    readonly noWealth: string;
+    readonly sourceLabel: string;
+    readonly otherCountries: string;
+    readonly usdNote: string;
   };
 }
 

@@ -1,3 +1,4 @@
+import incomePages from "@/generated/income-pages.json";
 import { ALL_COUNTRY_MAP, type AllCountryCode, isAllCountryCode } from "@/data/countries-extended";
 import { getCountryBySlug } from "@family/i18n/countries";
 import { countrySlug } from "@/lib/country-slug";
@@ -32,6 +33,6 @@ export function getAllCountrySeo(): readonly CountrySeoData[] {
 /** Inverse of `countrySlug`; null for unknown slugs and for GLOBAL. */
 export function resolveCountryCode(slug: string): AllCountryCode | null {
   const iso2 = getCountryBySlug(slug)?.iso2;
-  if (iso2 && iso2 !== "GLOBAL" && isAllCountryCode(iso2)) return iso2;
+  if (iso2 && iso2 !== "GLOBAL" && (isAllCountryCode(iso2) || iso2 in incomePages)) return iso2;
   return null;
 }

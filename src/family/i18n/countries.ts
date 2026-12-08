@@ -8,6 +8,7 @@
 
 import type { LocaleCode } from "./locales";
 import { COUNTRY_META, type CountryMeta } from "./country-meta";
+import countryTable from "./country-table.generated.json";
 
 export type CountryNamesByLocale = Readonly<
   Partial<Record<LocaleCode, string>>
@@ -357,15 +358,32 @@ export interface Country {
   readonly iso3: string;
   /** English kebab-case name; the URL segment for the country. */
   readonly slug: string;
+  /**
+   * `curated`: `in`/`of` are reviewed grammar phrases ("in Germany").
+   * `neutral`: no grammar is known; `in`/`of` repeat the name and callers must
+   * use grammar-free templates (`{country}` only).
+   */
+  readonly grammar: "curated" | "neutral";
   readonly forms: Readonly<Record<LocaleCode, CountryForm>>;
 }
 
-function buildForms(iso2: string, meta: CountryMeta): Country["forms"] {
-  const names = COUNTRY_NAMES[iso2] ?? {};
-  const name = (l: LocaleCode): string => names[l] ?? names.en ?? iso2;
-  const latin = (l: "en" | "es" | "de" | "fr" | "pt" | "it"): CountryForm => ({
+/** One row of country-table.generated.json (built by scripts/country-table/build.mjs). */
+interface TableRow {
+  readonly iso2: string;
+  readonly iso3: string;
+  readonly slug: string;
+  readonly names: Readonly<Record<LocaleCode, string>>;
+}
+
+type LatinLocale = "en" | "es" | "de" | "fr" | "pt" | "it";
+
+function buildForms(row: TableRow, meta: CountryMeta | undefined): Country["forms"] {
+  const curated = COUNTRY_NAMES[row.iso2] ?? {};
+  const name = (l: LocaleCode): string => curated[l] ?? row.names[l] ?? row.names.en;
+  const latin = (l: LatinLocale): CountryForm => ({
     name: name(l),
-    ...meta.phrases[l],
+    in: meta?.phrases[l].in ?? name(l),
+    of: meta?.phrases[l].of ?? name(l),
   });
   return {
     en: latin("en"),
@@ -383,13 +401,17 @@ function buildForms(iso2: string, meta: CountryMeta): Country["forms"] {
   };
 }
 
-export const COUNTRIES: readonly Country[] = Object.entries(COUNTRY_META).map(
-  ([iso2, meta]) => ({
-    iso2,
-    iso3: meta.iso3,
-    slug: meta.slug,
-    forms: buildForms(iso2, meta),
-  }),
+export const COUNTRIES: readonly Country[] = (countryTable as readonly TableRow[]).map(
+  (row) => {
+    const meta = COUNTRY_META[row.iso2];
+    return {
+      iso2: row.iso2,
+      iso3: row.iso3,
+      slug: meta?.slug ?? row.slug,
+      grammar: meta ? "curated" : "neutral",
+      forms: buildForms(row, meta),
+    };
+  },
 );
 
 const BY_ISO2: ReadonlyMap<string, Country> = new Map(

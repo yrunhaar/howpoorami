@@ -1,4 +1,5 @@
 import { decodeJson, type FetchContext } from "@family/data";
+import { widResponseFromBulk } from "./wid-bulk";
 
 export const WID_API = "https://rfap9nitz6.execute-api.eu-west-1.amazonaws.com/prod/countries-variables";
 /** Public shared key shipped with the open-source wid-r-tool package. Override via WID_API_KEY. */
@@ -38,6 +39,11 @@ export async function widRequest(
   ctx: FetchContext,
   variables: readonly string[],
 ): Promise<{ raws: Uint8Array[]; index: WidIndex }> {
+  if (ctx.env.WID_BULK_DIR) {
+    // CI fallback after an API failure: same shape from the unzipped bulk download.
+    const json = widResponseFromBulk(ctx.env.WID_BULK_DIR, variables);
+    return { raws: [new TextEncoder().encode(JSON.stringify(json))], index: indexWid(json) };
+  }
   const key = ctx.env.WID_API_KEY || WID_PUBLIC_KEY;
   const raws: Uint8Array[] = [];
   const merged: WidResponse = {};

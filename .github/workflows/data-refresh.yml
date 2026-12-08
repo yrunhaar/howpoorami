@@ -47,6 +47,20 @@ jobs:
           set +e
           if [ -n "${{ inputs.dataset }}" ]; then pnpm data:refresh --dataset "${{ inputs.dataset }}"; else pnpm data:refresh; fi
           echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: WID bulk-zip fallback (only when the WID API path failed)
+        if: steps.refresh.outputs.code != '0'
+        env:
+          REFRESH_RESULT: ${{ runner.temp }}/refresh-result-bulk.json
+        run: |
+          set +e
+          FAILED=$(jq -r '[.reports[] | select(.outcome=="fail" and (.dataset | startswith("wid-"))) | .dataset] | unique | .[]' "${{ runner.temp }}/refresh-result.json")
+          if [ -z "$FAILED" ]; then echo "no WID dataset failed; no fallback"; exit 0; fi
+          mkdir -p "${{ runner.temp }}/wid-bulk"
+          curl -fsSL --retry 3 --max-time 900 -o "${{ runner.temp }}/wid_all_data.zip" https://wid.world/bulk_download/wid_all_data.zip || exit 0
+          unzip -q -o "${{ runner.temp }}/wid_all_data.zip" 'WID_data_*.csv' 'WID_metadata_*.csv' -d "${{ runner.temp }}/wid-bulk"
+          for ds in $FAILED; do WID_BULK_DIR="${{ runner.temp }}/wid-bulk" pnpm data:refresh --dataset "$ds"; done
+          rm -rf "${{ runner.temp }}/wid_all_data.zip" "${{ runner.temp }}/wid-bulk"
+          exit 0
       - name: Verify and build the model before committing
         run: pnpm data:verify && pnpm data:generate && npx vitest run scripts/data src/family/data
       - name: Commit or open a PR depending on the size of the diff

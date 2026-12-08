@@ -26,7 +26,7 @@ describe("COUNTRIES", () => {
   });
 
   it("has name, in and of in all 8 locales for every country", () => {
-    expect(COUNTRIES.length).toBeGreaterThanOrEqual(30);
+    expect(COUNTRIES.length).toBeGreaterThanOrEqual(190);
     for (const c of COUNTRIES) {
       for (const loc of LOCALE_CODES) {
         const f = c.forms[loc];
@@ -34,6 +34,28 @@ describe("COUNTRIES", () => {
         expect(f.in.length, `${c.iso2} ${loc} in`).toBeGreaterThan(0);
         expect(f.of.length, `${c.iso2} ${loc} of`).toBeGreaterThan(0);
       }
+    }
+  });
+
+  it("covers the union of the three sites, including LU", () => {
+    const codes = new Set(COUNTRIES.map((c) => c.iso2));
+    for (const code of ["LU", "DE", "US", "XK", "TW", "AU", "BR", "JP", "SG"]) expect(codes.has(code), code).toBe(true);
+  });
+
+  it("never renders undefined or an empty string in a name or phrase", () => {
+    for (const c of COUNTRIES) {
+      for (const loc of LOCALE_CODES) {
+        for (const text of Object.values(c.forms[loc])) expect(text, `${c.iso2} ${loc}`).not.toMatch(/undefined|null|NaN/);
+      }
+    }
+  });
+
+  it("keeps the English slug derived from the English name for neutral countries", () => {
+    for (const c of COUNTRIES.filter((x) => x.grammar === "neutral")) {
+      expect(c.slug.replace(/-/g, ""), c.iso2).toBe(
+        c.forms.en.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, ""),
+      );
+      expect(c.forms.en.in).toBe(c.forms.en.name);
     }
   });
 });

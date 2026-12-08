@@ -9,6 +9,7 @@ import type { LocaleCode } from "@family/i18n/locales";
 import { buildMetadata } from "@family/seo/metadata";
 import { SITE_OG_IMAGE, SITE_URL } from "@/site.config";
 import { resolveCountryCode } from "@/lib/seo";
+import { getIncomePage } from "@/lib/income-page";
 
 type Meta = Dictionary["meta"];
 
@@ -50,11 +51,13 @@ export function countryMetadata(locale: LocaleCode, countrySlug: string): Metada
   const { meta, common } = base(locale, `/${countrySlug}`);
   const form = country.forms[locale];
   const vars = { country: form.name, inCountry: form.in };
+  // Income-only countries have no wealth page, so the wealth wording of the curated templates would be wrong.
+  const neutral = country.grammar === "neutral" || getIncomePage(country.iso2)?.wealth !== true;
   return buildMetadata({
     ...common,
-    title: interpolate(meta.countryTitleTemplate, vars),
-    description: interpolate(meta.countryDescriptionTemplate, vars),
-    ogTitle: interpolate(meta.countryOgTitleTemplate, vars),
-    ogDescription: interpolate(meta.countryOgDescriptionTemplate, vars),
+    title: interpolate(neutral ? meta.countryNeutralTitleTemplate : meta.countryTitleTemplate, vars),
+    description: interpolate(neutral ? meta.countryNeutralDescriptionTemplate : meta.countryDescriptionTemplate, vars),
+    ogTitle: interpolate(neutral ? meta.countryNeutralOgTitleTemplate : meta.countryOgTitleTemplate, vars),
+    ogDescription: interpolate(neutral ? meta.countryNeutralOgDescriptionTemplate : meta.countryOgDescriptionTemplate, vars),
   });
 }

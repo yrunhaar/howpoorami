@@ -7,6 +7,7 @@
     "build": "next build",
     "seo:redirects": "tsx --tsconfig tsconfig.json scripts/seo/redirects.ts",
     "prebuild": "node scripts/family-sync.mjs check && pnpm data:verify && pnpm data:generate",
+    "data:slo": "tsx --tsconfig tsconfig.json scripts/data/slo.ts",
     "family:check": "node scripts/family-sync.mjs check",
     "start": "npx serve@latest out -l 3003",
     "lint": "eslint",
