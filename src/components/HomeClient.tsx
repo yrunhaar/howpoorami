@@ -67,7 +67,6 @@ export default function HomeClient({ topics }: HomeClientProps) {
               {t.home.h1}
             </h1>
             <p className="mt-6 max-w-[36ch] text-xl leading-snug text-fg sm:text-2xl">{ui.heroValue}</p>
-            <p className="text-lead mt-5 max-w-[52ch]">{t.home.heroSubtitle}</p>
             <dl data-global-median className="mt-8 inline-flex flex-col gap-1 border-l-2 border-accent pl-4">
               <dt className="text-label text-fg-muted">{ui.globalMedian}</dt>
               <dd className="num font-display text-4xl font-semibold text-accent-text sm:text-5xl">{fmtCurrency(locale, globalMedian)}</dd>

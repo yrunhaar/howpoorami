@@ -200,7 +200,7 @@ export default function WealthDistributionChart({
                   type="button"
                   onClick={() => toggleExpand(seg.label)}
                   aria-expanded={expandedLabels.has(seg.label)}
-                  aria-label={`${seg.label}: ${fmtPercent(locale, seg.wealthShare, 1)} ${ui.ofWealth}. Click to ${expandedLabels.has(seg.label) ? "collapse" : "expand"} details.`}
+                  aria-label={`${seg.label}: ${fmtPercent(locale, seg.wealthShare, 1)} ${ui.ofWealth}. ${expandedLabels.has(seg.label) ? ui.hideDetails : ui.showDetails}`}
                   className="w-full text-left p-4 cursor-pointer"
                 >
                   {/* Row header */}
@@ -226,7 +226,7 @@ export default function WealthDistributionChart({
                         {fmtPercent(locale, seg.wealthShare, 1)} {ui.ofWealth}
                       </span>
                       <span className="text-fg-muted text-xs tabular-nums hidden sm:inline">
-                        {perPersonMultiple} per person
+                        {perPersonMultiple} {ui.averageSuffix}
                       </span>
                       <svg
                         width="14"
@@ -303,27 +303,27 @@ export default function WealthDistributionChart({
                       <div className="px-4 pb-4 pt-1 border-t border-hairline/30">
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
                           <div>
-                            <p className="text-fg-muted mb-0.5">People</p>
+                            <p className="text-fg-muted mb-0.5">{ui.peopleLabel}</p>
                             <p className="text-fg font-semibold tabular-nums">
                               {formatPeopleCount(peopleCount, locale, ui.people)}
                             </p>
                           </div>
                           <div>
-                            <p className="text-fg-muted mb-0.5">Population share</p>
+                            <p className="text-fg-muted mb-0.5">{ui.populationShare}</p>
                             <p className="text-fg font-semibold tabular-nums">
                               {seg.populationPercent}%
                             </p>
                           </div>
                           <div>
-                            <p className="text-fg-muted mb-0.5">Per-person share</p>
+                            <p className="text-fg-muted mb-0.5">{ui.perPersonShare}</p>
                             <p className="text-fg font-semibold tabular-nums">
-                              {perPersonMultiple} average
+                              {perPersonMultiple} {ui.averageSuffix}
                             </p>
                           </div>
                           <div>
-                            <p className="text-fg-muted mb-0.5">Concentration</p>
+                            <p className="text-fg-muted mb-0.5">{ui.concentration}</p>
                             <p className="text-fg font-semibold tabular-nums">
-                              {seg.populationPercent}% of people hold {fmtPercent(locale, seg.wealthShare, 1)} {ui.ofWealth}
+                              {ui.concentrationText.replace("{pct}", String(seg.populationPercent)).replace("{share}", fmtPercent(locale, seg.wealthShare, 1))}
                             </p>
                           </div>
                         </div>
@@ -332,7 +332,7 @@ export default function WealthDistributionChart({
                           if (threshold === null) return null;
                           return (
                             <p className="text-accent-text/80 text-xs mt-3">
-                              Entry threshold: ~{formatCurrency(fromUSD(threshold, cc), cc, true)}
+                              {ui.entryThreshold}: ~{formatCurrency(fromUSD(threshold, cc), cc, true)}
                             </p>
                           );
                         })()}
@@ -363,7 +363,7 @@ export default function WealthDistributionChart({
           <div className="w-4 h-2 rounded-sm bg-white/5 overflow-hidden">
             <div className="w-full h-full rounded-sm opacity-40" style={{ backgroundColor: COLORS.bottom50 }} />
           </div>
-          <span>Population share</span>
+          <span>{ui.populationShare}</span>
         </div>
         <span className="text-fg-muted">Click any group for details</span>
       </div>

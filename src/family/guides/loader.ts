@@ -7,6 +7,7 @@ import { checkReferences } from "./references";
 
 export interface Guide extends GuideFrontMatter {
   readonly slug: string;
+  readonly locale: string;
   readonly body: string;
   readonly toc: readonly TocEntry[];
   readonly minutes: number;
@@ -14,7 +15,7 @@ export interface Guide extends GuideFrontMatter {
 export interface TocEntry { readonly id: string; readonly text: string }
 
 export function slugify(text: string): string {
-  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
 }
 
 /** Table of contents from H2 headings (fenced code ignored). */
@@ -31,29 +32,44 @@ export function readingMinutes(...parts: readonly string[]): number {
   return Math.max(1, Math.round(words / 220));
 }
 
-export function parseGuide(slug: string, raw: string): Guide {
+/**
+ * Parse one guide. A translation (`content/guides/<locale>/<slug>.mdx`) passes the English
+ * guide as `base`: its front matter overrides the translated fields, while sources, dates
+ * and related guides are inherited, so URLs and citations can never drift between locales.
+ */
+export function parseGuide(slug: string, raw: string, base?: Guide, locale = "en"): Guide {
   const parsed = matter(raw);
-  const fm = FrontMatterSchema.safeParse(parsed.data);
+  const inherited = base ? { ...base, slug: undefined, locale: undefined, body: undefined, toc: undefined, minutes: undefined } : {};
+  const fm = FrontMatterSchema.safeParse({ ...inherited, ...parsed.data });
   if (!fm.success) {
     throw new Error(`guide ${slug}: invalid front matter: ${fm.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`);
   }
   const refErrors = checkReferences(parsed.content, fm.data.sources);
   if (refErrors.length > 0) throw new Error(`guide ${slug}: ${refErrors.join("; ")}`);
   const toc = tocOf(parsed.content);
+  if (base && toc.length !== base.toc.length) throw new Error(`guide ${locale}/${slug}: ${toc.length} sections, English has ${base.toc.length}`);
   if (toc.length < 2) throw new Error(`guide ${slug}: needs at least 2 H2 sections for the table of contents`);
   const faqText = fm.data.faq.map((f) => `${f.q} ${f.a}`).join(" ");
-  return { ...fm.data, slug, body: parsed.content, toc, minutes: readingMinutes(fm.data.inShort, parsed.content, faqText) };
+  return { ...fm.data, slug, locale, body: parsed.content, toc, minutes: readingMinutes(fm.data.inShort, parsed.content, faqText) };
 }
 
-export function loadGuides(root: string = process.cwd(), includeDrafts = process.env.GUIDES_DRAFTS === "1"): Guide[] {
-  const dir = join(root, "content", "guides");
+function readDir(dir: string, ctx: (slug: string, raw: string) => Guide): Guide[] {
   if (!existsSync(dir)) return [];
-  const guides = readdirSync(dir)
-    .filter((f) => f.endsWith(".mdx"))
-    .map((f) => parseGuide(f.replace(/\.mdx$/, ""), readFileSync(join(dir, f), "utf8")))
+  return readdirSync(dir).filter((f) => f.endsWith(".mdx")).map((f) => ctx(f.replace(/\.mdx$/, ""), readFileSync(join(dir, f), "utf8")));
+}
+
+/** Guides for one locale (English by default). Translations without an English original are an error. */
+export function loadGuides(root: string = process.cwd(), includeDrafts = process.env.GUIDES_DRAFTS === "1", locale = "en"): Guide[] {
+  const english = readDir(join(root, "content", "guides"), (slug, raw) => parseGuide(slug, raw));
+  const all = locale === "en" ? english : readDir(join(root, "content", "guides", locale), (slug, raw) => {
+    const base = english.find((g) => g.slug === slug);
+    if (!base) throw new Error(`guide ${locale}/${slug}: no English original`);
+    return parseGuide(slug, raw, base, locale);
+  });
+  const guides = all
     .filter((g) => includeDrafts || !g.draft)
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
-  const slugs = new Set(guides.map((g) => g.slug));
+  const slugs = new Set(english.map((g) => g.slug));
   for (const g of guides) {
     const missing = g.related.filter((r) => !slugs.has(r));
     if (missing.length > 0) throw new Error(`guide ${g.slug}: related guides not found: ${missing.join(", ")}`);

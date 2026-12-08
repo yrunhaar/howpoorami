@@ -1,0 +1,156 @@
+---
+title: 'What is the Gini coefficient, really?'
+seoTitle: 'Gini coefficient explained: what it measures and misses'
+description: >-
+  What the Gini coefficient measures, how to read a score from 0 to 100, why
+  income and wealth Ginis differ, and what the number cannot tell you. Sources
+  linked.
+short: Gini coefficient
+topic: Inequality measures
+inShort: >-
+  The Gini coefficient is a single number for inequality: 0 means perfect
+  equality, 100 means one person holds everything. It is good for comparing
+  places and years only if they use the same definition of income, unit and tax
+  basis. It cannot tell you whether inequality comes from the top, the bottom or
+  the middle.
+date: '2026-12-08'
+reviewed: '2026-12-08'
+draft: false
+related:
+  - median-vs-mean-income
+  - pre-tax-vs-disposable-income
+faq:
+  - q: What does a Gini coefficient of 40 mean?
+    a: >-
+      On the 0 to 100 scale, it means incomes are distributed less evenly than
+      under perfect equality (0) and more evenly than under total concentration
+      (100). It has no further literal meaning on its own, so it is best used to
+      compare countries or years measured the same way.
+  - q: Is a high Gini coefficient bad?
+    a: >-
+      A higher value means a more unequal distribution of the measured resource.
+      Whether that is bad is a judgement about fairness and consequences, not
+      something the number settles.
+  - q: Why do different sources give different Ginis for the same country?
+    a: >-
+      Because they measure different things: income or consumption, before or
+      after tax, per household or per person, from surveys or with tax data
+      added. The World Bank's Poverty and Inequality Platform, for example,
+      documents choices between income and consumption surveys that change the
+      estimate.
+  - q: What is the Gini coefficient for wealth?
+    a: >-
+      It is calculated the same way but on net wealth, and is typically far
+      higher than the income Gini because wealth is more concentrated. Check
+      that you are comparing like with like before using any wealth Gini.
+  - q: What are the alternatives to the Gini coefficient?
+    a: >-
+      Common alternatives are the top 10% or top 1% share of income, the ratio
+      of the top fifth to the bottom fifth (S80/S20), and percentile thresholds.
+      These show where the inequality is, which the Gini does not.
+sources:
+  - title: 'Glossary: Gini coefficient'
+    publisher: Eurostat
+    url: >-
+      https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Gini_coefficient
+    accessed: '2026-12-08'
+  - title: 'Glossary: Income quintile share ratio (S80/S20)'
+    publisher: Eurostat
+    url: >-
+      https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Income_quintile_share_ratio
+    accessed: '2026-12-08'
+  - title: >-
+      Poverty and Inequality Platform Methodology Handbook: Constructing welfare
+      aggregates
+    publisher: World Bank
+    url: 'https://datanalytics.worldbank.org/PIP-Methodology/welfareaggregate.html'
+    accessed: '2026-12-08'
+  - title: Poverty and Inequality Platform Methodology Handbook
+    publisher: World Bank
+    url: 'https://datanalytics.worldbank.org/PIP-Methodology/'
+    accessed: '2026-12-08'
+  - title: WID.world methodology
+    publisher: World Inequality Lab
+    url: 'https://wid.world/methodology/'
+    accessed: '2026-12-08'
+  - title: Income inequality
+    publisher: US Census Bureau
+    url: 'https://www.census.gov/topics/income-poverty/income-inequality.html'
+    accessed: '2026-12-08'
+  - title: 'Income in the United States: 2024 (Report P60-286)'
+    publisher: 'US Census Bureau, 2025'
+    url: 'https://www.census.gov/library/publications/2025/demo/p60-286.html'
+    accessed: '2026-12-08'
+  - title: Luxembourg Income Study Database
+    publisher: LIS Cross-National Data Center
+    url: 'https://www.lisdatacenter.org/'
+    accessed: '2026-12-08'
+cta:
+  label: Compare countries
+  href: /
+---
+The Gini coefficient turns up in almost every conversation about inequality. It is cited for countries, ranked in league tables and used in the titles of research papers. It is also widely misread. This guide explains what it measures and what to check before trusting a figure.
+
+## What the number means
+
+Eurostat defines the Gini coefficient as a measure of how far the distribution of income in a country departs from a perfectly equal one. A coefficient of 0 expresses perfect equality, where everyone has the same income, while a coefficient of 100 expresses full inequality, where only one person has all the income [[1]]. Some publishers use a 0 to 1 scale instead, so a score of 0.35 is the same as 35. Always check the scale.
+
+A common way to picture it is the Lorenz curve. Line everyone up from poorest to richest and plot the cumulative share of income held by the bottom 10%, 20% and so on. Under perfect equality the bottom half holds half of income and the plot is a straight diagonal. In real countries the curve sags below the diagonal. The Gini coefficient is the area between the diagonal and the curve, scaled so that the maximum is 100. The more the curve sags, the higher the score.
+
+## A tiny worked example
+
+Take four people with incomes of 10, 20, 30 and 40. Their total is 100. The poorest holds 10% of the total and the richest 40%. If everyone earned 25 the Gini would be 0. If one person earned all 100 and the others nothing, it would approach 100 (for small groups the maximum is slightly under 100, and approaches it as the group grows). The actual numbers sit somewhere between, and a standard formula for four people with these incomes gives a score of 25. The exact figure is less important than the logic: shift income from rich to poor and the number falls.
+
+## What changes the number
+
+Two Ginis for the same country can differ by many points, and almost always for definitional reasons.
+
+**Income or consumption.** The World Bank's Poverty and Inequality Platform notes that monetary welfare can be measured through either income or consumption aggregates. Consumption aggregates capture household expenditure on goods and services, while income aggregates capture the monetary inflow a household receives [[3]]. Consumption is generally smoother than income, so a consumption-based Gini is usually lower, and the two should not be compared directly.
+
+**Before or after taxes and transfers.** A Gini on market income, before taxes and benefits, is generally higher than one on disposable income, after them. The gap is a rough measure of how much the tax and benefit system reduces inequality. Our guide on [pre-tax vs disposable income](/guides/pre-tax-vs-disposable-income) goes into this.
+
+**Household or individual.** Household incomes can be equivalised, divided by a measure of household size, as in European statistics, or counted per person or per adult [[2]]. Different choices give different scores.
+
+**Survey only, or survey plus tax data.** Household surveys tend to miss the very top. The World Inequality Database combines surveys, tax records and national accounts to correct for this, which usually raises top shares and the Gini [[5]]. The Luxembourg Income Study harmonises household survey data across countries so that definitions match as closely as possible [[8]].
+
+**Income or wealth.** The same formula applied to net wealth gives much higher scores than for income, because wealth is more concentrated and many people hold little or negative net wealth.
+
+## What the Gini cannot tell you
+
+It is a summary, and summaries lose information.
+
+1. **Different shapes, same score.** Two countries can have the same Gini for different reasons. In one, the top 1% might hold a large share while the rest are fairly equal. In the other, the middle might be squeezed between a poor bottom and a comfortable top. The Gini treats a transfer between two people the same way wherever they are in the distribution, in the sense that it is most sensitive to changes around the middle of the distribution.
+2. **It says nothing about levels.** A country can have a low Gini and still be poor, or a high Gini and be rich. Equality of low incomes is not the same as prosperity.
+3. **It depends on the measurement.** As above, changing the definition changes the number, sometimes more than a decade of real change would.
+4. **It is not intuitive.** A move from 38 to 40 is hard to translate into lives. A statement such as "the top 10% received a given share of income" is often easier to understand, and is the approach Eurostat's income quintile share ratio takes, comparing the income of the top fifth to the bottom fifth [[2]].
+
+## Gini in official statistics
+
+National statistical offices publish Gini indexes as a routine part of their income reports. The US Census Bureau tracks the Gini index of household income and reported in its 2024 report that income inequality as measured by the Gini index was not significantly different between 2023 and 2024 [[7]]. The Bureau maintains a topic page on income inequality with the series and definitions [[6]].
+
+For international comparison the World Bank's platform provides Gini estimates for many countries, built from harmonised surveys with documented methods [[4]]. A note of caution: these combine income-based and consumption-based surveys, so it is important to check which basis a given country uses before ranking countries against each other.
+
+## How to use a Gini sensibly
+
+- Compare like with like: same source, same year range, same income concept.
+- Look at changes over time within one source rather than levels across sources.
+- Pair it with a measure that shows position: a percentile, a top share, or the median.
+- Treat differences of one or two points as noise unless the source states otherwise.
+
+## How the site handles it
+
+The country pages, for example [South Africa](/south-africa) and [Germany](/germany), show the Gini alongside the median and the top shares, with the source, the year and the unit labelled (per adult or per household, pre-tax or disposable). When you compare two countries, check that the badge says the same thing for both. If one is a consumption-based survey figure and the other a pre-tax income figure, the comparison is of limited use and the page will say so. Our [median vs mean guide](/guides/median-vs-mean-income) explains the companion measures shown next to the Gini.
+
+## Reading Gini scores across time
+
+Changes in a Gini over time are often more informative than levels. A series from a single source that uses the same method every year isolates real change from definitional change. The Luxembourg Income Study exists largely to make such comparisons possible, by harmonising the underlying microdata so that a household in one country and a household in another are described with the same variables [[8]].
+
+Even then, small movements need care. Survey data carry sampling error, and the Census Bureau, for example, tests whether year-on-year changes are statistically significant before describing them as changes at all, which is why its 2024 report says the change from 2023 was not significant [[7]].
+
+## Three questions to ask about any Gini you see
+
+1. **Of what?** Income, consumption or wealth, and gross or net of taxes and transfers.
+2. **For whom?** Individuals, adults, households or equivalised households.
+3. **From what?** A survey alone, or a survey combined with tax records and national accounts.
+
+If a headline gives a Gini without answering these, you cannot yet say what it means.

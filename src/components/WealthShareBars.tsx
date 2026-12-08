@@ -3,6 +3,8 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { type CountryData } from "@/data/wealth-data";
+import { useLanguage } from "@/components/LanguageProvider";
+import { UI_COPY } from "@family/i18n/ui-copy";
 
 interface WealthShareBarsProps {
   readonly country: CountryData;
@@ -16,6 +18,7 @@ const SEGMENTS = [
 ];
 
 export default function WealthShareBars({ country }: WealthShareBarsProps) {
+  const { locale } = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
@@ -31,7 +34,7 @@ export default function WealthShareBars({ country }: WealthShareBarsProps) {
     <div ref={ref} className="space-y-6">
       {/* Population bar */}
       <div>
-        <p className="text-fg/80 text-sm mb-2">Population share</p>
+        <p className="text-fg/80 text-sm mb-2">{UI_COPY[locale].populationShare}</p>
         <div className="flex h-10 rounded-xl overflow-hidden">
           {SEGMENTS.map((seg, i) => (
             <motion.div

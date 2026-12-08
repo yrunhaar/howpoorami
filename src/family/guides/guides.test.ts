@@ -63,10 +63,18 @@ describe("guide parsing", () => {
 });
 
 describe("shipped content", () => {
-  it("every guide in content/guides validates and has at least 6 sources", async () => {
+  it("every guide in every locale validates, has at least 6 sources and matches the English sections", async () => {
     const { loadGuides } = await import("./loader");
-    const all = loadGuides(process.cwd(), true);
-    expect(all.length).toBeGreaterThanOrEqual(1);
-    for (const g of all) expect(g.sources.length).toBeGreaterThanOrEqual(6);
+    const { LOCALE_CODES } = await import("../i18n/locales");
+    const english = loadGuides(process.cwd(), true);
+    expect(english.length).toBeGreaterThanOrEqual(1);
+    for (const g of english) expect(g.sources.length).toBeGreaterThanOrEqual(6);
+    for (const locale of LOCALE_CODES.filter((l) => l !== "en")) {
+      const translated = loadGuides(process.cwd(), true, locale);
+      for (const g of translated) {
+        expect(g.sources.map((s) => s.url)).toEqual(english.find((e) => e.slug === g.slug)?.sources.map((s) => s.url));
+        expect(g.locale).toBe(locale);
+      }
+    }
   });
 });

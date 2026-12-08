@@ -28,6 +28,7 @@ import {
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
 import { interpolate } from "@/lib/i18n/dictionary";
 import { localePath } from "@family/i18n/urls";
+import { UI_COPY } from "@family/i18n/ui-copy";
 import { countrySlug } from "@/lib/country-slug";
 import IncomeRefinementPanel from "./IncomeRefinementPanel";
 
@@ -397,9 +398,7 @@ export default function WealthInput({
           {/* Negative wealth context */}
           {mode === "wealth" && inputValue.startsWith("-") && (
             <p className="text-fg-muted text-xs mt-2 max-w-sm mx-auto">
-              Negative net wealth (debt exceeding assets) is common.
-              In many countries, 10-20% of adults have negative net wealth.
-              WID.world data includes these individuals in the bottom percentiles.
+              {UI_COPY[locale].negativeWealthNote}
             </p>
           )}
 

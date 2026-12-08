@@ -70,7 +70,9 @@ const ACCENT = "#A13C4A";
 async function renderOg(): Promise<number> {
   let n = 0;
   for (const e of entries.filter((x) => x.og === "own")) {
-    for (const locale of e.locales) {
+    // Guide cards stay English (translated guides point at /og/en/ and the title text is English).
+    const ogLocales = e.kind === "guide" || e.kind === "guides-hub" ? e.locales.filter((l) => l === "en") : e.locales;
+    for (const locale of ogLocales) {
       const dict = getDictionary(locale);
       const brand = dict.meta.siteName;
       let title = e.title.replace(/\s*\|.*$/, "").replace(/\.\s*How Poor Am I\?$/i, "");

@@ -5,22 +5,19 @@ import { JsonLd } from "../ui/JsonLd";
 import { article, breadcrumbList, faqPage } from "../seo/jsonld";
 import { CITE_RE } from "./references";
 import { slugify, type Guide } from "./loader";
+import { localePath } from "../i18n/urls";
+import type { LocaleCode } from "../i18n/locales";
+import { GUIDE_LABELS, type GuideLabels } from "./labels";
 
 export interface GuideChrome {
   readonly siteUrl: string;
   readonly brand: string;
   readonly ogImage: string;
   readonly logo: string;
-  readonly labels: {
-    readonly home: string; readonly guides: string; readonly inShort: string; readonly contents: string; readonly faq: string;
-    readonly sources: string; readonly related: string; readonly reviewed: string; readonly minRead: string; readonly accessed: string;
-  };
+  readonly labels: GuideLabels;
 }
 
-export const GUIDE_LABELS_EN: GuideChrome["labels"] = {
-  home: "Home", guides: "Guides", inShort: "In short", contents: "Contents", faq: "Frequently asked questions",
-  sources: "Sources", related: "Related guides", reviewed: "Reviewed", minRead: "min read", accessed: "Accessed",
-};
+export const GUIDE_LABELS_EN: GuideLabels = GUIDE_LABELS.en;
 
 function Cite({ n }: { n?: number }) {
   return (
@@ -47,34 +44,40 @@ const components = {
   },
 };
 
-/** `[[n]]` -> `<Cite n={n} />` before MDX compilation. */
-export const withCiteComponents = (body: string) => body.replace(CITE_RE, (_m, n: string) => `<Cite n={${n}} />`);
+/** `[[n]]` -> `<Cite n={n} />`; internal links get the locale prefix (a guide with no translation links to English). */
+export const withCiteComponents = (body: string, locale: LocaleCode = "en", available?: ReadonlySet<string>) =>
+  body.replace(CITE_RE, (_m, n: string) => `<Cite n={${n}} />`).replace(/\]\((\/[^)\s]*)\)/g, (_m, p: string) => {
+    const slug = /^\/guides\/([^/#?]+)/.exec(p)?.[1];
+    const target = slug && available && !available.has(slug) ? "en" : locale;
+    return `](${localePath(target, p)})`;
+  });
 
-export function guideJsonLd(guide: Guide, chrome: GuideChrome) {
-  const url = `${chrome.siteUrl}/guides/${guide.slug}`;
+export function guideJsonLd(guide: Guide, chrome: GuideChrome, locale: LocaleCode = "en") {
+  const url = `${chrome.siteUrl}${localePath(locale, `/guides/${guide.slug}`)}`;
   return [
     article({
       headline: guide.title, description: guide.description, url, image: `${chrome.siteUrl}${chrome.ogImage}`,
       datePublished: guide.date, dateModified: guide.reviewed, authorName: chrome.brand, publisherName: chrome.brand,
-      publisherLogo: chrome.logo, inLanguage: "en", citations: guide.sources.map((s) => ({ title: s.title, url: s.url })),
+      publisherLogo: chrome.logo, inLanguage: locale, citations: guide.sources.map((s) => ({ title: s.title, url: s.url })),
     }),
     faqPage(guide.faq),
     breadcrumbList([
-      { name: chrome.labels.home, url: chrome.siteUrl },
-      { name: chrome.labels.guides, url: `${chrome.siteUrl}/guides` },
+      { name: chrome.labels.home, url: `${chrome.siteUrl}${localePath(locale, "/")}` },
+      { name: chrome.labels.guides, url: `${chrome.siteUrl}${localePath(locale, "/guides")}` },
       { name: guide.short, url },
     ]),
   ];
 }
 
-export function GuideArticle({ guide, related, chrome }: { guide: Guide; related: readonly Guide[]; chrome: GuideChrome }) {
+export function GuideArticle({ guide, related, chrome, locale = "en", available }: { guide: Guide; related: readonly Guide[]; chrome: GuideChrome; locale?: LocaleCode; available?: ReadonlySet<string> }) {
   const l = chrome.labels;
+  const lp = (path: string) => localePath(locale, path);
   return (
     <main className="container-page bg-surface text-fg pt-10 sm:pt-16 pb-24 text-base sm:text-[1.0625rem]">
-      <JsonLd blocks={guideJsonLd(guide, chrome)} />
+      <JsonLd blocks={guideJsonLd(guide, chrome, locale)} />
       <div className="mx-auto max-w-5xl">
         <nav aria-label="Breadcrumb" className="text-sm text-fg/80 mb-6">
-          <Link href="/" className="hover:underline">{l.home}</Link> / <Link href="/guides" className="hover:underline">{l.guides}</Link> / <span>{guide.short}</span>
+          <Link href={lp("/")} className="hover:underline">{l.home}</Link> / <Link href={lp("/guides")} className="hover:underline">{l.guides}</Link> / <span>{guide.short}</span>
         </nav>
         <header className="max-w-[62ch]">
           <p className="text-xs uppercase tracking-widest text-[color:var(--accent)] mb-2">{guide.topic}</p>
@@ -99,7 +102,7 @@ export function GuideArticle({ guide, related, chrome }: { guide: Guide; related
               <p className="text-xs uppercase tracking-widest text-[color:var(--accent)] mb-1">{l.inShort}</p>
               <p className="text-fg leading-relaxed">{guide.inShort}</p>
             </div>
-            <MDXRemote source={withCiteComponents(guide.body)} components={components} />
+            <MDXRemote source={withCiteComponents(guide.body, locale, available)} components={components} />
             <section id="faq" className="mt-14 scroll-mt-24">
               <h2 className="font-display text-2xl mb-4">{l.faq}</h2>
               {guide.faq.map((f) => (
@@ -127,7 +130,7 @@ export function GuideArticle({ guide, related, chrome }: { guide: Guide; related
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {related.map((r) => (
                     <li key={r.slug} className="rounded-xl border border-hairline bg-surface-raised p-4">
-                      <Link href={`/guides/${r.slug}`} className="font-medium hover:underline">{r.short}</Link>
+                      <Link href={lp(`/guides/${r.slug}`)} className="font-medium hover:underline">{r.short}</Link>
                       <p className="text-sm text-fg/80 mt-1">{r.description}</p>
                     </li>
                   ))}
@@ -135,7 +138,7 @@ export function GuideArticle({ guide, related, chrome }: { guide: Guide; related
               </section>
             )}
             <div className="mt-14 rounded-xl border border-hairline bg-surface-raised p-6 text-center">
-              <Link href={guide.cta.href} className="font-medium text-[color:var(--accent)] hover:underline">{guide.cta.label} →</Link>
+              <Link href={lp(guide.cta.href)} className="font-medium text-[color:var(--accent)] hover:underline">{guide.cta.label} →</Link>
             </div>
           </article>
         </div>

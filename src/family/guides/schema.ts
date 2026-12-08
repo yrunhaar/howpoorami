@@ -13,14 +13,14 @@ export const SourceSchema = z.object({
 export type GuideSource = z.infer<typeof SourceSchema>;
 
 export const FrontMatterSchema = z.object({
-  title: z.string().min(10).max(110),
-  seoTitle: z.string().min(10).max(65),
-  description: z.string().min(70).max(160),
+  title: z.string().min(6).max(110),
+  seoTitle: z.string().min(6).max(65),
+  description: z.string().min(30).max(160),
   /** Breadcrumb and card label. */
   short: z.string().min(3).max(40),
   topic: z.string().min(3),
   /** Answer-first summary shown in the "In short" callout. Plain text. */
-  inShort: z.string().min(40).max(400),
+  inShort: z.string().min(30).max(400),
   date: isoDate,
   /** Last review date; becomes dateModified and the sitemap lastmod. */
   reviewed: isoDate,
