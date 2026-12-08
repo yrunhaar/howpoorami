@@ -1,11 +1,18 @@
 {
-  "version": "0.1.2",
-  "source_commit": "3fef2a2ef9e8f3ccde31840bc9bc4c4d1a4297d7",
+  "version": "0.1.3",
+  "source_commit": "d282af4f85def473f1aba9f256b30458e7d595c1",
   "files": {
     "scripts/family-sync.mjs": "c5c12ab25c72285ecca482e6832fa812f1efb4579995044a18fc62a3780f8c92",
     "src/family/brand/FamilyBar.tsx": "03644b37308a9054204f740224bcf1f2dab731b81c4c2fa0b4700af6ed8b96a3",
     "src/family/brand/Glyph.tsx": "00a162eeb3e875f5b41a7dc1ce2aabcf062b7865092f4777465747d2e77e1656",
     "src/family/brand/Wordmark.tsx": "51f5cb524e2591b0680a51a07be208c02e4705ecf082b61d59684891d9bd063d",
+    "src/family/data/fetcher.ts": "d6bab85965dc9f4e38ab2676f6b5678489942f0085f78deb7eafe5f074640f9d",
+    "src/family/data/hash.ts": "ce865f816c8aae89e66890c2d872fa5a56905b6fc556ca3340708b74d72891bc",
+    "src/family/data/index.ts": "c7101068ea63fd7d45e1e4cd2eeec95a8ef545b3e830ebc484c0b58b3bcfacba",
+    "src/family/data/schema.ts": "13329670ae4d4af907c5c1f504e742256725a57ed2651949b7b0768b68893f3f",
+    "src/family/data/store.ts": "91fe554ee4299989df1153e24b7f9ecbb5ab31a51e2404ca8054583e9e926001",
+    "src/family/data/validate.test.ts": "3d9dc434b673befbaaedaabbece065514ca63d85b43b76a3f6f39780cdd9f792",
+    "src/family/data/validate.ts": "e0e25e8b9080fb3a28d9169fa720d209693566f98405e6cc6ad5f39646367d56",
     "src/family/fonts.ts": "6d3c3501884cc7ff611ef20c7fe002910fe972810f7fa953e69ea8fa419b1713",
     "src/family/i18n/chrome.ts": "39e7e7c542c88f7e23d8e14b832af2301b3314b0710cfe358e63e8a8d7a88da7",
     "src/family/i18n/countries.test.ts": "810828f0f387c3bdc963a8ab4e35d0711aeebdbba5ae06dec374fa363c2d7a28",
@@ -22,7 +29,7 @@
     "src/family/seo/manifest.ts": "09a4a8a0097ef08edb1e5a07f2cb83178e23a89d479f1f8d15b57d36b75a82ee",
     "src/family/seo/metadata.test.ts": "5642634462b555afcb93ab413aa57a395c004edf430f1ce8588f6c14cd0285e3",
     "src/family/seo/metadata.ts": "a4261f2406e2fc872ea3922d4015dfa740435100531ca9f550f93d7b80833bfa",
-    "src/family/seo/redirects.ts": "eef5e505946e4355738e189dfde3ae77a89fdfabd1e5b58418e9717bc2cdc3f2",
+    "src/family/seo/redirects.ts": "236ca104500cd9f8d3bb67d78e3b4a38ab0492c3c93f655d79e306a952ee87c1",
     "src/family/sites.ts": "f304686096ca0e094bed4f4b43fa70bc91dacd77abe466e6d09622cf180adf0b",
     "src/family/styles/tokens.css": "af07b7e4e79b186f947bf4fc6b9e0c3c6bcd9b57d03e7fd7a17234054618c2dc",
     "src/family/theme/ThemeScript.tsx": "d1e36869b0d5fd0c5e1eb7942d3d195929d8dbd6000f6dbd5b1d2257399b7b57",
@@ -32,6 +39,7 @@
     "src/family/ui/ErrorBoundary.tsx": "917bf16cad629e64312edc05e949c64ae32764306645b1b11be42d08b29e01aa",
     "src/family/ui/FormattedNumber.tsx": "12fc068ccc0841058edcf79a4c51366e53ffebefbaf6b08c7d405bf8c6257037",
     "src/family/ui/ResponsiveChart.tsx": "7bfe5c4988b3f5b03e225a132a3eec555d7a7033bbae960bec69d7d36ee2d0c3",
+    "src/family/ui/SourceBadge.tsx": "1ad9989d82dce885056b5c1d427b54094aaa1d7c53a52f2d2cb397a9c20179ad",
     "src/family/ui/ThemeProvider.tsx": "67c4a4371a85af5013786cd8c0332316553c7672b40ba7b79d04d832b92dfa34",
     "src/family/ui/WorldMap.tsx": "a01209522d68ea6d7a5389a4b76da3a3d800c3c9cde4e1fd00b86078d893298e",
     "src/family/world-map/color-scale.ts": "af1b6a11a4e2eae9e1d74d2f0398c35774d6ad3eb9483f8bf8b1225276950b1e",
@@ -49,6 +57,7 @@
     "@visx/group": "^3.12.0",
     "@visx/responsive": "^3.12.0",
     "@visx/shape": "^3.12.0",
-    "@visx/tooltip": "^3.12.0"
+    "@visx/tooltip": "^3.12.0",
+    "zod": "^4.6.7"
   }
 }

@@ -14,6 +14,8 @@ export interface LegacyContext {
   readonly router: Router;
   /** Every country the legacy site could have linked: lowercase iso2 -> slug. */
   readonly iso2ToSlug: Readonly<Record<string, string>>;
+  /** Removed sections (and their `/{section}/{iso2}` children) -> replacement page. */
+  readonly removedSections?: Readonly<Record<string, string>>;
 }
 
 export type LegacyOutcome =
@@ -41,7 +43,10 @@ export function legacyToNew(legacyPath: string, ctx: LegacyContext): LegacyOutco
   const { sections, nestedCountrySections } = ctx.router.config;
 
   let newPath: string;
-  if (rest.length === 0) {
+  const removed = ctx.removedSections ?? {};
+  if (rest.length >= 1 && rest.length <= 2 && rest[0] in removed && (rest.length === 1 || rest[1] in ctx.iso2ToSlug)) {
+    newPath = removed[rest[0]];
+  } else if (rest.length === 0) {
     newPath = "/";
   } else if (rest.length === 1 && sections.includes(rest[0])) {
     newPath = `/${rest[0]}`;
@@ -85,6 +90,12 @@ export function buildRedirects(legacyUrls: readonly string[], ctx: LegacyContext
       for (const s of nestedCountrySections) candidates.add(`${prefix}/${s}/${iso2}`);
     }
     for (const s of sections) candidates.add(`${prefix}/${s}`);
+  }
+  for (const prefix of [...prefixes, "/en"]) {
+    for (const s of Object.keys(ctx.removedSections ?? {})) {
+      candidates.add(`${prefix}/${s}`);
+      for (const iso2 of Object.keys(ctx.iso2ToSlug)) candidates.add(`${prefix}/${s}/${iso2}`);
+    }
   }
   candidates.add("/en");
 

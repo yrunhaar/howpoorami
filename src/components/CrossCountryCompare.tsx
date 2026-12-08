@@ -1,5 +1,6 @@
 "use client";
 
+import ProvenanceBadge from "@/components/ProvenanceBadge";
 import { useState, useMemo, useCallback } from "react";
 import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
 import Link from "next/link";
@@ -525,6 +526,8 @@ export default function CrossCountryCompare() {
           </div>
           </div>
         </section>
+        <ProvenanceBadge dataset="wid-wealth" />
+        <ProvenanceBadge dataset="wb-ppp" />
       </main>
     </LazyMotion>
   );

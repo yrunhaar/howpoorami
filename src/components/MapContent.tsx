@@ -1,5 +1,6 @@
 "use client";
 
+import ProvenanceBadge from "@/components/ProvenanceBadge";
 import { useState, useMemo } from "react";
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
 import {
@@ -124,6 +125,7 @@ export default function MapContent() {
             belowLabel={t.map.legendLow}
             aboveLabel={t.map.legendHigh}
           />
+          <ProvenanceBadge dataset="wid-wealth" />
         </div>
 
         <p className="text-xs text-text-muted mt-4 text-center">{t.map.source}</p>

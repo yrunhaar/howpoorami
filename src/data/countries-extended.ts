@@ -1,25 +1,23 @@
 /**
  * Extended country data for 25 additional countries + GLOBAL aggregate.
  *
- * Data source:  data/raw/*.json (fetched by scripts/fetch-all-data.mjs)
+ * Data source:  src/generated/*.json (built from data/snapshots by `pnpm data:generate`)
  * Raw files:
- *   - data/raw/country-metadata.json     — names, populations, currencies
- *   - data/raw/wealth-income-shares.json  — wealth & income distribution shares
- *   - data/raw/wid-historical.json        — historical wealth time series (WID.world)
+ *   - src/generated/country-metadata.json     — names, populations, currencies
+ *   - src/generated/wealth-income-shares.json  — wealth & income distribution shares
+ *   - src/generated/wid-historical.json        — historical wealth time series (WID.world)
  */
 
-import rawMetadata from "../../data/raw/country-metadata.json";
-import rawShares from "../../data/raw/wealth-income-shares.json";
+import rawMetadata from "../generated/country-metadata.json";
+import rawShares from "../generated/wealth-income-shares.json";
+import publishedCodes from "../generated/published.json";
 import { type CountryData, type CountryCode, COUNTRY_MAP, getHistoricalData } from "./wealth-data";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
-export type ExtendedCountryCode =
-  | "CA" | "AU" | "NZ" | "JP" | "KR" | "CN" | "SG" | "IN" | "BR" | "MX"
-  | "CL" | "ZA" | "SE" | "NO" | "DK" | "FI" | "CH" | "IT" | "ES" | "PT"
-  | "AT" | "BE" | "IE" | "PL" | "CZ";
+export type ExtendedCountryCode = string;
 
-export type AllCountryCode = CountryCode | ExtendedCountryCode | "GLOBAL";
+export type AllCountryCode = string;
 
 export type ExtendedCountryData = CountryData;
 
@@ -66,11 +64,9 @@ function buildCountryData(cc: string): CountryData {
 
 // ─── Extended countries ──────────────────────────────────────────────────────
 
-const EXTENDED_CODES: readonly ExtendedCountryCode[] = [
-  "CA", "AU", "NZ", "JP", "KR", "CN", "SG", "IN", "BR", "MX",
-  "CL", "ZA", "SE", "NO", "DK", "FI", "CH", "IT", "ES", "PT",
-  "AT", "BE", "IE", "PL", "CZ",
-] as const;
+const CORE: readonly string[] = ["US", "GB", "FR", "DE", "NL"];
+/** Countries with sourced WID wealth data (quality > 0) that the site has page grammar for. */
+const EXTENDED_CODES: readonly string[] = (publishedCodes as readonly string[]).filter((c) => !CORE.includes(c));
 
 const EXTENDED_COUNTRIES: readonly CountryData[] = EXTENDED_CODES.map(buildCountryData);
 

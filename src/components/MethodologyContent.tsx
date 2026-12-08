@@ -1,5 +1,4 @@
 import Link from "next/link";
-import TaxSourcesTable from "@/components/TaxSourcesTable";
 import type { MethodologyContent as MethodologyContentData } from "@/lib/i18n/content/methodology";
 import type { LocaleCode } from "@family/i18n/locales";
 import { localePath } from "@family/i18n/urls";
@@ -28,17 +27,6 @@ export default function MethodologyContent({
       className="text-accent-periwinkle hover:underline"
     >
       {content.wealthData.widLinkLabel}
-    </a>
-  );
-
-  const forbesLink = (
-    <a
-      href="https://www.forbes.com/real-time-billionaires/"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-accent-periwinkle hover:underline"
-    >
-      {content.billionaireComparison.forbesLinkLabel}
     </a>
   );
 
@@ -129,32 +117,6 @@ export default function MethodologyContent({
               ),
             })}
           </p>
-        </section>
-
-        {/* Billionaire Comparison */}
-        <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
-            {content.billionaireComparison.heading}
-          </h2>
-          <p className="text-text-secondary leading-relaxed mb-4">
-            {renderTemplate(content.billionaireComparison.bodyOneTemplate, {
-              forbesLink,
-            })}
-          </p>
-          <p className="text-text-secondary leading-relaxed">
-            {content.billionaireComparison.bodyTwo}
-          </p>
-        </section>
-
-        {/* Tax Rate Data Sources */}
-        <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
-            {content.taxData.heading}
-          </h2>
-          <p className="text-text-secondary leading-relaxed mb-6">
-            {content.taxData.body}
-          </p>
-          <TaxSourcesTable />
         </section>
 
         {/* Limitations */}

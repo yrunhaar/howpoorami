@@ -7,18 +7,18 @@ import { buildRedirects, legacyToNew, renderRedirectsFile, toPathname } from "@f
 import { ALL_COUNTRY_MAP } from "@/data/countries-extended";
 import { countrySlug, resolveCountryCode } from "@/lib/seo";
 import { countryMetadata, homeMetadata, sectionMetadata } from "@/lib/page-meta";
-import { createSiteRouter, router } from "@/site.config";
+import { REMOVED_SECTIONS, createSiteRouter, router } from "@/site.config";
 
 const root = resolve(__dirname, "../..");
 const legacy = readFileSync(resolve(root, "data/legacy-urls.txt"), "utf8").split("\n").filter(Boolean);
 const iso2ToSlug = Object.fromEntries(COUNTRIES.map((c) => [c.iso2.toLowerCase(), c.slug]));
-const ctx = { router, iso2ToSlug };
+const ctx = { router, iso2ToSlug, removedSections: REMOVED_SECTIONS };
 const existing = new Set(router.routes().map((r) => r.url));
 
 describe("slug <-> ISO mapping", () => {
   it("round-trips every published country", () => {
     const countries = COUNTRIES.filter((c) => c.iso2 in ALL_COUNTRY_MAP);
-    expect(countries.length).toBe(30);
+    expect(countries.length).toBe(router.config.countrySlugs.length);
     for (const c of countries) {
       expect(countrySlug(c.iso2)).toBe(c.slug);
       expect(resolveCountryCode(c.slug)).toBe(c.iso2);
@@ -73,7 +73,8 @@ describe("legacy redirect map", () => {
     expect(lines).toContain("/en/de /germany 301");
     expect(lines).toContain("/us /united-states 301");
     expect(lines).toContain("/fr/us /fr/united-states 301");
-    expect(lines).toContain("/how-long/us /how-long/united-states 301");
+    expect(lines).toContain("/how-long/us /compare-countries 301");
+    expect(lines).toContain("/de/how-long /de/compare-countries 301");
     expect(lines).toContain("/de/de /de/germany 301");
   });
 
@@ -90,11 +91,11 @@ describe("legacy redirect map", () => {
   });
 
   it("does not redirect a removed country", () => {
-    const fewer = { router: createSiteRouter(() => COUNTRIES.filter((c) => c.iso2 !== "AU" && c.iso2 in ALL_COUNTRY_MAP)), iso2ToSlug };
+    const fewer = { router: createSiteRouter(() => COUNTRIES.filter((c) => c.iso2 !== "AT" && c.iso2 in ALL_COUNTRY_MAP)), iso2ToSlug, removedSections: REMOVED_SECTIONS };
     const build = buildRedirects(legacy, fewer);
-    expect(build.lines.some((l) => l.includes("australia"))).toBe(false);
-    expect(build.gone).toEqual(expect.arrayContaining(["/au", "/de/au", "/how-long/au"]));
-    expect(legacyToNew("/au", fewer)).toEqual({ kind: "gone" });
+    expect(build.lines.some((l) => l.includes("austria"))).toBe(false);
+    expect(build.gone).toEqual(expect.arrayContaining(["/at", "/de/at"]));
+    expect(legacyToNew("/at", fewer)).toEqual({ kind: "gone" });
   });
 
   it("matches the committed public/_redirects", () => {

@@ -3,7 +3,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.frankfurter.dev; frame-ancestors 'none'; object-src 'none'; base-uri 'self'
   # CSP note: 'unsafe-inline' is required because Next.js injects varying
   # inline hydration scripts per page. Do NOT add a sha256/nonce hash here —
   # the presence of a hash causes browsers to ignore 'unsafe-inline', which

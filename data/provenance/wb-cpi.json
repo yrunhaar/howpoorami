@@ -1,0 +1,17 @@
+{
+  "dataset": "wb-cpi",
+  "source_id": "wb-cpi",
+  "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2025,
+  "vintage": "y2025",
+  "sha256": "8a0bdd3103413e8256044f0643d89a08fd2aa34fff6c405d8729bc3cda17822e",
+  "snapshot_sha256": "489d447e97c445f0b3381f1a33420522548031cdeb9cd2281f733fa19093552b",
+  "rows": 192,
+  "countries": 192,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

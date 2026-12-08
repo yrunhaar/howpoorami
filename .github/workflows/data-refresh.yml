@@ -1,0 +1,113 @@
+name: data-refresh
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: "Only refresh this dataset id (default: all)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  checks: read
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      pushed_sha: ${{ steps.push.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.DATA_BOT_TOKEN || github.token }} # a PAT/App token is needed for the push to trigger Workers Builds
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --prefer-offline
+      - name: Refresh datasets
+        id: refresh
+        env:
+          WID_API_KEY: ${{ secrets.WID_API_KEY }}
+          REFRESH_RESULT: ${{ runner.temp }}/refresh-result.json
+        run: |
+          set +e
+          if [ -n "${{ inputs.dataset }}" ]; then pnpm data:refresh --dataset "${{ inputs.dataset }}"; else pnpm data:refresh; fi
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Verify and build the model before committing
+        run: pnpm data:verify && pnpm data:generate && npx vitest run scripts/data src/family/data
+      - name: Commit or open a PR depending on the size of the diff
+        id: push
+        env:
+          GH_TOKEN: ${{ secrets.DATA_BOT_TOKEN || github.token }}
+          RESULT: ${{ runner.temp }}/refresh-result.json
+        run: |
+          set -e
+          git config user.name "howpoorami-data-bot"
+          git config user.email "data-bot@users.noreply.github.com"
+          if git diff --quiet -- data; then echo "no data changes"; exit 0; fi
+          LINES=$(git diff --numstat -- data/provenance data/changes.jsonl | awk '{s+=$1+$2} END{print s+0}')
+          if [ "$LINES" -le 60 ]; then
+            git add data
+            git commit -m "data: refresh snapshots ($(date -u +%F))"
+            git push origin HEAD:main
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          else
+            BR="data-hold/$(date -u +%F)"
+            git checkout -b "$BR"
+            git add data
+            git commit -m "data: large refresh needs review ($(date -u +%F))"
+            git push -f origin "$BR"
+            TITLE="data-hold: large snapshot change $(date -u +%F)"
+            gh pr list --state open --search "in:title data-hold" --json number --jq '.[0].number' | grep -q . \
+              || gh pr create --base main --head "$BR" --title "$TITLE" --label data-hold --body "Provenance diff exceeded the auto-commit threshold. See data/changes.jsonl."
+          fi
+      - name: Open an issue on fetch or validation failure (deduped by title)
+        if: steps.refresh.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ runner.temp }}/refresh-result.json
+        run: |
+          TITLE="data-fail: refresh $(date -u +%F)"
+          BODY=$(jq -r '.reports[] | select(.outcome=="fail" or .outcome=="hold") | "- \(.dataset): \(.outcome) \(.reasons|join("; "))"' "$RESULT")
+          N=$(gh issue list --state open --search "in:title data-fail" --json number --jq '.[0].number')
+          if [ -n "$N" ]; then gh issue comment "$N" --body "$BODY"; else gh issue create --title "$TITLE" --label data-fail --body "$BODY"; fi
+
+  verify-deploy:
+    needs: refresh
+    if: needs.refresh.outputs.pushed_sha != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      checks: read
+      issues: write
+      contents: read
+    steps:
+      - name: Wait for the Workers Build check, then compare the live commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.refresh.outputs.pushed_sha }}
+        run: |
+          for i in $(seq 1 90); do
+            S=$(gh api "repos/${{ github.repository }}/commits/$SHA/check-runs" --jq '[.check_runs[] | select(.app.slug=="cloudflare-workers-and-pages")][0].conclusion // "pending"')
+            [ "$S" != "pending" ] && [ "$S" != "null" ] && break
+            sleep 15
+          done
+          LIVE=$(curl -fsS --max-time 30 https://howpoorami.org/data/status.json | jq -r .commit || echo none)
+          if [ "$S" != "success" ] || [ "$LIVE" != "$SHA" ]; then
+            gh issue create --title "deploy-fail: $SHA" --label deploy-fail --body "check=$S live=$LIVE expected=$SHA"
+            exit 1
+          fi

@@ -12,7 +12,7 @@
  * Year: 2023
  */
 
-import rawPPP from "../../data/raw/ppp-factors.json";
+import rawPPP from "../generated/ppp-factors.json";
 
 const factors = (rawPPP as { factors: Record<string, number> }).factors ?? {};
 

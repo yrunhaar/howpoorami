@@ -29,7 +29,6 @@ export default function Footer() {
       title: chrome.explore,
       links: [
         { href: p("/"), label: t.nav.home },
-        { href: p("/how-long"), label: t.nav.howLong },
         { href: p("/compare-countries"), label: t.nav.compareCountries },
         { href: p("/map"), label: t.nav.map },
         { href: p("/report"), label: t.nav.report },

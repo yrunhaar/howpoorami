@@ -1,0 +1,17 @@
+{
+  "dataset": "wid-wealth",
+  "source_id": "wid-wealth",
+  "source_url": "https://wid.world/data/",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2024,
+  "vintage": "y2024",
+  "sha256": "5db7b996071dfb5eaaf75d0a58f8889ec9569c5e80978a84b8d4ee87e14e64a1",
+  "snapshot_sha256": "5aacce2dcc18776aef35fa06d54612ae1bd7b35ac3a07cad11e1b78c590b96e1",
+  "rows": 6709,
+  "countries": 37,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

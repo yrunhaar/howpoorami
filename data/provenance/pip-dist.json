@@ -1,0 +1,17 @@
+{
+  "dataset": "pip-dist",
+  "source_id": "pip-dist",
+  "source_url": "https://pip.worldbank.org/",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2025,
+  "vintage": "20260922",
+  "sha256": "aa43905c569d3dd6d9d778c485cd71ea0003bfbf0724c75efe14edfae62cb285",
+  "snapshot_sha256": "bf74ae8ed63c0ad5ceae5008de5efb91b720e7441d18d00b49eeca0c2d98dc69",
+  "rows": 1750,
+  "countries": 125,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

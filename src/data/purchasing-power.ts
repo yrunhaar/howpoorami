@@ -1,11 +1,11 @@
 /**
  * Purchasing power / wages vs. cost of living data.
  *
- * Data source:  data/raw/purchasing-power.json (fetched by scripts/fetch-all-data.mjs)
+ * Data source:  data/purchasing-power.json (static snapshot, no automated refresh yet)
  * Sources:      OECD (wages), World Bank (CPI), BIS/FRED (house prices)
  */
 
-import rawPurchasingPower from "../../data/raw/purchasing-power.json";
+import rawPurchasingPower from "../../data/purchasing-power.json";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 

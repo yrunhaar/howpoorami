@@ -1,0 +1,17 @@
+{
+  "dataset": "eurostat-income",
+  "source_id": "eurostat-income",
+  "source_url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di01",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2025,
+  "vintage": "y2025",
+  "sha256": "e151140c6205d51f1a13105414b16ae50e949996754e535681cbe4e917614536",
+  "snapshot_sha256": "cf03735c583b1e9768e004127388aa8bf933518b723d2073eca473cea832d782",
+  "rows": 34,
+  "countries": 34,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

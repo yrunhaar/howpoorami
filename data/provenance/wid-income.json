@@ -1,0 +1,17 @@
+{
+  "dataset": "wid-income",
+  "source_id": "wid-income",
+  "source_url": "https://wid.world/data/",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2025,
+  "vintage": "y2025",
+  "sha256": "6022672a942b63e8ae4e9f279cebd2705ffe5f413d5aaf206e2e14c9e4d79fd7",
+  "snapshot_sha256": "c7ee51a65f39dab6a54e1e0ba5b12543f5dba4428d14b78f295d4cd683e66524",
+  "rows": 2480,
+  "countries": 155,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

@@ -4,7 +4,7 @@ import { useMemo, useState, useCallback } from "react";
 import { Group } from "@visx/group";
 import { motion, AnimatePresence } from "framer-motion";
 import { type CountryData } from "@/data/wealth-data";
-import { getDetailedShares, type DetailedWealthShares } from "@/data/billionaires";
+import { getDetailedShares, type DetailedWealthShares } from "@/data/detailed-shares";
 import { formatNumber } from "@/lib/format";
 import { useDictionary } from "@/components/LanguageProvider";
 import { interpolate, type Dictionary } from "@/lib/i18n/dictionary";

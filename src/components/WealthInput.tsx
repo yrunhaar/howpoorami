@@ -13,7 +13,6 @@ import { type CountryData, findPercentile } from "@/data/wealth-data";
 import { formatCurrency, getCurrencySymbol } from "@/lib/format";
 import { toUSD, fromUSD } from "@/lib/currency";
 import { getPercentileLineFor } from "@/lib/i18n/content/comedic";
-import { RICHEST_BY_COUNTRY } from "@/data/billionaires";
 import {
   type IncomeFactors,
   type PercentileRange,
@@ -21,12 +20,6 @@ import {
   estimateWealthRange,
   computePercentileRange,
 } from "@/lib/wealth-estimate";
-import {
-  adjustPercentileForAge,
-  hasAgeData,
-  AGE_GROUP_LABELS,
-  type AgeAdjustedResult,
-} from "@/data/age-adjustment";
 import {
   useShareableState,
   type ShareableState,
@@ -58,7 +51,6 @@ export default function WealthInput({
   );
   const [refinePanelOpen, setRefinePanelOpen] = useState(false);
   const [ageInput, setAgeInput] = useState("");
-  const [ageResult, setAgeResult] = useState<AgeAdjustedResult | null>(null);
   const refinePanelRef = useRef<HTMLDivElement>(null);
 
   // Shareable URL state — read once on mount, write on each input change
@@ -203,30 +195,6 @@ export default function WealthInput({
     pushState(state);
   }, [mode, inputValue, ageInput, pushState, initialUrlState]);
 
-  // Compute age-adjusted percentile when age or wealth changes
-  useEffect(() => {
-    const age = parseInt(ageInput, 10);
-    if (!Number.isFinite(age) || age < 18 || age > 120 || percentile === null) {
-      setAgeResult(null);
-      return;
-    }
-    if (!hasAgeData(country.code)) {
-      setAgeResult(null);
-      return;
-    }
-    // Get the USD wealth from the current input
-    if (inputValue.length === 0 || inputValue === "-") {
-      setAgeResult(null);
-      return;
-    }
-    const parsed = parseInt(inputValue, 10);
-    if (!Number.isFinite(parsed)) { setAgeResult(null); return; }
-    const usd = mode === "income"
-      ? estimateWealthRange(toUSD(parsed, country.currency), country, incomeFactors, country.currency).mid
-      : toUSD(parsed, country.currency);
-    setAgeResult(adjustPercentileForAge(usd, age, country));
-  }, [ageInput, percentile, inputValue, country, mode, incomeFactors]);
-
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       // Strip everything except digits and leading minus (wealth can be negative)
@@ -354,24 +322,6 @@ export default function WealthInput({
         />
       </div>
 
-      {/* Optional age input */}
-      {percentile !== null && hasAgeData(country.code) && (
-        <div className="mt-3 flex items-center justify-center gap-2">
-          <label htmlFor="age-input" className="text-text-muted text-xs">
-            {t.input.ageOptional}
-          </label>
-          <input
-            id="age-input"
-            type="text"
-            inputMode="numeric"
-            value={ageInput}
-            onChange={(e) => setAgeInput(e.target.value.replace(/[^0-9]/g, "").slice(0, 3))}
-            placeholder={t.input.agePlaceholder}
-            className="w-16 px-2 py-1 rounded-lg text-center text-sm tabular-nums bg-bg-card border border-border-subtle text-text-primary placeholder:text-text-muted/40 focus:outline-none focus:border-accent-periwinkle/50 transition-colors"
-          />
-        </div>
-      )}
-
       {/* Income refinement panel */}
       {mode === "income" && (
         <div ref={refinePanelRef}>
@@ -437,27 +387,6 @@ export default function WealthInput({
             <PercentilePreciseDisplay percentile={percentile} />
           )}
 
-          {/* Age-adjusted result */}
-          {ageResult && (
-            <div className="mt-3 bg-accent-periwinkle/5 border border-accent-periwinkle/15 rounded-xl px-4 py-3 max-w-sm mx-auto">
-              <p className="text-text-secondary text-xs mb-1">
-                For your age group ({AGE_GROUP_LABELS[ageResult.ageGroup]}):
-              </p>
-              <p className="text-2xl font-bold tabular-nums">
-                <span className={percentileColor(ageResult.ageAdjustedPercentile)}>
-                  {ageResult.ageAdjustedPercentile.toFixed(1)}%
-                </span>
-              </p>
-              <p className="text-text-muted text-[10px] mt-1">
-                {ageResult.ageAdjustedPercentile > ageResult.overallPercentile
-                  ? `You're doing better among your age peers than overall (${ageResult.overallPercentile.toFixed(1)}%)`
-                  : ageResult.ageAdjustedPercentile < ageResult.overallPercentile
-                    ? `Your age group typically has more wealth — your overall rank (${ageResult.overallPercentile.toFixed(1)}%) is higher`
-                    : "Your ranking is similar among your age peers"}
-              </p>
-            </div>
-          )}
-
           {comedic && (
             <p className="text-text-muted text-sm mt-3 italic max-w-sm mx-auto">
               {comedic}
@@ -497,53 +426,6 @@ export default function WealthInput({
             shareUrl={buildUrl({ mode, amount: inputValue, age: ageInput })}
           />
 
-          {/* Cross-link to How Long page */}
-          {(() => {
-            const richest = RICHEST_BY_COUNTRY[country.code];
-            if (!richest || country.code === "GLOBAL") return null;
-
-            // Estimate annual income in local currency for the link
-            const incomeForLink = mode === "income" && inputValue
-              ? inputValue
-              : null;
-
-            const howLongPath = `/how-long/${countrySlug(country.code)}`;
-            const compareUrl = incomeForLink
-              ? `${localePath(locale, howLongPath)}?income=${incomeForLink}`
-              : localePath(locale, howLongPath);
-
-            // Calculate gap to top 1%
-            const totalWealth = country.meanWealthPerAdult * country.population * 1_000_000;
-            const adults = country.population * 1_000_000;
-            const avgTop1Wealth = (totalWealth * country.wealthShares.top1 / 100) / (adults * 0.01);
-            const avgTop1Local = fromUSD(avgTop1Wealth, country.currency);
-
-            return (
-              <div className="mt-5 pt-4 border-t border-border-subtle/50 max-w-sm mx-auto">
-                <p className="text-text-muted text-xs mb-1">
-                  {interpolate(t.home.avgTop1WealthTemplate, {
-                    amount: formatCurrency(avgTop1Local, country.currency),
-                  })}
-                </p>
-                <p className="text-text-muted text-xs mb-3">
-                  {interpolate(t.home.richestInCountryTemplate, {
-                    country: country.name,
-                    name: richest.name,
-                    amount: formatCurrency(
-                      fromUSD(richest.netWorth, country.currency),
-                      country.currency,
-                    ),
-                  })}
-                </p>
-                <Link
-                  href={compareUrl}
-                  className="inline-block text-accent-periwinkle text-xs font-medium hover:underline"
-                >
-                  {t.home.seeMatchThemLink}
-                </Link>
-              </div>
-            );
-          })()}
         </div>
       )}
 

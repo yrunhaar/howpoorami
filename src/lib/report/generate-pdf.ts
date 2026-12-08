@@ -41,7 +41,6 @@ import {
   type HistoricalPoint,
   type ShareDistribution,
 } from "@/data/wealth-data";
-import { RICHEST_BY_COUNTRY } from "@/data/billionaires";
 import { toUSD, fromUSD } from "@/lib/currency";
 import { formatCurrency } from "@/lib/format";
 import { getDictionary } from "@/lib/i18n";
@@ -1020,8 +1019,6 @@ function drawScaleGap(ctx: DrawContext, netWorthUSD: number): void {
   // * mean wealth / 0.01 — same calculation the StatisticsSection uses.
   const top1AvgUSD =
     ((country.wealthShares.top1 / 100) * country.meanWealthPerAdult) / 0.01;
-  const richest = RICHEST_BY_COUNTRY[country.code];
-  const richestUSD = richest?.netWorth ?? null;
 
   type Row = {
     readonly label: string;
@@ -1034,9 +1031,6 @@ function drawScaleGap(ctx: DrawContext, netWorthUSD: number): void {
     { label: t.report.pdfScaleLabelMedian, valueUSD: country.medianWealthPerAdult, color: C.sage },
     { label: t.report.pdfScaleLabelMean, valueUSD: country.meanWealthPerAdult, color: C.periwinkle },
     { label: t.report.pdfScaleLabelTop1Avg, valueUSD: top1AvgUSD, color: C.rose },
-    ...(richestUSD
-      ? [{ label: t.report.pdfScaleLabelRichest, valueUSD: richestUSD, color: C.lavender } as const]
-      : []),
   ];
 
   // Log-scale: width is proportional to log10(value). Find the max log

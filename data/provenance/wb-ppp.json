@@ -1,0 +1,17 @@
+{
+  "dataset": "wb-ppp",
+  "source_id": "wb-ppp",
+  "source_url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2025,
+  "vintage": "y2025",
+  "sha256": "08567178ac0bcc97dde128b039c6ccf0fe1c7ec97574486f1ca7d9a5fc60da2f",
+  "snapshot_sha256": "1eee52eb98d8eec08438874fa581f8c9de26b64e58e37d787bd17224306ecbc6",
+  "rows": 208,
+  "countries": 208,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

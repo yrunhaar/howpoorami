@@ -49,3 +49,7 @@ AGENTS.md
 .cursor/
 .aider*
 copilot-*
+
+# generated data modules (rebuilt by prebuild)
+src/generated/
+data/.refresh-result.json

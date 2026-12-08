@@ -7,14 +7,12 @@ import { getDictionary, interpolate, type Dictionary } from "@/lib/i18n";
 import { getCountryBySlug } from "@family/i18n/countries";
 import type { LocaleCode } from "@family/i18n/locales";
 import { buildMetadata } from "@family/seo/metadata";
-import { RICHEST_BY_COUNTRY } from "@/data/billionaires";
 import { SITE_OG_IMAGE, SITE_URL } from "@/site.config";
 import { resolveCountryCode } from "@/lib/seo";
 
 type Meta = Dictionary["meta"];
 
 const SECTION_KEYS: Readonly<Record<string, readonly [keyof Meta, keyof Meta]>> = {
-  "how-long": ["compareTitle", "compareDescription"],
   "compare-countries": ["compareCountriesTitle", "compareCountriesDescription"],
   report: ["reportTitle", "reportDescription"],
   map: ["mapTitle", "mapDescription"],
@@ -58,20 +56,5 @@ export function countryMetadata(locale: LocaleCode, countrySlug: string): Metada
     description: interpolate(meta.countryDescriptionTemplate, vars),
     ogTitle: interpolate(meta.countryOgTitleTemplate, vars),
     ogDescription: interpolate(meta.countryOgDescriptionTemplate, vars),
-  });
-}
-
-export function nestedCountryMetadata(locale: LocaleCode, section: string, countrySlug: string): Metadata {
-  const country = getCountryBySlug(countrySlug);
-  const code = resolveCountryCode(countrySlug);
-  if (!country || !code || section !== "how-long") return {};
-  const { meta, common } = base(locale, `/${section}/${countrySlug}`);
-  const richest = RICHEST_BY_COUNTRY[code];
-  const richestSuffix = richest ? ` (${richest.name}, ${(richest.netWorth / 1e9).toFixed(1)}B USD)` : "";
-  const vars = { country: country.forms[locale].name, richestSuffix };
-  return buildMetadata({
-    ...common,
-    title: interpolate(meta.compareCountryTitleTemplate, vars),
-    description: interpolate(meta.compareCountryDescriptionTemplate, vars),
   });
 }

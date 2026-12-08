@@ -1,0 +1,17 @@
+{
+  "dataset": "frankfurter-fx",
+  "source_id": "frankfurter-fx",
+  "source_url": "https://frankfurter.dev/",
+  "licence": "ECB reference rates, free reuse with attribution",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-12-07",
+  "sha256": "d61dcaafb82ef5e15d1846eafa8fe952bcead1e24d36dc7e5b9bbd261bc8a354",
+  "snapshot_sha256": "b1613b44fc6ca72c5c48472e0017b854c23b0c0255964172ee28003e203d15c0",
+  "rows": 30,
+  "countries": 30,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

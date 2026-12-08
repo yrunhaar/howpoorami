@@ -1,17 +1,17 @@
 /**
  * Core wealth data for 5 primary countries.
  *
- * Data source:  data/raw/*.json (fetched by scripts/fetch-all-data.mjs)
+ * Data source:  src/generated/*.json (built from data/snapshots by `pnpm data:generate`)
  * Raw files:
- *   - data/raw/country-metadata.json     — names, populations, currencies
- *   - data/raw/wealth-income-shares.json  — wealth & income distribution shares
- *   - data/raw/wid-historical.json        — historical wealth time series (WID.world)
+ *   - src/generated/country-metadata.json     — names, populations, currencies
+ *   - src/generated/wealth-income-shares.json  — wealth & income distribution shares
+ *   - src/generated/wid-historical.json        — historical wealth time series (WID.world)
  */
 
-import rawMetadata from "../../data/raw/country-metadata.json";
-import rawShares from "../../data/raw/wealth-income-shares.json";
-import rawHistorical from "../../data/raw/wid-historical.json";
-import rawDetailedShares from "../../data/raw/wid-detailed-shares.json";
+import rawMetadata from "../generated/country-metadata.json";
+import rawShares from "../generated/wealth-income-shares.json";
+import rawHistorical from "../generated/wid-historical.json";
+import rawDetailedShares from "../generated/wid-detailed-shares.json";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -389,27 +389,21 @@ export const DATA_SOURCES = [
     accessed: "2026",
   },
   {
-    name: "Forbes Real-Time Billionaires",
-    url: "https://www.forbes.com/real-time-billionaires/",
-    description: "Daily tracking of the world's wealthiest individuals. Net worth figures are estimates based on stock prices, exchange rates, and reported assets.",
-    accessed: "2026",
-  },
-  {
-    name: "OECD Data Explorer",
-    url: "https://data-explorer.oecd.org",
-    description: "Average annual wages, tax statistics, and economic indicators for OECD member countries.",
+    name: "World Bank Poverty and Inequality Platform (PIP)",
+    url: "https://pip.worldbank.org",
+    description: "Household survey distributions (consumption or income per person) for countries without WID coverage.",
     accessed: "2026",
   },
   {
     name: "World Bank Open Data",
     url: "https://data.worldbank.org",
-    description: "Consumer price indices, GDP, and development indicators for all countries.",
+    description: "Population, price levels and PPP conversion factors.",
     accessed: "2026",
   },
   {
-    name: "FRED (Federal Reserve Economic Data)",
-    url: "https://fred.stlouisfed.org",
-    description: "House price indices (BIS residential property prices) and other economic time series.",
+    name: "European Central Bank reference rates via Frankfurter",
+    url: "https://frankfurter.dev",
+    description: "Daily foreign exchange reference rates.",
     accessed: "2026",
   },
 ] as const;

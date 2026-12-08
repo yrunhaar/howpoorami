@@ -1,11 +1,10 @@
 "use client";
 
+import ProvenanceBadge from "@/components/ProvenanceBadge";
 import { useState, useCallback, useEffect } from "react";
 import Link from "next/link";
 import { LazyMotion, domAnimation, m } from "framer-motion";
 import { ALL_COUNTRY_MAP, type AllCountryCode, isAllCountryCode } from "@/data/countries-extended";
-import { RICHEST_BY_COUNTRY } from "@/data/billionaires";
-import { TAX_RATES } from "@/data/tax-rates";
 import { PURCHASING_POWER } from "@/data/purchasing-power";
 import CountrySelector from "@/components/CountrySelector";
 import CurrencySelector from "@/components/CurrencySelector";
@@ -24,7 +23,6 @@ import { countrySlug } from "@/lib/country-slug";
 import WealthDistributionChart from "@/components/WealthDistributionChart";
 import WealthShareBars from "@/components/WealthShareBars";
 import WealthHoardingChart from "@/components/WealthHoardingChart";
-import TaxRateChart from "@/components/TaxRateChart";
 import PurchasingPowerChart from "@/components/PurchasingPowerChart";
 import HistoricalEvolutionChart from "@/components/HistoricalEvolutionChart";
 import StatisticsSection from "@/components/StatisticsSection";
@@ -77,9 +75,7 @@ export default function HomeClient({ initialCountry }: HomeClientProps) {
     }
   }, []);
 
-  const hasTaxData = selectedCountry in TAX_RATES;
   const hasPurchasingPowerData = selectedCountry in PURCHASING_POWER;
-  const hasRichestData = selectedCountry in RICHEST_BY_COUNTRY;
 
   return (
     <LazyMotion features={domAnimation}>
@@ -194,6 +190,7 @@ export default function HomeClient({ initialCountry }: HomeClientProps) {
               {interpolate(t.home.populationVsWealth, { country: country.name })}
             </h3>
             <WealthShareBars country={country} />
+            <ProvenanceBadge dataset="wid-wealth" />
           </m.div>
 
           {/* Scroll indicator */}
@@ -251,38 +248,10 @@ export default function HomeClient({ initialCountry }: HomeClientProps) {
       <section className="px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-6xl mx-auto">
           <StatisticsSection country={country} />
+          <ProvenanceBadge dataset="wid-wealth" />
+          <ProvenanceBadge dataset="frankfurter-fx" />
         </div>
       </section>
-
-      {/* Who Actually Pays? — Tax Rates */}
-      {hasTaxData && (
-        <section className="px-4 sm:px-6 lg:px-8 py-20">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-10">
-              <h2 className="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl font-bold text-text-primary">
-                {t.home.whoActuallyPaysH2}
-              </h2>
-              <p className="text-text-secondary text-lg mt-4 max-w-2xl mx-auto">
-                {t.home.whoActuallyPaysLead}
-              </p>
-            </div>
-
-            <div className="bg-bg-secondary/50 border border-border-subtle rounded-2xl p-4 sm:p-6">
-              <ErrorBoundary>
-                <ResponsiveChart aspectRatio={16 / 9} minHeight={350} maxHeight={500}>
-                  {({ width, height }) => (
-                    <TaxRateChart
-                      countryCode={selectedCountry}
-                      width={width}
-                      height={height}
-                    />
-                  )}
-                </ResponsiveChart>
-              </ErrorBoundary>
-            </div>
-          </div>
-        </section>
-      )}
 
       <hr className="section-divider" />
 
@@ -310,6 +279,7 @@ export default function HomeClient({ initialCountry }: HomeClientProps) {
                 )}
               </ResponsiveChart>
             </ErrorBoundary>
+            <ProvenanceBadge dataset="wid-wealth" />
           </div>
         </div>
       </section>
@@ -344,26 +314,6 @@ export default function HomeClient({ initialCountry }: HomeClientProps) {
         </section>
       )}
 
-      {/* Cross-link to Compare page */}
-      {hasRichestData && !isGlobal && (
-        <section className="px-4 sm:px-6 lg:px-8 py-10">
-          <div className="max-w-6xl mx-auto">
-            <Link
-              href={localePath(locale, `/how-long/${countrySlug(selectedCountry)}`)}
-              className="block bg-accent-periwinkle/8 border border-accent-periwinkle/20 rounded-2xl p-6 sm:p-8 text-center hover:bg-accent-periwinkle/12 hover:border-accent-periwinkle/30 transition-all duration-300"
-            >
-              <p className="text-text-secondary text-base sm:text-lg">
-                {interpolate(t.home.seeBillionaireCta, {
-                  country: country.name,
-                })}
-              </p>
-              <span className="inline-block mt-3 text-accent-periwinkle text-sm font-medium">
-                {t.home.seeBillionaireCtaButton}
-              </span>
-            </Link>
-          </div>
-        </section>
-      )}
 
       {/* Cross-link to Compare Countries page */}
       {!isGlobal && (

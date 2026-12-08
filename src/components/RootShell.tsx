@@ -1,4 +1,5 @@
 import "@/app/globals.css";
+import FxRefresh from "@/components/FxRefresh";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SupportRail from "@/components/SupportRail";
@@ -48,6 +49,7 @@ export default function RootShell({
         <ThemeProvider>
           <LanguageProvider>
             <Navigation />
+            <FxRefresh />
             {children}
             <SupportRail />
             <Footer />

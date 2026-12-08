@@ -1,0 +1,17 @@
+{
+  "dataset": "wid-fx-ppp",
+  "source_id": "wid-fx-ppp",
+  "source_url": "https://wid.world/data/",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2025,
+  "vintage": "y2025",
+  "sha256": "15a1eefaf14573a33bbb84dda6e9908dd0ccd7dc80418d4acb25c6419fff2652",
+  "snapshot_sha256": "46e63a95cb39436e0715aabc4ed10615808d6f413b0ce6bdc3553ca8050fe715",
+  "rows": 3440,
+  "countries": 215,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

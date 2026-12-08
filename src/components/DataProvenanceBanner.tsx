@@ -97,20 +97,6 @@ export default function DataProvenanceBanner() {
                 </td>
                 <td className="py-1.5 text-text-muted">{t.provenance.typeApi}</td>
               </tr>
-              <tr>
-                <td className="py-1.5">{t.provenance.rowBillionaire}</td>
-                <td className="py-1.5">
-                  <a href="https://www.forbes.com/real-time-billionaires/" target="_blank" rel="noopener noreferrer" className="text-accent-periwinkle hover:underline">
-                    Forbes RTB
-                  </a>
-                </td>
-                <td className="py-1.5 text-text-muted">{t.provenance.typeApi}</td>
-              </tr>
-              <tr>
-                <td className="py-1.5">{t.provenance.rowTaxRates}</td>
-                <td className="py-1.5">{t.provenance.rowAcademicPapers}</td>
-                <td className="py-1.5 text-text-muted">{t.provenance.typeManual}</td>
-              </tr>
             </tbody>
           </table>
 

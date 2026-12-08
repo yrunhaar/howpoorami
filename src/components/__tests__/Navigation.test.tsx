@@ -48,7 +48,6 @@ describe("Navigation", () => {
     // The wordmark carries an aria-label; "How Poor Am I?" is also the home nav item
     expect(screen.getByLabelText("How poor am I?")).toBeInTheDocument();
     expect(screen.getAllByText("How Poor Am I?").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText("How Long?")).toBeInTheDocument();
   });
 
   it("home link is active on country routes", () => {
@@ -64,22 +63,11 @@ describe("Navigation", () => {
     expect(activeLink).toBeDefined();
   });
 
-  it("how-long link is active on /how-long routes", () => {
-    mockPathname = "/how-long";
-    render(<Navigation />);
-
-    const howLongLink = screen.getByText("How Long?");
-    expect(howLongLink.getAttribute("aria-current")).toBe("page");
-  });
-
-  it("compare-countries link is active on /compare-countries (and does not also activate How Long?)", () => {
+  it("compare-countries link is active on /compare-countries", () => {
     mockPathname = "/compare-countries";
     render(<Navigation />);
 
     const compareLink = screen.getByText("Compare");
     expect(compareLink.getAttribute("aria-current")).toBe("page");
-
-    const howLongLink = screen.getByText("How Long?");
-    expect(howLongLink.getAttribute("aria-current")).toBeNull();
   });
 });

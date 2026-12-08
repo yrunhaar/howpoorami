@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { type CountryData, getWealthThresholds } from "@/data/wealth-data";
-import { getDetailedShares, type DetailedWealthShares } from "@/data/billionaires";
+import { getDetailedShares, type DetailedWealthShares } from "@/data/detailed-shares";
 import { formatCurrency } from "@/lib/format";
 import { fromUSD } from "@/lib/currency";
 
