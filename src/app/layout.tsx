@@ -1,27 +1,14 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Fira_Code } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SupportRail from "@/components/SupportRail";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import { ThemeProvider } from "@family/ui/ThemeProvider";
+import { ThemeScript } from "@family/theme/ThemeScript";
+import { fontVariables } from "@family/fonts";
 import { LanguageProvider } from "@/components/LanguageProvider";
-import { buildHreflangAlternates } from "@/lib/i18n/urls";
+import { buildHreflangAlternates } from "@family/i18n/urls";
 import { SITE_URL } from "@/lib/seo";
-
-const playfairDisplay = Playfair_Display({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "700"],
-});
-
-const firaCode = Fira_Code({
-  variable: "--font-body",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["300", "400", "500", "700"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://howpoorami.org"),
@@ -99,30 +86,6 @@ export const metadata: Metadata = {
   },
 };
 
-/**
- * Inline script to set the theme before React hydration to prevent flash.
- * Resolution order:
- *   1. user's stored preference (localStorage 'theme'),
- *   2. system preference if it's explicitly dark (prefers-color-scheme: dark),
- *   3. default to light.
- *
- * Only an explicit `prefers-color-scheme: dark` flips us into dark mode 
- * otherwise (including the "no preference" case) we render light. This
- * matches the published default and avoids surprising users who haven't
- * configured a system theme.
- */
-const themeScript = `
-  (function() {
-    try {
-      var stored = localStorage.getItem('theme');
-      var theme = stored || 'light';
-      document.documentElement.setAttribute('data-theme', theme);
-    } catch(e) {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-  })();
-`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -131,11 +94,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfairDisplay.variable} ${firaCode.variable} h-full antialiased`}
+      className={`${fontVariables} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeScript />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -26,8 +26,13 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-vi.mock("@/components/ThemeProvider", () => ({
-  useTheme: () => ({ theme: "dark", toggleTheme: vi.fn() }),
+vi.mock("@family/ui/ThemeProvider", () => ({
+  useTheme: () => ({
+    preference: "dark",
+    theme: "dark",
+    setPreference: vi.fn(),
+    toggleTheme: vi.fn(),
+  }),
 }));
 
 // ── Tests ──────────────────────────────────────────────────────────
@@ -40,9 +45,9 @@ describe("Navigation", () => {
   it("renders nav items", () => {
     render(<Navigation />);
 
-    // "How Poor Am I?" appears as both the brand link and a nav item
-    const howPoorLinks = screen.getAllByText("How Poor Am I?");
-    expect(howPoorLinks.length).toBeGreaterThanOrEqual(2);
+    // The wordmark carries an aria-label; "How Poor Am I?" is also the home nav item
+    expect(screen.getByLabelText("How poor am I?")).toBeInTheDocument();
+    expect(screen.getAllByText("How Poor Am I?").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("How Long?")).toBeInTheDocument();
   });
 

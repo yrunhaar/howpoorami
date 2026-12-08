@@ -1,229 +1,62 @@
 @import "tailwindcss";
+@import "../family/styles/tokens.css";
+@import "../site/accent.css";
+@import "../site/legacy-aliases.css";
 
 /* ==========================================================================
- * Theme: Light Mode (default)
- *
- * Light is the canonical default. Both `:root` and `[data-theme="light"]`
- * resolve to the same palette so the light selector still works for
- * explicit overrides and selectors that combine with `[data-theme="light"]`
- * (e.g. `.shadow-card` rule below).
+ * Theme model
+ * Colours come from tokens.css via light-dark(). The OS preference applies
+ * by default; the header toggle stores "light" | "dark" and the boot script
+ * (family/theme/ThemeScript) sets data-theme on <html> before first paint.
  * ========================================================================== */
-:root,
-[data-theme="light"] {
-  --bg-primary: #f5f0eb;
-  --bg-secondary: #ece5dd;
-  --bg-card: #faf7f4;
-  --bg-card-hover: #f0ebe4;
-  --text-primary: #1c1917;
-  --text-secondary: #44403c;
-  --text-muted: #78716c;
-  --accent-rose: #A5404E;
-  --accent-amber: #997700;
-  --accent-sage: #2D8E7A;
-  --accent-periwinkle: #3170A0;
-  --accent-lavender: #7B3A96;
-  --border-subtle: #d6cfc7;
-  --scrollbar-track: #f5f0eb;
-  --scrollbar-thumb: #d6cfc7;
-  --scrollbar-thumb-hover: #78716c;
-  --selection-bg: rgba(74, 85, 162, 0.2);
-}
 
-/* ==========================================================================
- * Theme: Dark Mode
- *
- * Activated by the inline boot script in layout.tsx when the user has a
- * stored preference for dark, or when their system reports
- * `prefers-color-scheme: dark`.
- * ========================================================================== */
-[data-theme="dark"] {
-  --bg-primary: #0b0f1a;
-  --bg-secondary: #101724;
-  --bg-card: #151d2e;
-  --bg-card-hover: #1c2640;
-  --text-primary: #e4e7ed;
-  --text-secondary: #919bb0;
-  --text-muted: #8090a8;
-  --accent-rose: #CC6677;
-  --accent-amber: #DDCC77;
-  --accent-sage: #44AA99;
-  --accent-periwinkle: #88CCEE;
-  --accent-lavender: #AA4499;
-  --border-subtle: #1f2942;
-  --scrollbar-track: #0b0f1a;
-  --scrollbar-thumb: #1f2942;
-  --scrollbar-thumb-hover: #5b6478;
-  --selection-bg: rgba(146, 158, 232, 0.3);
-}
-
-/* ==========================================================================
- * Tailwind Theme Tokens
- * ========================================================================== */
-@theme inline {
-  --color-bg-primary: var(--bg-primary);
-  --color-bg-secondary: var(--bg-secondary);
-  --color-bg-card: var(--bg-card);
-  --color-bg-card-hover: var(--bg-card-hover);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-  --color-accent-rose: var(--accent-rose);
-  --color-accent-amber: var(--accent-amber);
-  --color-accent-sage: var(--accent-sage);
-  --color-accent-periwinkle: var(--accent-periwinkle);
-  --color-accent-lavender: var(--accent-lavender);
-  --color-border-subtle: var(--border-subtle);
-  --font-sans: var(--font-body);
-  --font-serif: var(--font-heading);
-}
-
-/* ==========================================================================
- * Base Styles
- * ========================================================================== */
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-body), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* Theme transition for all themed elements */
-*,
-*::before,
-*::after {
-  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
-  transition-duration: 0.3s;
-  transition-timing-function: ease;
-}
-
-/* Exclude animations/transforms from theme transition override */
-[class*="animate-"],
-[class*="transition-"],
-.motion-safe\:animate- {
-  transition-property: all;
-}
-
 /* ==========================================================================
- * Scrollbar
- * ========================================================================== */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--scrollbar-track);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-thumb);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-thumb-hover);
-}
-
-/* ==========================================================================
- * Utilities
+ * Utilities carried over from the previous design
  * ========================================================================== */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-::selection {
-  background: var(--selection-bg);
-  color: var(--text-primary);
-}
-
-/* ==========================================================================
- * Animation safety: ensure content is visible even if Framer Motion stalls.
- * After 2s, force opacity to 1 so users never see a blank page.
- * ========================================================================== */
+/* Animation safety: ensure content is visible even if Framer Motion stalls.
+ * TODO(design phase 3): remove with framer-motion; never SSR opacity: 0. */
 @keyframes ensure-visible {
   to { opacity: 1; transform: none; }
 }
-
 main [style*="opacity"] {
   animation: ensure-visible 0s 2s forwards;
 }
 
-/* ==========================================================================
- * Dropdown portal animation
- * ========================================================================== */
 @keyframes dropdown-in {
-  from {
-    opacity: 0;
-    transform: scaleY(0.95) translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: scaleY(1) translateY(0);
-  }
+  from { opacity: 0; transform: scaleY(0.95) translateY(-4px); }
+  to { opacity: 1; transform: scaleY(1) translateY(0); }
 }
-
 .animate-dropdown-in {
-  animation: dropdown-in 0.18s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: dropdown-in var(--dur-fast) var(--ease-out) forwards;
   transform-origin: top center;
 }
 
-/* ==========================================================================
- * Accessibility: Reduced motion
- * ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+/* Cards: hairline in light, no shadow (elevation = lighter surface in dark). */
+.shadow-card {
+  box-shadow: var(--elev-1);
 }
 
-/* ==========================================================================
- * Accessibility: Focus visible
- * ========================================================================== */
-:focus-visible {
-  outline: 2px solid var(--accent-periwinkle);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* Light-mode card shadow. Applies whenever the document is NOT in dark
- * mode — i.e. the default `:root` palette as well as the explicit
- * `[data-theme="light"]` override. */
-:root:not([data-theme="dark"]) .shadow-card,
-[data-theme="light"] .shadow-card {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
-}
-
-/* ==========================================================================
- * Typography polish — break the monotony of uniform heading sizes
- * ========================================================================== */
-
-/* Numbered stat callouts — extra tight tracking for big numbers */
 .stat-callout {
   letter-spacing: -0.02em;
   line-height: 1;
 }
 
-/* Section divider — subtle horizontal rule between major sections */
 .section-divider {
   border: none;
   height: 1px;
   background: linear-gradient(
     to right,
     transparent,
-    var(--border-subtle) 20%,
-    var(--border-subtle) 80%,
+    var(--hairline) 20%,
+    var(--hairline) 80%,
     transparent
   );
   margin: 3rem auto;
