@@ -86,17 +86,20 @@ jobs:
             git commit -m "data: large refresh needs review ($(date -u +%F))"
             git push -f origin "$BR"
             TITLE="data-hold: large snapshot change $(date -u +%F)"
+            gh label create data-hold --color FBCA04 --description "large data refresh awaiting review" 2>/dev/null || true
             gh pr list --state open --search "in:title data-hold" --json number --jq '.[0].number' | grep -q . \
               || gh pr create --base main --head "$BR" --title "$TITLE" --label data-hold --body "Provenance diff exceeded the auto-commit threshold. See data/changes.jsonl."
           fi
       - name: Open an issue on fetch or validation failure (deduped by title)
-        if: steps.refresh.outputs.code != '0'
+        if: failure() || steps.refresh.outputs.code != '0'
         env:
           GH_TOKEN: ${{ github.token }}
           RESULT: ${{ runner.temp }}/refresh-result.json
         run: |
+          gh label create data-fail --color B60205 --description "data refresh failed" 2>/dev/null || true
           TITLE="data-fail: refresh $(date -u +%F)"
-          BODY=$(jq -r '.reports[] | select(.outcome=="fail" or .outcome=="hold") | "- \(.dataset): \(.outcome) \(.reasons|join("; "))"' "$RESULT")
+          BODY=$(jq -r '.reports[] | select(.outcome=="fail" or .outcome=="hold") | "- \(.dataset): \(.outcome) \(.reasons|join("; "))"' "$RESULT" 2>/dev/null || true)
+          [ -n "$BODY" ] || BODY="Refresh, verify or generate failed after the fetch step. See workflow run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           N=$(gh issue list --state open --search "in:title data-fail" --json number --jq '.[0].number')
           if [ -n "$N" ]; then gh issue comment "$N" --body "$BODY"; else gh issue create --title "$TITLE" --label data-fail --body "$BODY"; fi
 
@@ -122,6 +125,7 @@ jobs:
           done
           LIVE=$(curl -fsS --max-time 30 https://howpoorami.org/data/status.json | jq -r .commit || echo none)
           if [ "$S" != "success" ] || [ "$LIVE" != "$SHA" ]; then
+            gh label create deploy-fail --color B60205 --description "deploy did not match the pushed commit" 2>/dev/null || true
             gh issue create --title "deploy-fail: $SHA" --label deploy-fail --body "check=$S live=$LIVE expected=$SHA"
             exit 1
           fi

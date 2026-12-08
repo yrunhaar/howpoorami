@@ -1,6 +1,6 @@
 "use client";
 
-import { useLanguage } from "@/components/LanguageProvider";
+import { useLanguage, useDictionary } from "@/components/LanguageProvider";
 import { UI_COPY } from "@family/i18n/ui-copy";
 import { fmtNumber, fmtPercent, intlLocale } from "@family/lib/format";
 import type { LocaleCode } from "@family/i18n/locales";
@@ -81,6 +81,7 @@ export default function WealthDistributionChart({
 }: WealthDistributionChartProps) {
   const { locale } = useLanguage();
   const ui = UI_COPY[locale];
+  const t = useDictionary();
   const [zoom, setZoom] = useState<ZoomLevel>("overview");
   const [expandedLabels, setExpandedLabels] = useState<ReadonlySet<string>>(new Set());
 
@@ -365,7 +366,7 @@ export default function WealthDistributionChart({
           </div>
           <span>{ui.populationShare}</span>
         </div>
-        <span className="text-fg-muted">Click any group for details</span>
+        <span className="text-fg-muted">{t.map.groupHint}</span>
       </div>
     </div>
   );

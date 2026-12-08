@@ -77,17 +77,12 @@ const en: FaqContent = {
     {
       question: "Where does the data come from?",
       answer:
-        "All data is fetched programmatically from public APIs by a single open-source script. Wealth shares, income shares, mean/median wealth, and Gini coefficients come from the WID.world API (World Inequality Database). Population data comes from the World Bank API. Exchange rates come from the European Central Bank. Billionaire net worth comes from the Forbes Real-Time Billionaires list. Tax rate data is the one exception. It is manually compiled from academic papers and government tax statistics.",
+        "All data is fetched programmatically from public APIs by a single open-source script. Wealth shares, income shares, mean and median wealth, and Gini coefficients come from the WID.world API (World Inequality Database). For countries without WID coverage, survey-based income or consumption figures come from the World Bank Poverty and Inequality Platform (2021 PPP dollars). Population and PPP factors come from the World Bank. Exchange rates are European Central Bank reference rates via Frankfurter. Every figure on a page shows its source and year.",
     },
     {
       question: "Why does the bottom 50% own so little?",
       answer:
         "Wealth is far more concentrated than income. The bottom 50% in most countries holds between 1% and 5% of total wealth. This happens because wealth accumulates over time through asset appreciation (property, stocks), inheritance, and compound returns. Mechanisms that disproportionately benefit those who already have capital. Meanwhile, many people carry debts that offset or exceed their assets, leaving them with zero or negative net wealth.",
-    },
-    {
-      question: "How is the billionaire comparison calculated?",
-      answer:
-        "It is a simple division: the billionaire's net worth divided by your annual income gives the number of years it would take you to earn the equivalent amount (before taxes, with no spending). The result is then expressed in relatable units. Years, lifetimes, or historical eras. To make the scale of the gap tangible.",
     },
     {
       question: "Can wealth inequality be reduced?",
@@ -102,7 +97,7 @@ const en: FaqContent = {
     {
       question: "How often is the data updated?",
       answer:
-        "All data is fetched at build time from public APIs. No external calls are made when you use the tool. The fetch script can be re-run at any time to pull the latest data from WID.world, World Bank, ECB, and Forbes. In practice, the underlying research databases are updated annually, so the data typically reflects the most recent available year for each country (2022-2024 depending on the variable and country).",
+        "All data is fetched at build time from public APIs. No external calls are made when you use the tool. The fetch script can be re-run at any time to pull the latest data from WID.world, the World Bank and the ECB. In practice, the underlying research databases are updated annually, so the data typically reflects the most recent available year for each country (2022-2024 depending on the variable and country).",
     },
     {
       question: "Is How Poor Am I? open source?",
@@ -170,17 +165,12 @@ const es: FaqContent = {
     {
       question: "¿De dónde vienen los datos?",
       answer:
-        "Todos los datos se obtienen automáticamente desde APIs públicas mediante un único script open source. Las cuotas de riqueza, las cuotas de ingreso, la riqueza media/mediana y los coeficientes de Gini provienen de la API de WID.world. La población viene del Banco Mundial. Los tipos de cambio del Banco Central Europeo. La fortuna de los millonarios de la lista en tiempo real de Forbes. Los datos de tipos impositivos son la excepción. Se compilan manualmente desde artículos académicos y estadísticas tributarias oficiales.",
+        "Todos los datos se obtienen automáticamente de APIs públicas mediante un único script de código abierto. Las cuotas de riqueza y de ingreso, la riqueza media y mediana y los coeficientes de Gini proceden de la API de WID.world (World Inequality Database). Para los países sin cobertura de WID, las cifras de ingreso o consumo basadas en encuestas proceden de la Plataforma de Pobreza y Desigualdad del Banco Mundial (dólares PPA de 2021). La población y los factores de PPA proceden del Banco Mundial. Los tipos de cambio son los de referencia del Banco Central Europeo, vía Frankfurter. Cada cifra muestra su fuente y su año.",
     },
     {
       question: "¿Por qué el 50% más pobre posee tan poco?",
       answer:
         "La riqueza está mucho más concentrada que los ingresos. El 50% inferior de la mayoría de los países posee entre el 1% y el 5% de la riqueza total. Esto se debe a que la riqueza se acumula con el tiempo mediante apreciación de activos (vivienda, acciones), herencia y rendimientos compuestos. Mecanismos que benefician desproporcionadamente a quienes ya tienen capital. Mientras tanto, muchas personas cargan con deudas que igualan o superan sus activos.",
-    },
-    {
-      question: "¿Cómo se calcula la comparación con millonarios?",
-      answer:
-        "Es una división simple: el patrimonio del millonario dividido por tu ingreso anual da el número de años necesarios para ganar la misma cantidad (antes de impuestos, sin gastos). El resultado se expresa en unidades relacionables. Años, vidas o eras históricas. Para hacer tangible la magnitud de la brecha.",
     },
     {
       question: "¿Se puede reducir la desigualdad de riqueza?",
@@ -195,7 +185,7 @@ const es: FaqContent = {
     {
       question: "¿Con qué frecuencia se actualizan los datos?",
       answer:
-        "Todos los datos se obtienen en tiempo de compilación desde APIs públicas. Al usar la herramienta no se hace ninguna llamada externa. El script de obtención puede volver a ejecutarse en cualquier momento para traer los últimos datos de WID.world, Banco Mundial, BCE y Forbes. En la práctica, las bases de datos de investigación se actualizan anualmente, por lo que los datos suelen reflejar el año más reciente disponible (2022-2024 según la variable y el país).",
+        "Todos los datos se obtienen en tiempo de compilación desde APIs públicas. Al usar la herramienta no se hace ninguna llamada externa. El script puede volver a ejecutarse en cualquier momento para traer los datos más recientes de WID.world, el Banco Mundial y el BCE. En la práctica, las bases de datos de investigación se actualizan una vez al año, así que los datos suelen reflejar el último año disponible de cada país (2022-2024 según la variable y el país).",
     },
     {
       question: "¿Es ¿Qué tan pobre soy? de código abierto?",
@@ -276,17 +266,12 @@ const de: FaqContent = {
     {
       question: "Woher stammen die Daten?",
       answer:
-        "Alle Daten werden über öffentliche APIs durch ein einziges Open-Source-Skript gezogen. Vermögens- und Einkommensanteile, Mittel-/Median-Vermögen und Gini-Koeffizienten kommen aus der WID.world-API. Bevölkerung: Weltbank-API. Wechselkurse: Europäische Zentralbank. Milliardärsvermögen: Forbes-Realtime-Liste. Einzige Ausnahme sind Steuerdaten. Sie werden manuell aus Fachpublikationen und amtlichen Statistiken zusammengestellt.",
+        "Alle Daten werden über öffentliche APIs durch ein einziges Open-Source-Skript abgerufen. Vermögens- und Einkommensanteile, mittleres und Median-Vermögen sowie Gini-Koeffizienten stammen aus der WID.world-API (World Inequality Database). Für Länder ohne WID-Abdeckung stammen erhebungsbasierte Einkommens- oder Konsumwerte von der Poverty and Inequality Platform der Weltbank (PPP-Dollar von 2021). Bevölkerung und PPP-Faktoren stammen von der Weltbank. Wechselkurse sind Referenzkurse der Europäischen Zentralbank über Frankfurter. Jede Zahl zeigt Quelle und Jahr.",
     },
     {
       question: "Warum besitzen die unteren 50 % so wenig?",
       answer:
         "Vermögen ist deutlich stärker konzentriert als Einkommen. Die unteren 50 % halten in den meisten Ländern 1–5 % des Gesamtvermögens. Vermögen kumuliert sich über Zeit durch Wertsteigerung (Immobilien, Aktien), Erbschaften und Zinseszins. Mechanismen, die Kapitalbesitzer überproportional begünstigen. Gleichzeitig haben viele Menschen Schulden, die ihre Vermögenswerte ausgleichen oder übersteigen.",
-    },
-    {
-      question: "Wie wird der Milliardärsvergleich berechnet?",
-      answer:
-        "Eine simple Division: Milliardärsvermögen ÷ dein Jahreseinkommen ergibt die Jahre, die du brauchen würdest, um die gleiche Summe zu verdienen (vor Steuern, ohne Konsum). Das Ergebnis wird in greifbare Einheiten. Jahre, Lebensspannen, Epochen. übersetzt, um den Maßstab fühlbar zu machen.",
     },
     {
       question: "Kann Vermögensungleichheit reduziert werden?",
@@ -301,7 +286,7 @@ const de: FaqContent = {
     {
       question: "Wie häufig werden die Daten aktualisiert?",
       answer:
-        "Alle Daten werden zur Build-Zeit aus öffentlichen APIs gezogen. Bei Nutzung des Tools werden keine externen Aufrufe gemacht. Das Skript kann jederzeit neu ausgeführt werden, um aktuelle Daten von WID.world, Weltbank, EZB und Forbes zu laden. Die Forschungsdatenbanken werden i. d. R. jährlich aktualisiert; die Daten spiegeln meist das aktuellste verfügbare Jahr je Variable und Land (2022–2024).",
+        "Alle Daten werden zur Build-Zeit aus öffentlichen APIs gezogen. Bei Nutzung des Tools werden keine externen Aufrufe gemacht. Das Skript kann jederzeit neu ausgeführt werden, um aktuelle Daten von WID.world, der Weltbank und der EZB zu holen. In der Praxis werden die zugrunde liegenden Forschungsdatenbanken jährlich aktualisiert, die Daten spiegeln also meist das jeweils jüngste verfügbare Jahr wider (2022-2024 je nach Variable und Land).",
     },
     {
       question: "Ist Wie arm bin ich? Open Source?",
@@ -369,17 +354,12 @@ const fr: FaqContent = {
     {
       question: "D'où viennent les données ?",
       answer:
-        "Toutes les données sont récupérées via des API publiques par un seul script open source. Parts de richesse, parts de revenu, richesse moyenne/médiane et coefficients de Gini proviennent de l'API WID.world. La population vient de la Banque mondiale. Les taux de change de la BCE. La fortune des milliardaires de la liste Forbes en temps réel. Les taux d'imposition font exception. Ils sont compilés manuellement à partir d'articles académiques et de statistiques fiscales.",
+        "Toutes les données sont récupérées via des API publiques par un seul script open source. Les parts de richesse et de revenu, la richesse moyenne et médiane et les coefficients de Gini proviennent de l'API de WID.world (World Inequality Database). Pour les pays sans couverture WID, les chiffres de revenu ou de consommation issus d'enquêtes proviennent de la Poverty and Inequality Platform de la Banque mondiale (dollars PPA de 2021). La population et les facteurs de PPA viennent de la Banque mondiale. Les taux de change sont les taux de référence de la Banque centrale européenne via Frankfurter. Chaque chiffre affiche sa source et son année.",
     },
     {
       question: "Pourquoi les 50 % du bas possèdent-ils si peu ?",
       answer:
         "La richesse est bien plus concentrée que les revenus. Dans la plupart des pays, les 50 % du bas détiennent entre 1 % et 5 % de la richesse totale. La richesse s'accumule dans le temps via la valorisation des actifs (immobilier, actions), l'héritage et les rendements composés. Des mécanismes qui profitent surtout à ceux qui ont déjà du capital. En parallèle, beaucoup ont des dettes qui compensent ou dépassent leurs actifs.",
-    },
-    {
-      question: "Comment la comparaison avec un milliardaire est-elle calculée ?",
-      answer:
-        "Une simple division : la fortune du milliardaire ÷ votre revenu annuel donne le nombre d'années nécessaires pour gagner l'équivalent (avant impôt, sans dépenser). Le résultat est exprimé en unités parlantes. Années, vies, époques historiques. Pour rendre l'écart tangible.",
     },
     {
       question: "Peut-on réduire l'inégalité de richesse ?",
@@ -394,7 +374,7 @@ const fr: FaqContent = {
     {
       question: "À quelle fréquence les données sont-elles mises à jour ?",
       answer:
-        "Toutes les données sont récupérées au moment de la compilation depuis des API publiques. Aucune requête externe n'est faite quand vous utilisez l'outil. Le script peut être relancé à tout moment pour récupérer les dernières données de WID.world, Banque mondiale, BCE et Forbes. En pratique, les bases de recherche sont mises à jour annuellement, donc les données reflètent généralement l'année la plus récente disponible (2022–2024 selon la variable et le pays).",
+        "Toutes les données sont récupérées au moment de la compilation depuis des API publiques. Aucune requête externe n'est faite quand vous utilisez l'outil. Le script peut être relancé à tout moment pour récupérer les dernières données de WID.world, de la Banque mondiale et de la BCE. En pratique, les bases de recherche sont mises à jour chaque année, donc les données reflètent en général la dernière année disponible pour chaque pays (2022-2024 selon la variable et le pays).",
     },
     {
       question: "À quel point suis-je pauvre ? est-il open source ?",
@@ -460,17 +440,12 @@ const zhCn: FaqContent = {
     {
       question: "数据来自哪里？",
       answer:
-        "所有数据都通过一个开源脚本从公共 API 自动获取。财富份额、收入份额、平均/中位数财富、基尼系数来自 WID.world API。人口数据来自世界银行。汇率来自欧洲央行。亿万富豪净资产来自 Forbes 实时榜。税率数据是唯一的例外. 它来自学术论文与官方统计，由人工整理。",
+        "所有数据都通过一个开源脚本从公共 API 自动获取。财富份额、收入份额、平均与中位数财富、基尼系数来自 WID.world API（世界不平等数据库）。对于 WID 未覆盖的国家，基于住户调查的收入或消费数据来自世界银行贫困与不平等平台（2021 年 PPP 美元）。人口和 PPP 因子来自世界银行。汇率为欧洲央行参考汇率（经 Frankfurter 提供）。页面上的每个数字都标明来源和年份。",
     },
     {
       question: "为什么底部 50% 拥有那么少？",
       answer:
         "财富比收入集中得多。多数国家底部 50% 仅拥有总财富的 1%–5%。原因是财富会随时间通过资产升值（房产、股票）、继承与复利积累. 这些机制对已有资本的人格外有利。同时，很多人背负的债务等于或超过其资产，使其净资产为零或为负。",
-    },
-    {
-      question: "「与亿万富豪对比」如何计算？",
-      answer:
-        "简单的除法：亿万富豪净资产 ÷ 你的年收入 = 你需要多少年（税前、不消费）才能挣到等额的钱。结果再换算为可感的单位. 年、生命跨度或历史时代. 让差距变得直观。",
     },
     {
       question: "财富不平等可以缩小吗？",
@@ -485,7 +460,7 @@ const zhCn: FaqContent = {
     {
       question: "数据多久更新一次？",
       answer:
-        "全部数据在构建时从公共 API 抓取. 你使用工具时不会发生任何外部调用。脚本可随时重新运行以拉取 WID.world、世界银行、欧洲央行与 Forbes 的最新数据。学术数据库通常每年更新，因此数据多反映最新可用年份（按变量和国家在 2022–2024 之间）。",
+        "全部数据在构建时从公共 API 抓取。你使用工具时不会发生任何外部调用。脚本可随时重新运行，以拉取 WID.world、世界银行和欧洲央行的最新数据。学术数据库通常每年更新，因此数据多反映最新可用年份（按变量和国家在 2022–2024 之间）。",
     },
     {
       question: "「我到底有多穷？」是开源的吗？",
@@ -552,17 +527,12 @@ const ja: FaqContent = {
     {
       question: "データはどこから？",
       answer:
-        "すべてのデータは、単一のオープンソース・スクリプトが公開 API から取得します。資産シェア・所得シェア・平均/中央値資産・ジニ係数は WID.world API。人口は世界銀行 API。為替レートは欧州中央銀行。億万長者の純資産は Forbes リアルタイムリスト。税率データだけは例外で、学術論文と政府統計から手作業で整備しています。",
+        "すべてのデータは、単一のオープンソース・スクリプトが公開 API から取得します。資産シェア・所得シェア・平均/中央値資産・ジニ係数は WID.world API（World Inequality Database）から取得しています。WID の対象外の国では、世界銀行の貧困・不平等プラットフォーム（2021 年 PPP ドル）の家計調査に基づく所得または消費の数値を使います。人口と PPP 係数は世界銀行から、為替レートは欧州中央銀行の参照レート（Frankfurter 経由）です。ページ上のすべての数値に出典と年を表示しています。",
     },
     {
       question: "なぜ下位 50% の保有はこれほど少ない？",
       answer:
         "資産は所得よりはるかに集中しています。下位 50% の保有は多くの国で総資産の 1〜5% にとどまります。資産は資産価格の上昇（住宅・株式）、相続、複利によって時間とともに積み上がる仕組みで、すでに資本を持つ人ほど有利になります。一方で、多くの人は資産を相殺するか上回る負債を抱えています。",
-    },
-    {
-      question: "億万長者比較はどう計算する？",
-      answer:
-        "単純な割り算です：億万長者の純資産 ÷ あなたの年収 ＝ 同額を稼ぐのに必要な年数（税引前・支出ゼロ）。結果は年・人生・歴史的な時代といった実感しやすい単位にも変換し、格差の規模を体感できるようにしています。",
     },
     {
       question: "資産格差は縮められる？",
@@ -577,7 +547,7 @@ const ja: FaqContent = {
     {
       question: "データはどのくらいの頻度で更新される？",
       answer:
-        "データはすべてビルド時に公開 API から取得されます. 利用時に外部呼び出しは行いません。スクリプトは随時再実行でき、WID.world・世界銀行・ECB・Forbes から最新データを取り込めます。研究データベースは通常年単位で更新されるため、データは利用可能な最新年（変数と国により 2022〜2024）を反映します。",
+        "データはすべてビルド時に公開 API から取得されます。利用時に外部呼び出しは行いません。スクリプトは随時再実行でき、WID.world・世界銀行・欧州中央銀行から最新データを取り込めます。研究データベースは通常年単位で更新されるため、データは利用可能な最新年（変数と国により 2022〜2024）を反映します。",
     },
     {
       question: "「私はどれだけ貧しい？」はオープンソース？",
@@ -645,17 +615,12 @@ const pt: FaqContent = {
     {
       question: "De onde vêm os dados?",
       answer:
-        "Todos os dados são obtidos programaticamente de APIs públicas por um único script open source. Participações de riqueza, participações de renda, riqueza média/mediana e coeficientes de Gini vêm da API do WID.world. População do Banco Mundial. Câmbio do Banco Central Europeu. Patrimônio dos bilionários da lista Forbes em tempo real. Dados de alíquotas tributárias são a exceção. São compilados manualmente a partir de artigos acadêmicos e estatísticas oficiais.",
+        "Todos os dados são obtidos programaticamente de APIs públicas por um único script de código aberto. As participações de riqueza e de renda, a riqueza média e mediana e os coeficientes de Gini vêm da API do WID.world (World Inequality Database). Para países sem cobertura do WID, os números de renda ou consumo baseados em pesquisas vêm da Plataforma de Pobreza e Desigualdade do Banco Mundial (dólares PPC de 2021). População e fatores de PPC vêm do Banco Mundial. As taxas de câmbio são as de referência do Banco Central Europeu, via Frankfurter. Cada número mostra sua fonte e seu ano.",
     },
     {
       question: "Por que os 50% mais pobres têm tão pouco?",
       answer:
         "A riqueza é muito mais concentrada do que a renda. Na maioria dos países, os 50% inferiores detêm entre 1% e 5% da riqueza total. Isso ocorre porque a riqueza se acumula no tempo via valorização de ativos (imóveis, ações), herança e juros compostos. Mecanismos que beneficiam desproporcionalmente quem já tem capital. Ao mesmo tempo, muitas pessoas carregam dívidas que igualam ou superam seus ativos.",
-    },
-    {
-      question: "Como a comparação com bilionário é calculada?",
-      answer:
-        "É uma divisão simples: o patrimônio do bilionário dividido pela sua renda anual dá o número de anos para você ganhar a mesma quantia (sem impostos, sem gastos). O resultado é então traduzido em unidades palpáveis. Anos, vidas ou eras históricas. Para tornar tangível a magnitude do abismo.",
     },
     {
       question: "Dá para reduzir a desigualdade de riqueza?",
@@ -670,7 +635,7 @@ const pt: FaqContent = {
     {
       question: "Com que frequência os dados são atualizados?",
       answer:
-        "Todos os dados são obtidos em tempo de build a partir de APIs públicas. Nenhuma chamada externa é feita quando você usa a ferramenta. O script de busca pode ser executado a qualquer momento para puxar os dados mais recentes do WID.world, Banco Mundial, BCE e Forbes. Na prática, as bases de pesquisa são atualizadas anualmente, então os dados refletem normalmente o ano mais recente disponível por país (2022-2024 dependendo da variável).",
+        "Todos os dados são obtidos em tempo de build a partir de APIs públicas. Nenhuma chamada externa é feita quando você usa a ferramenta. O script pode ser executado novamente a qualquer momento para trazer os dados mais recentes do WID.world, do Banco Mundial e do BCE. Na prática, as bases de pesquisa são atualizadas anualmente, então os dados costumam refletir o ano mais recente disponível de cada país (2022-2024 conforme a variável e o país).",
     },
     {
       question: "Quão pobre eu sou? é open source?",
@@ -738,17 +703,12 @@ const it: FaqContent = {
     {
       question: "Da dove vengono i dati?",
       answer:
-        "Tutti i dati sono recuperati programmaticamente da API pubbliche tramite un unico script open source. Quote di ricchezza, quote di reddito, ricchezza media/mediana e coefficienti di Gini provengono dall'API di WID.world. Popolazione dalla Banca Mondiale. Tassi di cambio dalla Banca Centrale Europea. Patrimoni dei miliardari dalla lista Forbes in tempo reale. I dati sulle aliquote fiscali sono l'unica eccezione. Sono compilati manualmente da articoli accademici e statistiche fiscali ufficiali.",
+        "Tutti i dati sono recuperati da API pubbliche tramite un unico script open source. Quote di ricchezza e di reddito, ricchezza media e mediana e coefficienti di Gini provengono dall'API di WID.world (World Inequality Database). Per i paesi senza copertura WID, i dati di reddito o consumo basati su indagini provengono dalla Poverty and Inequality Platform della Banca mondiale (dollari PPA 2021). Popolazione e fattori PPA provengono dalla Banca mondiale. I tassi di cambio sono quelli di riferimento della Banca centrale europea, tramite Frankfurter. Ogni cifra mostra la sua fonte e il suo anno.",
     },
     {
       question: "Perché il 50% più povero possiede così poco?",
       answer:
         "La ricchezza è molto più concentrata del reddito. Il 50% inferiore nella maggior parte dei paesi detiene tra l'1% e il 5% della ricchezza totale. La ricchezza si accumula nel tempo tramite rivalutazione degli attivi (immobili, azioni), eredità e rendimenti composti. Meccanismi che premiano in modo sproporzionato chi ha già capitale. Allo stesso tempo, molte persone hanno debiti che pareggiano o superano i loro attivi.",
-    },
-    {
-      question: "Come si calcola il confronto con un miliardario?",
-      answer:
-        "Una semplice divisione: patrimonio del miliardario ÷ tuo reddito annuale = anni che ti servirebbero per guadagnare lo stesso (al lordo, senza spese). Il risultato è poi tradotto in unità tangibili. Anni, vite, ere storiche. Per rendere palpabile la dimensione del divario.",
     },
     {
       question: "Si può ridurre la disuguaglianza di ricchezza?",
@@ -763,7 +723,7 @@ const it: FaqContent = {
     {
       question: "Con quale frequenza vengono aggiornati i dati?",
       answer:
-        "Tutti i dati sono recuperati al build da API pubbliche. Nessuna chiamata esterna avviene durante l'uso. Lo script di fetch può essere rieseguito in qualsiasi momento per portare i dati più recenti di WID.world, Banca Mondiale, BCE e Forbes. In pratica, le basi di ricerca si aggiornano annualmente, quindi i dati riflettono di solito l'anno più recente disponibile per ogni paese (2022-2024 a seconda della variabile).",
+        "Tutti i dati sono recuperati al build da API pubbliche. Nessuna chiamata esterna avviene durante l'uso. Lo script può essere rieseguito in qualsiasi momento per portare i dati più recenti da WID.world, Banca mondiale e BCE. In pratica, i database di ricerca sono aggiornati ogni anno, quindi i dati riflettono di solito l'ultimo anno disponibile per ciascun paese (2022-2024 a seconda della variabile e del paese).",
     },
     {
       question: "Quanto sono povero? è open source?",

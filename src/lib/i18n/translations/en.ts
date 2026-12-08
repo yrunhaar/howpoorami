@@ -73,6 +73,7 @@ export const en: Dictionary = {
     source: "Wealth shares and percentile thresholds from WID.world (World Inequality Database). Pareto-interpolated for sub-percentile estimates.",
     previewTitle: "Where countries sit on the world map",
     previewCta: "Open the full map",
+    groupHint: "Click any group for details",
   },
   home: {
     h1: "How Poor Am I?",

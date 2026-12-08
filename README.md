@@ -12,7 +12,6 @@
 - **Historical Evolution** — Stacked area charts showing how wealth concentration changed from 1900 to 2024, with policy event markers
 - **Tax Regressivity** — Effective tax rates by wealth class reveal who really pays (and who doesn't)
 - **Purchasing Power** — Wages vs. CPI vs. house prices indexed to 2000 — see where the gap opened
-- **Billionaire Comparison** — How long would it take you to earn what the richest person in your country has?
 - **Privacy First** — All calculations run client-side. No data is stored or sent anywhere.
 
 ## Data Pipeline
@@ -27,7 +26,6 @@ pnpm build                       # TS imports JSON → transforms → static HTM
 | Source | Data | Raw File |
 |--------|------|----------|
 | [WID.world](https://wid.world) | Wealth shares, income shares, historical series, Gini | `data/raw/wid-*.json` |
-| [Forbes RTB](https://github.com/komed3/rtb-api) | Billionaires per country | `data/raw/billionaires.json` |
 | [OECD](https://data-explorer.oecd.org) | Average wages (PPP) | `data/raw/purchasing-power.json` |
 | [World Bank](https://data.worldbank.org) | Consumer Price Index | `data/raw/purchasing-power.json` |
 | [FRED](https://fred.stlouisfed.org) | House price indices | `data/raw/purchasing-power.json` |
@@ -78,7 +76,7 @@ If you use this tool or its data pipeline in your work:
 ```
 How Poor Am I? — Wealth Inequality Visualizer
 https://howpoorami.org
-Data: WID.world, OECD, World Bank, Forbes, FRED
+Data: WID.world, OECD, World Bank, FRED
 ```
 
 See [CITATION.cff](CITATION.cff) for machine-readable citation.

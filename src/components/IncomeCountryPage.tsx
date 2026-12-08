@@ -70,7 +70,9 @@ export default function IncomeCountryPage({ code }: { readonly code: string }) {
 
   const p = t.incomePage;
   const name = country.forms[locale].name;
-  const concept = model.source === "wid-income" ? p.conceptWid : model.concept === "income" ? p.conceptIncome : p.conceptConsumption;
+  const baseConcept = model.source === "wid-income" ? p.conceptWid : model.concept === "income" ? p.conceptIncome : p.conceptConsumption;
+  // PIP values are 2021 PPP dollars, WID values are market-rate dollars (already in the WID concept text).
+  const concept = model.source === "pip-dist" ? `${baseConcept}, 2021 PPP $` : baseConcept;
   const hasInput = rank !== null || model.thresholds.length > 0;
   const pctValue = rank
     ? rank.kind === "pct" ? fmtPercent(locale, Number(rank.pct), 0) : rank.kind === "bottom" ? "< 10%" : `${ui.topPercent} ${fmtPercent(locale, 1, 0)}`
@@ -105,7 +107,7 @@ export default function IncomeCountryPage({ code }: { readonly code: string }) {
         </div>
         <h1 className="font-display text-4xl sm:text-5xl font-semibold text-fg text-balance">{interpolate(p.h1, { country: name })}</h1>
         <p className="text-lead mt-4">{interpolate(p.subtitle, { country: name })}</p>
-        <div className="mt-5"><ProvenanceBadge dataset={model.source} /></div>
+        <div className="mt-5"><ProvenanceBadge dataset={model.source} year={model.year} concept={concept} /></div>
       </header>
 
       <div className="grid items-start gap-8 lg:grid-cols-12">

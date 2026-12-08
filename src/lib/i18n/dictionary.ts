@@ -81,6 +81,8 @@ export interface Dictionary {
     readonly source: string;
     readonly previewTitle: string;
     readonly previewCta: string;
+    /** Hint under the wealth chart legend. */
+    readonly groupHint: string;
   };
 
   /** Home page hero + section headings. */

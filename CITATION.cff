@@ -14,5 +14,5 @@ keywords:
 abstract: >-
   An interactive tool for exploring wealth and income inequality
   across 30+ countries. Uses data from the World Inequality Database
-  (WID.world), Forbes, OECD, World Bank, and FRED to visualize
+  (WID.world), OECD, World Bank, and FRED to visualize
   wealth concentration, tax regressivity, and purchasing power trends.

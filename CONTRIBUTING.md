@@ -16,7 +16,7 @@ If you find inaccurate data, please [open an issue](https://github.com/yrunhaar/
 1. Add the country's metadata to `data/raw/country-metadata.json`
 2. Add wealth/income shares to `data/raw/wealth-income-shares.json`
 3. Add the country code to the `ALL_COUNTRIES` array in `scripts/fetch-all-data.mjs`
-4. Run `pnpm data:fetch` to pull WID.world and billionaire data
+4. Run `pnpm data:fetch` to pull WID.world data
 5. Verify the build passes: `pnpm build`
 
 ### Add a New Data Source

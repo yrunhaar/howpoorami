@@ -18,22 +18,31 @@ const LABELS: Readonly<Record<string, string>> = {
 };
 
 /** Source - year - updated date for a dataset, read from committed provenance. */
-export default function ProvenanceBadge({ dataset }: { readonly dataset: keyof typeof LABELS }) {
+export default function ProvenanceBadge({ dataset, year, concept }: {
+  readonly dataset: keyof typeof LABELS;
+  /** The figure's own observation year; defaults to the dataset's latest year. */
+  readonly year?: number;
+  /** Localized concept (and unit) shown after the publisher, replacing the English default. */
+  readonly concept?: string;
+}) {
   const p = P[dataset];
   const { locale } = useLanguage();
   if (!p) return null;
   const ui = UI_COPY[locale];
-  const label = LABELS[dataset];
-  const [publisher, ...rest] = label.split(", ");
+  const defaultLabel = LABELS[dataset];
+  const [publisher, ...defaultRest] = defaultLabel.split(", ");
+  const rest = concept ? [concept] : defaultRest;
+  const label = concept ? `${publisher}, ${concept}` : defaultLabel;
+  const shownYear = year ?? p.latest_year;
   return (
     <SourceBadge
       source={label}
-      year={p.latest_year}
+      year={shownYear}
       updated={p.updated_at}
       href={p.source_url}
       locale={locale}
       labels={{ source: ui.source, updated: ui.updated }}
-      citation={{ title: rest.join(", ") || label, publisher, year: p.latest_year, url: p.source_url, licence: p.licence }}
+      citation={{ title: rest.join(", ") || label, publisher, year: shownYear, url: p.source_url, licence: p.licence }}
     />
   );
 }

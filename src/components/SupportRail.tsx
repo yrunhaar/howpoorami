@@ -23,7 +23,7 @@ export default function SupportRail() {
   return (
     <section
       className="border-t border-hairline bg-surface-sunken/30 px-4 sm:px-6 lg:px-8 py-12"
-      aria-label="Support and further reading"
+      aria-label={`${t.cta.support.heading} · ${t.cta.furtherReading.heading}`}
     >
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Ko-fi support card */}

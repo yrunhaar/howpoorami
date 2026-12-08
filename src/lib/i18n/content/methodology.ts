@@ -45,19 +45,6 @@ export interface MethodologyContent {
     readonly interpEmphasis: string;
   };
 
-  readonly billionaireComparison: {
-    readonly heading: string;
-    /** Body uses {forbesLink} placeholder. */
-    readonly bodyOneTemplate: string;
-    readonly forbesLinkLabel: string;
-    readonly bodyTwo: string;
-  };
-
-  readonly taxData: {
-    readonly heading: string;
-    readonly body: string;
-  };
-
   readonly limitations: {
     readonly heading: string;
     readonly items: readonly BulletedItem[];
@@ -123,18 +110,6 @@ const en: MethodologyContent = {
       "Once your estimated net wealth is computed, the tool places you in the distribution using {interpEmphasis} between the known wealth share boundaries. For example, if the bottom 50% holds 5% of total wealth and the middle 40% holds 35%, your position between those boundaries is interpolated linearly based on your estimated share. This is an approximation. Real distributions are not perfectly linear between boundary points. But it provides a reasonable estimate given the available data.",
     interpEmphasis: "piecewise linear interpolation",
   },
-  billionaireComparison: {
-    heading: "Billionaire Comparison",
-    bodyOneTemplate:
-      "The \"How Long Would It Take?\" mode uses the {forbesLink} list. Net worth figures are bundled into the site at build time for the wealthiest individual in each country.",
-    forbesLinkLabel: "Forbes Real-Time Billionaires",
-    bodyTwo:
-      "The \"years to earn\" calculation is deliberately simple: it divides the billionaire's net worth by your annual income with no adjustments for interest, compound growth, taxes, or inflation. This is intentional. The point is not financial planning but to viscerally illustrate the scale of the gap. When the answer is \"4 million years,\" whether it accounts for a 7% return rate is beside the point.",
-  },
-  taxData: {
-    heading: "Tax Rate Data Sources",
-    body: "Effective tax rates by wealth class are compiled from academic research and government statistics. Unlike wealth distribution data, these are not available through a single API and are maintained manually from the published sources below.",
-  },
   limitations: {
     heading: "Limitations",
     items: [
@@ -169,11 +144,10 @@ const en: MethodologyContent = {
       { bold: "WID.world API", description: "wealth shares, income shares, mean/median wealth, Gini coefficients" },
       { bold: "World Bank API", description: "population (SP.POP.TOTL)" },
       { bold: "ECB / Frankfurter API", description: "exchange rates for currency conversion" },
-      { bold: "Forbes RTB API", description: "billionaire net worth data" },
       { bold: "OECD / FRED", description: "wages, CPI, house price indices" },
     ],
     outro:
-      "Tax rate data is the exception. It comes from academic papers and is maintained manually with full source citations (see table above).",
+      "Every figure on a page shows its source and the year of the figure itself.",
   },
   relatedNav: {
     backToCalculator: "Back to calculator",
@@ -223,18 +197,6 @@ const es: MethodologyContent = {
       "Una vez calculado tu patrimonio estimado, la herramienta te sitúa en la distribución mediante {interpEmphasis} entre los límites de cuotas conocidas. Por ejemplo, si el 50% inferior posee el 5% de la riqueza total y el 40% medio el 35%, tu posición entre esos límites se interpola linealmente. Es una aproximación. Las distribuciones reales no son perfectamente lineales entre puntos. Pero ofrece una estimación razonable con los datos disponibles.",
     interpEmphasis: "interpolación lineal por tramos",
   },
-  billionaireComparison: {
-    heading: "Comparación con millonarios",
-    bodyOneTemplate:
-      "El modo «¿Cuánto tiempo tardaría?» usa la lista {forbesLink}. Las cifras de patrimonio se incorporan al sitio en tiempo de compilación para la persona más rica de cada país.",
-    forbesLinkLabel: "Forbes Real-Time Billionaires",
-    bodyTwo:
-      "El cálculo de «años para ganar» es deliberadamente simple: divide el patrimonio del millonario entre tu ingreso anual sin ajustes por intereses, crecimiento compuesto, impuestos o inflación. Es intencional. El objetivo no es planificación financiera, sino ilustrar de manera visceral la magnitud de la brecha. Cuando la respuesta es «4 millones de años», un 7% de rentabilidad anual no cambia el mensaje.",
-  },
-  taxData: {
-    heading: "Fuentes de datos sobre tipos impositivos",
-    body: "Los tipos impositivos efectivos por clase de riqueza se compilan a partir de investigación académica y estadísticas gubernamentales. A diferencia de los datos de distribución de riqueza, no están disponibles a través de una única API y se mantienen manualmente con las fuentes citadas a continuación.",
-  },
   limitations: {
     heading: "Limitaciones",
     items: [
@@ -269,11 +231,10 @@ const es: MethodologyContent = {
       { bold: "API de WID.world", description: "cuotas de riqueza, cuotas de ingreso, riqueza media/mediana, coeficientes de Gini" },
       { bold: "API del Banco Mundial", description: "población (SP.POP.TOTL)" },
       { bold: "BCE / Frankfurter API", description: "tipos de cambio para conversión de moneda" },
-      { bold: "API Forbes RTB", description: "patrimonio de millonarios" },
       { bold: "OCDE / FRED", description: "salarios, IPC, índices de precios de la vivienda" },
     ],
     outro:
-      "Los datos de tipos impositivos son la excepción. Provienen de artículos académicos y se mantienen manualmente con citas completas (ver tabla arriba).",
+      "Cada cifra de una página muestra su fuente y el año de la propia cifra.",
   },
   relatedNav: {
     backToCalculator: "Volver a la calculadora",
@@ -323,18 +284,6 @@ const de: MethodologyContent = {
       "Sobald dein geschätztes Nettovermögen feststeht, verortet das Tool dich in der Verteilung mittels {interpEmphasis} zwischen den bekannten Stützstellen. Beispiel: Halten die unteren 50 % 5 % und die mittleren 40 % 35 % des Gesamtvermögens, wird deine Position dazwischen linear interpoliert. Das ist eine Annäherung. Reale Verteilungen sind nicht exakt linear. Liefert aber mit den verfügbaren Daten eine vernünftige Schätzung.",
     interpEmphasis: "stückweise lineare Interpolation",
   },
-  billionaireComparison: {
-    heading: "Milliardärsvergleich",
-    bodyOneTemplate:
-      "Der Modus „Wie lange würde es dauern?“ verwendet die Liste {forbesLink}. Vermögensangaben werden zur Build-Zeit für die reichste Person jedes Landes gebündelt.",
-    forbesLinkLabel: "Forbes Real-Time Billionaires",
-    bodyTwo:
-      "Die Berechnung „Jahre zum Verdienen“ ist bewusst einfach: das Vermögen des Milliardärs ÷ dein Jahreseinkommen, ohne Zinsen, Zinseszins, Steuern oder Inflation. Das ist Absicht. Es geht nicht um Finanzplanung, sondern um eine fühlbare Darstellung der Lücke. Wenn die Antwort „4 Millionen Jahre“ lautet, ändert eine 7 %-Rendite nichts an der Aussage.",
-  },
-  taxData: {
-    heading: "Quellen für Steuerdaten",
-    body: "Effektive Steuersätze nach Vermögensklassen stammen aus akademischer Forschung und amtlichen Statistiken. Anders als bei Vermögensverteilungsdaten gibt es keine einheitliche API; sie werden manuell aus den unten zitierten Quellen gepflegt.",
-  },
   limitations: {
     heading: "Grenzen",
     items: [
@@ -369,11 +318,10 @@ const de: MethodologyContent = {
       { bold: "WID.world-API", description: "Vermögens- und Einkommensanteile, Mittel-/Median-Vermögen, Gini-Koeffizienten" },
       { bold: "Weltbank-API", description: "Bevölkerung (SP.POP.TOTL)" },
       { bold: "EZB / Frankfurter-API", description: "Wechselkurse zur Währungsumrechnung" },
-      { bold: "Forbes-RTB-API", description: "Vermögen der Milliardäre" },
       { bold: "OECD / FRED", description: "Löhne, VPI, Hauspreisindizes" },
     ],
     outro:
-      "Steuerdaten sind die Ausnahme. Sie stammen aus Fachpublikationen und werden manuell mit vollständigen Quellenangaben gepflegt (siehe Tabelle oben).",
+      "Jede Zahl auf einer Seite zeigt ihre Quelle und das Jahr der Zahl selbst.",
   },
   relatedNav: {
     backToCalculator: "Zurück zum Rechner",
@@ -423,18 +371,6 @@ const fr: MethodologyContent = {
       "Une fois votre patrimoine net estimé calculé, l'outil vous place dans la distribution par {interpEmphasis} entre les frontières de parts connues. Par exemple, si les 50 % du bas détiennent 5 % de la richesse et les 40 % du milieu 35 %, votre position entre ces points est interpolée linéairement. C'est une approximation. Les distributions réelles ne sont pas parfaitement linéaires entre les points. Mais elle donne une estimation raisonnable avec les données disponibles.",
     interpEmphasis: "interpolation linéaire par morceaux",
   },
-  billionaireComparison: {
-    heading: "Comparaison avec un milliardaire",
-    bodyOneTemplate:
-      "Le mode « Combien de temps faudrait-il ? » utilise la liste {forbesLink}. Les chiffres de patrimoine sont intégrés au site lors de la compilation pour la personne la plus riche de chaque pays.",
-    forbesLinkLabel: "Forbes Real-Time Billionaires",
-    bodyTwo:
-      "Le calcul « années pour gagner » est délibérément simple : le patrimoine du milliardaire ÷ votre revenu annuel, sans ajustement pour intérêt, intérêt composé, impôts ou inflation. C'est intentionnel. L'objectif n'est pas la planification financière mais d'illustrer l'ampleur de l'écart. Quand la réponse est « 4 millions d'années », un rendement de 7 % ne change pas le constat.",
-  },
-  taxData: {
-    heading: "Sources des taux d'imposition",
-    body: "Les taux d'imposition effectifs par classe de richesse sont compilés à partir de la recherche académique et des statistiques publiques. Contrairement aux données de distribution, ils ne sont pas disponibles via une API unique et sont maintenus manuellement à partir des sources publiées ci-dessous.",
-  },
   limitations: {
     heading: "Limitations",
     items: [
@@ -469,11 +405,10 @@ const fr: MethodologyContent = {
       { bold: "API WID.world", description: "parts de richesse, parts de revenu, richesse moyenne/médiane, coefficients de Gini" },
       { bold: "API Banque mondiale", description: "population (SP.POP.TOTL)" },
       { bold: "BCE / API Frankfurter", description: "taux de change pour la conversion monétaire" },
-      { bold: "API Forbes RTB", description: "patrimoine des milliardaires" },
       { bold: "OCDE / FRED", description: "salaires, IPC, indices des prix immobiliers" },
     ],
     outro:
-      "Les données fiscales font exception. Elles proviennent d'articles académiques et sont maintenues manuellement avec citations complètes (voir tableau ci-dessus).",
+      "Chaque chiffre d'une page affiche sa source et l'année du chiffre lui-même.",
   },
   relatedNav: {
     backToCalculator: "Retour au calculateur",
@@ -523,18 +458,6 @@ const zhCn: MethodologyContent = {
       "在估算出净资产后，工具采用 {interpEmphasis}，在已知的财富份额边界之间为你定位。例如，若底部 50% 占总财富的 5%、中间 40% 占 35%，则你处于这两个边界之间的位置按线性插值得出。这是一种近似. 真实分布并不是严格线性的. 但在已有数据下能给出合理估计。",
     interpEmphasis: "分段线性插值",
   },
-  billionaireComparison: {
-    heading: "亿万富豪对比",
-    bodyOneTemplate:
-      "「要多久？」模式使用 {forbesLink} 列表，构建时为各国最富的人打包好净资产数值。",
-    forbesLinkLabel: "Forbes 实时亿万富豪榜",
-    bodyTwo:
-      "「需要多少年」是有意为之的简单算法：把亿万富豪的净资产除以你的年收入，不考虑利息、复利、税收或通货膨胀。这是有意的. 重点不是理财规划，而是让差距「可感」。当答案是「400 万年」时，是否考虑 7% 的年化收益其实无关紧要。",
-  },
-  taxData: {
-    heading: "税率数据来源",
-    body: "按财富层级划分的有效税率来自学术研究与政府统计。和财富分布数据不同，它没有统一的 API，需根据下面的公开来源逐一手工维护。",
-  },
   limitations: {
     heading: "局限性",
     items: [
@@ -566,11 +489,10 @@ const zhCn: MethodologyContent = {
       { bold: "WID.world API", description: "财富份额、收入份额、平均/中位数财富、基尼系数" },
       { bold: "世界银行 API", description: "人口（SP.POP.TOTL）" },
       { bold: "ECB / Frankfurter API", description: "用于货币换算的汇率" },
-      { bold: "Forbes RTB API", description: "亿万富豪的净资产数据" },
       { bold: "OECD / FRED", description: "工资、CPI、房价指数" },
     ],
     outro:
-      "税率数据是例外. 它来自学术论文，由人工维护并附上完整引用（见上方表格）。",
+      "页面上的每个数字都标明来源及该数字本身的年份。",
   },
   relatedNav: {
     backToCalculator: "返回计算器",
@@ -620,18 +542,6 @@ const ja: MethodologyContent = {
       "推定純資産が決まると、ツールは既知の資産シェア境界の間で {interpEmphasis} を行ってあなたを分布に配置します。例：下位 50% が総資産の 5%、中間 40% が 35% を保有しているとき、その間の位置は推定シェアに基づいて線形に補間されます。実際の分布は境界点間で完全に線形ではないため近似ですが、利用可能なデータの下では妥当な見積もりを与えます。",
     interpEmphasis: "区分的線形補間",
   },
-  billionaireComparison: {
-    heading: "億万長者比較",
-    bodyOneTemplate:
-      "「どれだけかかる？」モードは {forbesLink} を使用します。各国の最も裕福な個人について、純資産の数値はビルド時にサイトへ組み込まれます。",
-    forbesLinkLabel: "Forbes Real-Time Billionaires",
-    bodyTwo:
-      "「稼ぐのに必要な年数」はあえて単純に計算します：億万長者の純資産 ÷ あなたの年収（金利・複利・税・インフレを一切考慮しない）。意図的です. 目的は資産運用の計画ではなく、格差の「規模感」を体感的に示すこと。答えが「400 万年」になるなら、年 7% の運用利回りを足しても話の本質は変わりません。",
-  },
-  taxData: {
-    heading: "税率データの出典",
-    body: "資産階層別の実効税率は学術研究と政府統計から編集しています。資産分布データと違い単一の API では取得できないため、下表の公開資料を参照しつつ手作業で整備しています。",
-  },
   limitations: {
     heading: "限界",
     items: [
@@ -666,11 +576,10 @@ const ja: MethodologyContent = {
       { bold: "WID.world API", description: "資産シェア・所得シェア・平均/中央値資産・ジニ係数" },
       { bold: "世界銀行 API", description: "人口（SP.POP.TOTL）" },
       { bold: "ECB / Frankfurter API", description: "通貨換算の為替レート" },
-      { bold: "Forbes RTB API", description: "億万長者の純資産データ" },
       { bold: "OECD / FRED", description: "賃金、CPI、住宅価格指数" },
     ],
     outro:
-      "税率データは例外で、学術論文に由来し、出典付きで手作業で整備しています（上の表を参照）。",
+      "ページ上のすべての数値に、出典とその数値自体の年を表示しています。",
   },
   relatedNav: {
     backToCalculator: "計算ツールに戻る",
@@ -720,18 +629,6 @@ const pt: MethodologyContent = {
       "Com seu patrimônio líquido estimado calculado, a ferramenta o coloca na distribuição usando {interpEmphasis} entre os limites conhecidos de participação. Por exemplo, se os 50% inferiores detêm 5% da riqueza total e os 40% do meio detêm 35%, sua posição entre essas fronteiras é interpolada linearmente. É uma aproximação. Distribuições reais não são perfeitamente lineares. Mas oferece uma estimativa razoável dados os dados disponíveis.",
     interpEmphasis: "interpolação linear por partes",
   },
-  billionaireComparison: {
-    heading: "Comparação com bilionário",
-    bodyOneTemplate:
-      "O modo \"Quanto tempo levaria?\" usa a lista {forbesLink}. Os valores de patrimônio são empacotados no site em tempo de build para a pessoa mais rica de cada país.",
-    forbesLinkLabel: "Forbes Real-Time Billionaires",
-    bodyTwo:
-      "O cálculo de \"anos para ganhar\" é deliberadamente simples: divide o patrimônio do bilionário pela sua renda anual, sem ajustes para juros, juros compostos, impostos ou inflação. É proposital. O ponto não é planejamento financeiro, mas ilustrar visceralmente a magnitude do abismo. Quando a resposta é \"4 milhões de anos\", saber se considera ou não 7% de retorno é irrelevante.",
-  },
-  taxData: {
-    heading: "Fontes dos dados de alíquotas",
-    body: "Alíquotas tributárias efetivas por classe de riqueza são compiladas a partir de pesquisa acadêmica e estatísticas governamentais. Diferente dos dados de distribuição de riqueza, não estão disponíveis em uma única API e são mantidas manualmente a partir das fontes publicadas abaixo.",
-  },
   limitations: {
     heading: "Limitações",
     items: [
@@ -766,11 +663,10 @@ const pt: MethodologyContent = {
       { bold: "API WID.world", description: "participações de riqueza, participações de renda, riqueza média/mediana, coeficientes de Gini" },
       { bold: "API do Banco Mundial", description: "população (SP.POP.TOTL)" },
       { bold: "BCE / API Frankfurter", description: "taxas de câmbio para conversão de moeda" },
-      { bold: "API Forbes RTB", description: "patrimônio dos bilionários" },
       { bold: "OCDE / FRED", description: "salários, IPC, índices de preço de imóveis" },
     ],
     outro:
-      "Os dados de alíquotas são a exceção. Vêm de artigos acadêmicos e são mantidos manualmente com citações completas (ver tabela acima).",
+      "Cada número de uma página mostra sua fonte e o ano do próprio número.",
   },
   relatedNav: {
     backToCalculator: "Voltar à calculadora",
@@ -820,18 +716,6 @@ const it: MethodologyContent = {
       "Una volta calcolato il tuo patrimonio netto stimato, lo strumento ti colloca nella distribuzione tramite {interpEmphasis} fra i confini noti delle quote di ricchezza. Esempio: se il 50% inferiore detiene il 5% della ricchezza totale e il 40% medio il 35%, la tua posizione fra quei punti viene interpolata linearmente. È un'approssimazione. Le distribuzioni reali non sono perfettamente lineari. Ma fornisce una stima ragionevole con i dati disponibili.",
     interpEmphasis: "interpolazione lineare a tratti",
   },
-  billionaireComparison: {
-    heading: "Confronto con un miliardario",
-    bodyOneTemplate:
-      "La modalità «Quanto tempo serve?» usa la lista {forbesLink}. I valori di patrimonio sono inclusi nel sito al build per la persona più ricca di ciascun paese.",
-    forbesLinkLabel: "Forbes Real-Time Billionaires",
-    bodyTwo:
-      "Il calcolo «anni per guadagnare» è deliberatamente semplice: divide il patrimonio del miliardario per il tuo reddito annuo, senza correzioni per interessi, capitalizzazione composta, tasse o inflazione. È voluto. L'obiettivo non è pianificazione finanziaria, ma rendere palpabile la dimensione del divario. Quando la risposta è «4 milioni di anni», che si consideri o meno un rendimento del 7% non cambia il senso.",
-  },
-  taxData: {
-    heading: "Fonti dei dati sulle aliquote",
-    body: "Le aliquote effettive per fascia di ricchezza sono compilate da ricerca accademica e statistiche pubbliche. A differenza dei dati di distribuzione, non sono disponibili tramite un'unica API e vengono mantenute manualmente a partire dalle fonti pubblicate sotto.",
-  },
   limitations: {
     heading: "Limiti",
     items: [
@@ -866,11 +750,10 @@ const it: MethodologyContent = {
       { bold: "API WID.world", description: "quote di ricchezza, quote di reddito, ricchezza media/mediana, coefficienti di Gini" },
       { bold: "API Banca Mondiale", description: "popolazione (SP.POP.TOTL)" },
       { bold: "BCE / API Frankfurter", description: "tassi di cambio per la conversione valutaria" },
-      { bold: "API Forbes RTB", description: "patrimoni dei miliardari" },
       { bold: "OCSE / FRED", description: "salari, IPC, indici dei prezzi delle case" },
     ],
     outro:
-      "I dati sulle aliquote sono l'eccezione. Provengono da articoli accademici e sono mantenuti manualmente con citazioni complete (vedi tabella sopra).",
+      "Ogni cifra in una pagina mostra la sua fonte e l'anno della cifra stessa.",
   },
   relatedNav: {
     backToCalculator: "Torna al calcolatore",

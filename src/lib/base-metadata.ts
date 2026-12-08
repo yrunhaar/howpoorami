@@ -18,12 +18,10 @@ export const baseMetadata: Metadata = {
     "how rich am I",
     "net worth percentile",
     "global wealth comparison",
-    "billionaire wealth",
     "top 1 percent",
     "wealth concentration",
     "wealth inequality by country",
     "income distribution",
-    "billionaire comparison",
     "median income comparison",
   ],
   icons: {

@@ -53,7 +53,6 @@ Historical wealth share time series come from WID.world's distributional nationa
 ## Data Freshness
 
 - **WID.world data**: Updated annually. Our data reflects the most recent available year per country (typically 2022-2024).
-- **Forbes billionaires**: Snapshot at time of last `pnpm data:fetch` run. Billionaire wealth fluctuates daily.
 - **OECD wages**: Annual data with ~1-2 year lag.
 - **World Bank CPI**: Annual data with ~1 year lag.
 - **FRED house prices**: Quarterly data, using Q1 values per year.

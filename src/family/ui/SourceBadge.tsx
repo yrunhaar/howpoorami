@@ -12,7 +12,7 @@ export interface Citation {
 export interface SourceBadgeProps {
   /** Publisher and series, e.g. "WID.world, pre-tax national income". */
   readonly source: string;
-  /** Latest data year of the figure. */
+  /** The figure's own observation year, never the dataset's latest year. */
   readonly year: number | string;
   /** ISO date the values last changed (provenance `updated_at`). */
   readonly updated: string;

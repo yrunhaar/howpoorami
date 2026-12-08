@@ -53,20 +53,15 @@ export interface AboutContent {
 const en: AboutContent = {
   h1: "About How Poor Am I?",
   intro:
-    "How Poor Am I? is a free tool that makes wealth inequality tangible. Instead of abstract Gini coefficients and quintile tables, it shows you exactly where you stand in your country's wealth distribution. And how long it would take you to match the fortune of a billionaire. The goal is simple: turn dry economic data into something you can feel.",
+    "How Poor Am I? is a free tool that makes wealth inequality tangible. Instead of abstract Gini coefficients and quintile tables, it shows you exactly where you stand in your country's wealth distribution. The goal is simple: turn dry economic data into something you can feel.",
   howItWorks: {
     heading: "How It Works",
-    intro: "The tool has two modes:",
+    intro: "Here is what the tool does:",
     modes: [
       {
         title: "Wealth Percentile",
         description:
           "Enter your net wealth (or income with optional refinement factors) and see which percentile you fall into within your country's wealth distribution.",
-      },
-      {
-        title: "Billionaire Comparison",
-        description:
-          "See how many years, lifetimes, or entire historical eras it would take to earn as much as the wealthiest person in your country.",
       },
     ],
   },
@@ -85,17 +80,6 @@ const en: AboutContent = {
         label: "OECD",
         url: "https://data.oecd.org",
         description: "Economic indicators and household statistics",
-      },
-      {
-        label: "SWIID",
-        url: "https://fsolt.org/swiid/",
-        description:
-          "Standardized World Income Inequality Database (Gini coefficients)",
-      },
-      {
-        label: "Forbes",
-        url: "https://www.forbes.com/real-time-billionaires/",
-        description: "Real-Time Billionaires list",
       },
     ],
   },
@@ -118,20 +102,15 @@ const en: AboutContent = {
 const es: AboutContent = {
   h1: "Acerca de ¿Qué tan pobre soy?",
   intro:
-    "¿Qué tan pobre soy? es una herramienta gratuita que hace tangible la desigualdad de la riqueza. En lugar de coeficientes de Gini abstractos y tablas por quintiles, te muestra exactamente dónde estás en la distribución de la riqueza de tu país. Y cuánto tardarías en igualar la fortuna de un millonario. El objetivo es simple: convertir datos económicos áridos en algo que se pueda sentir.",
+    "¿Qué tan pobre soy? es una herramienta gratuita que hace tangible la desigualdad de la riqueza. En lugar de coeficientes de Gini abstractos y tablas por quintiles, te muestra exactamente dónde estás en la distribución de la riqueza de tu país. El objetivo es simple: convertir datos económicos áridos en algo que se pueda sentir.",
   howItWorks: {
     heading: "Cómo funciona",
-    intro: "La herramienta tiene dos modos:",
+    intro: "Esto es lo que hace la herramienta:",
     modes: [
       {
         title: "Percentil de riqueza",
         description:
           "Introduce tu patrimonio neto (o tus ingresos con factores opcionales de refinamiento) y mira en qué percentil te sitúas dentro de la distribución de la riqueza de tu país.",
-      },
-      {
-        title: "Comparación con millonarios",
-        description:
-          "Mira cuántos años, vidas o eras enteras tardarías en ganar tanto como la persona más rica de tu país.",
       },
     ],
   },
@@ -150,17 +129,6 @@ const es: AboutContent = {
         label: "OCDE",
         url: "https://data.oecd.org",
         description: "Indicadores económicos y estadísticas de hogares",
-      },
-      {
-        label: "SWIID",
-        url: "https://fsolt.org/swiid/",
-        description:
-          "Base estandarizada mundial de desigualdad de ingresos (coeficientes de Gini)",
-      },
-      {
-        label: "Forbes",
-        url: "https://www.forbes.com/real-time-billionaires/",
-        description: "Listado de millonarios en tiempo real",
       },
     ],
   },
@@ -183,20 +151,15 @@ const es: AboutContent = {
 const de: AboutContent = {
   h1: "Über Wie arm bin ich?",
   intro:
-    "Wie arm bin ich? ist ein kostenloses Tool, das Vermögensungleichheit greifbar macht. Statt abstrakter Gini-Koeffizienten und Quintilstabellen zeigt es dir genau, wo du in der Vermögensverteilung deines Landes stehst. Und wie lange du brauchen würdest, um das Vermögen eines Milliardärs zu erreichen. Das Ziel: trockene Wirtschaftsdaten erfahrbar machen.",
+    "Wie arm bin ich? ist ein kostenloses Tool, das Vermögensungleichheit greifbar macht. Statt abstrakter Gini-Koeffizienten und Quintilstabellen zeigt es dir genau, wo du in der Vermögensverteilung deines Landes stehst. Das Ziel: trockene Wirtschaftsdaten erfahrbar machen.",
   howItWorks: {
     heading: "So funktioniert es",
-    intro: "Das Tool hat zwei Modi:",
+    intro: "Das macht das Tool:",
     modes: [
       {
         title: "Vermögens-Perzentil",
         description:
           "Gib dein Nettovermögen ein (oder dein Einkommen mit optionalen Verfeinerungsfaktoren) und sieh, in welchem Perzentil du innerhalb der Vermögensverteilung deines Landes liegst.",
-      },
-      {
-        title: "Milliardärsvergleich",
-        description:
-          "Sieh, wie viele Jahre, Lebensspannen oder ganze Epochen du brauchst, um so viel zu verdienen wie die reichste Person deines Landes.",
       },
     ],
   },
@@ -215,17 +178,6 @@ const de: AboutContent = {
         label: "OECD",
         url: "https://data.oecd.org",
         description: "Wirtschaftsindikatoren und Haushaltsstatistiken",
-      },
-      {
-        label: "SWIID",
-        url: "https://fsolt.org/swiid/",
-        description:
-          "Standardisierte Weltdatenbank zur Einkommensungleichheit (Gini-Koeffizienten)",
-      },
-      {
-        label: "Forbes",
-        url: "https://www.forbes.com/real-time-billionaires/",
-        description: "Echtzeit-Liste der Milliardäre",
       },
     ],
   },
@@ -248,20 +200,15 @@ const de: AboutContent = {
 const fr: AboutContent = {
   h1: "À propos d'À quel point suis-je pauvre ?",
   intro:
-    "À quel point suis-je pauvre ? est un outil gratuit qui rend l'inégalité de richesse tangible. Au lieu de coefficients de Gini abstraits et de tableaux par quintiles, il vous montre précisément où vous vous situez dans la distribution de la richesse de votre pays. Et combien de temps il vous faudrait pour égaler la fortune d'un milliardaire. Le but est simple : transformer des données économiques arides en quelque chose que vous pouvez ressentir.",
+    "À quel point suis-je pauvre ? est un outil gratuit qui rend l'inégalité de richesse tangible. Au lieu de coefficients de Gini abstraits et de tableaux par quintiles, il vous montre précisément où vous vous situez dans la distribution de la richesse de votre pays. Le but est simple : transformer des données économiques arides en quelque chose que vous pouvez ressentir.",
   howItWorks: {
     heading: "Comment ça marche",
-    intro: "L'outil propose deux modes :",
+    intro: "Voici ce que fait l'outil :",
     modes: [
       {
         title: "Centile de richesse",
         description:
           "Saisissez votre patrimoine net (ou votre revenu avec des facteurs d'affinage optionnels) et voyez dans quel centile vous vous situez dans la distribution de la richesse de votre pays.",
-      },
-      {
-        title: "Comparaison avec un milliardaire",
-        description:
-          "Voyez combien d'années, de vies ou d'époques entières il vous faudrait pour gagner autant que la personne la plus riche de votre pays.",
       },
     ],
   },
@@ -280,17 +227,6 @@ const fr: AboutContent = {
         label: "OCDE",
         url: "https://data.oecd.org",
         description: "Indicateurs économiques et statistiques des ménages",
-      },
-      {
-        label: "SWIID",
-        url: "https://fsolt.org/swiid/",
-        description:
-          "Base mondiale standardisée d'inégalité des revenus (coefficients de Gini)",
-      },
-      {
-        label: "Forbes",
-        url: "https://www.forbes.com/real-time-billionaires/",
-        description: "Liste des milliardaires en temps réel",
       },
     ],
   },
@@ -313,20 +249,15 @@ const fr: AboutContent = {
 const zhCn: AboutContent = {
   h1: "关于「我到底有多穷？」",
   intro:
-    "「我到底有多穷？」是一个免费工具，让财富不平等变得可感。它不停留在抽象的基尼系数和五分位表格，而是直接告诉你在自己国家的财富分布中处于何处，以及需要多久才能追上亿万富豪的财富。目标很简单：把枯燥的经济数据变成你能切身感受到的东西。",
+    "「我到底有多穷？」是一个免费工具，让财富不平等变得可感。它不停留在抽象的基尼系数和五分位表格，而是直接告诉你在自己国家的财富分布中处于何处。目标很简单：把枯燥的经济数据变成你能切身感受到的东西。",
   howItWorks: {
     heading: "工作原理",
-    intro: "工具有两种模式：",
+    intro: "工具的功能如下：",
     modes: [
       {
         title: "财富百分位",
         description:
           "输入你的净资产（或带可选修正因子的收入），看你处于本国财富分布的哪个百分位。",
-      },
-      {
-        title: "亿万富豪对比",
-        description:
-          "看看你需要几年、几生几世，乃至几个时代才能挣到本国首富那么多钱。",
       },
     ],
   },
@@ -343,16 +274,6 @@ const zhCn: AboutContent = {
         label: "OECD",
         url: "https://data.oecd.org",
         description: "经济指标与家庭统计",
-      },
-      {
-        label: "SWIID",
-        url: "https://fsolt.org/swiid/",
-        description: "标准化世界收入不平等数据库（基尼系数）",
-      },
-      {
-        label: "Forbes",
-        url: "https://www.forbes.com/real-time-billionaires/",
-        description: "实时亿万富豪榜",
       },
     ],
   },
@@ -375,20 +296,15 @@ const zhCn: AboutContent = {
 const ja: AboutContent = {
   h1: "「私はどれだけ貧しい？」について",
   intro:
-    "「私はどれだけ貧しい？」は、資産格差を実感できる形に変える無料のツールです。抽象的なジニ係数や五分位表ではなく、自国の資産分布のなかであなたがどこに立っているのか、そして億万長者の資産に追いつくのに何年かかるのかを直接示します。目的はひとつ. 無味乾燥な経済データを「肌で感じられるもの」にすることです。",
+    "「私はどれだけ貧しい？」は、資産格差を実感できる形に変える無料のツールです。抽象的なジニ係数や五分位表ではなく、自国の資産分布のなかであなたがどこに立っているのかを直接示します。目的はひとつ. 無味乾燥な経済データを「肌で感じられるもの」にすることです。",
   howItWorks: {
     heading: "使い方",
-    intro: "ツールには 2 つのモードがあります：",
+    intro: "ツールでできること：",
     modes: [
       {
         title: "資産パーセンタイル",
         description:
           "純資産（または任意の補正要因を加えた所得）を入力すると、自国の資産分布のなかで何パーセンタイルにいるかを表示します。",
-      },
-      {
-        title: "億万長者比較",
-        description:
-          "自国でいちばん裕福な人物と同じ額を稼ぐのに、何年・何世代・何時代かかるのかが分かります。",
       },
     ],
   },
@@ -407,17 +323,6 @@ const ja: AboutContent = {
         label: "OECD",
         url: "https://data.oecd.org",
         description: "経済指標と家計統計",
-      },
-      {
-        label: "SWIID",
-        url: "https://fsolt.org/swiid/",
-        description:
-          "世界所得格差標準化データベース（ジニ係数）",
-      },
-      {
-        label: "Forbes",
-        url: "https://www.forbes.com/real-time-billionaires/",
-        description: "リアルタイム億万長者リスト",
       },
     ],
   },
@@ -440,20 +345,15 @@ const ja: AboutContent = {
 const pt: AboutContent = {
   h1: "Sobre Quão pobre eu sou?",
   intro:
-    "Quão pobre eu sou? é uma ferramenta gratuita que torna a desigualdade de riqueza palpável. Em vez de coeficientes de Gini abstratos e tabelas por quintis, ela mostra exatamente onde você está na distribuição da riqueza do seu país. E quanto tempo levaria para igualar a fortuna de um bilionário. O objetivo é simples: transformar dados econômicos áridos em algo que você possa sentir.",
+    "Quão pobre eu sou? é uma ferramenta gratuita que torna a desigualdade de riqueza palpável. Em vez de coeficientes de Gini abstratos e tabelas por quintis, ela mostra exatamente onde você está na distribuição da riqueza do seu país. O objetivo é simples: transformar dados econômicos áridos em algo que você possa sentir.",
   howItWorks: {
     heading: "Como funciona",
-    intro: "A ferramenta tem dois modos:",
+    intro: "O que a ferramenta faz:",
     modes: [
       {
         title: "Percentil de riqueza",
         description:
           "Insira seu patrimônio líquido (ou sua renda com fatores opcionais de refinamento) e veja em qual percentil você está dentro da distribuição da riqueza do seu país.",
-      },
-      {
-        title: "Comparação com bilionário",
-        description:
-          "Veja quantos anos, vidas ou eras inteiras levaria para ganhar tanto quanto a pessoa mais rica do seu país.",
       },
     ],
   },
@@ -472,17 +372,6 @@ const pt: AboutContent = {
         label: "OCDE",
         url: "https://data.oecd.org",
         description: "Indicadores econômicos e estatísticas dos lares",
-      },
-      {
-        label: "SWIID",
-        url: "https://fsolt.org/swiid/",
-        description:
-          "Banco mundial padronizado de desigualdade de renda (coeficientes de Gini)",
-      },
-      {
-        label: "Forbes",
-        url: "https://www.forbes.com/real-time-billionaires/",
-        description: "Lista de bilionários em tempo real",
       },
     ],
   },
@@ -505,7 +394,7 @@ const pt: AboutContent = {
 const it: AboutContent = {
   h1: "Su Quanto sono povero?",
   intro:
-    "Quanto sono povero? è uno strumento gratuito che rende la disuguaglianza di ricchezza tangibile. Invece di coefficienti di Gini astratti e tabelle per quintili, ti mostra esattamente dove ti collochi nella distribuzione della ricchezza del tuo paese. E quanto tempo ti servirebbe per eguagliare la fortuna di un miliardario. L'obiettivo è semplice: trasformare dati economici aridi in qualcosa che puoi percepire.",
+    "Quanto sono povero? è uno strumento gratuito che rende la disuguaglianza di ricchezza tangibile. Invece di coefficienti di Gini astratti e tabelle per quintili, ti mostra esattamente dove ti collochi nella distribuzione della ricchezza del tuo paese. L'obiettivo è semplice: trasformare dati economici aridi in qualcosa che puoi percepire.",
   howItWorks: {
     heading: "Come funziona",
     intro: "Lo strumento ha due modalità:",
@@ -514,11 +403,6 @@ const it: AboutContent = {
         title: "Percentile di ricchezza",
         description:
           "Inserisci il tuo patrimonio netto (o il tuo reddito con fattori opzionali di affinamento) e vedi in quale percentile ti collochi nella distribuzione della ricchezza del tuo paese.",
-      },
-      {
-        title: "Confronto con un miliardario",
-        description:
-          "Scopri quanti anni, vite o intere epoche serviresti a guadagnare quanto la persona più ricca del tuo paese.",
       },
     ],
   },
@@ -537,17 +421,6 @@ const it: AboutContent = {
         label: "OCSE",
         url: "https://data.oecd.org",
         description: "Indicatori economici e statistiche delle famiglie",
-      },
-      {
-        label: "SWIID",
-        url: "https://fsolt.org/swiid/",
-        description:
-          "Base dati mondiale standardizzata della disuguaglianza di reddito (coefficienti di Gini)",
-      },
-      {
-        label: "Forbes",
-        url: "https://www.forbes.com/real-time-billionaires/",
-        description: "Elenco in tempo reale dei miliardari",
       },
     ],
   },
