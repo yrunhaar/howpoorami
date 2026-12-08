@@ -23,6 +23,9 @@ jobs:
           cache: pnpm
       - name: Install
         run: pnpm install --frozen-lockfile
+      - name: Generate data
+        # src/generated is gitignored; build it offline from committed snapshots (as prebuild does)
+        run: pnpm data:generate
       - name: Family sync check
         run: node scripts/family-sync.mjs check --remote
       - name: Lint
