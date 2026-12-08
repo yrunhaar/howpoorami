@@ -3,6 +3,9 @@ import type { Dictionary } from "../dictionary";
 export const ja: Dictionary = {
   meta: {
     siteName: "私はどれだけ貧しい？",
+    mapTitle: "世界の資産分布マップ",
+    mapDescription:
+      "WID.worldのデータがある各国について、上位1%の資産シェア、資産の中央値、平均値を表示するインタラクティブな地図。国をクリックすると詳細が表示されます。",
     homeTitle:
       "私はどれだけ貧しい？ 世界の富のなかでの自分の立ち位置を知る",
     homeDescription:
@@ -11,10 +14,10 @@ export const ja: Dictionary = {
     homeOgDescription:
       "中流だと思っていますか？所得を入力して、資産分布のなかで本当はどこにいるのかを確かめましょう。30 か国以上に対応したインタラクティブデータ。",
     countryTitleTemplate:
-      "{country}での「私はどれだけ貧しい？」 資産分布と不平等",
+      "{inCountry}「私はどれだけ貧しい？」 資産分布と不平等",
     countryDescriptionTemplate:
       "{country}の資産分布のなかで自分の位置を確認しましょう。所得や純資産を上位 1%、上位 10%、下位 50% と比較できます。WID.world と OECD のデータに基づくインタラクティブなチャート。",
-    countryOgTitleTemplate: "{country}での「私はどれだけ貧しい？」",
+    countryOgTitleTemplate: "{inCountry}「私はどれだけ貧しい？」",
     countryOgDescriptionTemplate:
       "所得を入力して、{country}の資産分布のなかで本当の位置を確かめましょう。WID.world に基づくインタラクティブな不平等データ。",
 

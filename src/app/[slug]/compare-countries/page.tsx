@@ -1,59 +1,29 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  NON_DEFAULT_LOCALES,
-  getDictionary,
-  getLocale,
-  isLocaleCode,
-  type LocaleCode,
-} from "@/lib/i18n";
-import { buildHreflangAlternates, localePath } from "@family/i18n/urls";
-import { SITE_URL } from "@/lib/seo";
+import { isLocaleCode, type LocaleCode } from "@/lib/i18n";
 import CrossCountryCompare from "@/components/CrossCountryCompare";
+import { sectionMetadata } from "@/lib/page-meta";
+import { router } from "@/site.config";
 
-interface LocaleCompareCountriesPageProps {
+interface Props {
   readonly params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
-  return NON_DEFAULT_LOCALES.map((locale) => ({ slug: locale }));
+  return router.localeParams();
 }
 
-export async function generateMetadata({
-  params,
-}: LocaleCompareCountriesPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  if (!isLocaleCode(slug) || slug === "en") return {};
-  const locale = getLocale(slug);
-  const t = getDictionary(locale.code);
-  const url = `${SITE_URL}${localePath(locale.code, "/compare-countries")}`;
+export const dynamicParams = false;
 
-  return {
-    title: t.meta.compareCountriesTitle,
-    description: t.meta.compareCountriesDescription,
-    alternates: {
-      canonical: url,
-      languages: buildHreflangAlternates(SITE_URL, "/compare-countries"),
-    },
-    openGraph: {
-      type: "website",
-      title: t.meta.compareCountriesTitle,
-      description: t.meta.compareCountriesDescription,
-      siteName: t.meta.siteName,
-      locale: locale.bcp47.replace("-", "_"),
-      url,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t.meta.compareCountriesTitle,
-      description: t.meta.compareCountriesDescription,
-    },
-  };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const route = router.resolve([slug, "compare-countries"]);
+  return route ? sectionMetadata(route.locale, "compare-countries") : {};
 }
 
 export default async function LocaleCompareCountriesPage({
   params,
-}: LocaleCompareCountriesPageProps) {
+}: Props) {
   const { slug } = await params;
   if (!isLocaleCode(slug) || slug === "en") notFound();
   void (slug as LocaleCode);

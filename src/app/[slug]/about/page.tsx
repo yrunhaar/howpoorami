@@ -1,58 +1,28 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  NON_DEFAULT_LOCALES,
-  getDictionary,
-  getLocale,
-  isLocaleCode,
-  type LocaleCode,
-} from "@/lib/i18n";
-import { buildHreflangAlternates, localePath } from "@family/i18n/urls";
+import { isLocaleCode, type LocaleCode } from "@/lib/i18n";
 import { getAboutContent } from "@/lib/i18n/content/about";
-import { SITE_URL } from "@/lib/seo";
 import AboutContent from "@/components/AboutContent";
+import { sectionMetadata } from "@/lib/page-meta";
+import { router } from "@/site.config";
 
-interface LocaleAboutPageProps {
+interface Props {
   readonly params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
-  return NON_DEFAULT_LOCALES.map((locale) => ({ slug: locale }));
+  return router.localeParams();
 }
 
-export async function generateMetadata({
-  params,
-}: LocaleAboutPageProps): Promise<Metadata> {
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  if (!isLocaleCode(slug) || slug === "en") return {};
-  const locale = getLocale(slug);
-  const t = getDictionary(locale.code);
-  const url = `${SITE_URL}${localePath(locale.code, "/about")}`;
-
-  return {
-    title: t.meta.aboutTitle,
-    description: t.meta.aboutDescription,
-    alternates: {
-      canonical: url,
-      languages: buildHreflangAlternates(SITE_URL, "/about"),
-    },
-    openGraph: {
-      type: "website",
-      title: t.meta.aboutTitle,
-      description: t.meta.aboutDescription,
-      siteName: t.meta.siteName,
-      locale: locale.bcp47.replace("-", "_"),
-      url,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t.meta.aboutTitle,
-      description: t.meta.aboutDescription,
-    },
-  };
+  const route = router.resolve([slug, "about"]);
+  return route ? sectionMetadata(route.locale, "about") : {};
 }
 
-export default async function LocaleAboutPage({ params }: LocaleAboutPageProps) {
+export default async function LocaleAboutPage({ params }: Props) {
   const { slug } = await params;
   if (!isLocaleCode(slug) || slug === "en") notFound();
   return (

@@ -115,7 +115,7 @@ export default function AboutContent({ content, locale }: AboutContentProps) {
         {/*
          * The "Support this project" and "Further reading" cards used to
          * live here. They've been promoted to a site-wide rail rendered in
-         * `app/layout.tsx` (see <SupportRail />), so they appear once
+         * `RootShell` (see <SupportRail />), so they appear once
          * per page rather than only on About. Removed here to avoid
          * duplication.
          */}

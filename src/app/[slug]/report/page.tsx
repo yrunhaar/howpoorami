@@ -1,58 +1,29 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  NON_DEFAULT_LOCALES,
-  getDictionary,
-  getLocale,
-  isLocaleCode,
-} from "@/lib/i18n";
-import { buildHreflangAlternates, localePath } from "@family/i18n/urls";
-import { SITE_URL } from "@/lib/seo";
+import { isLocaleCode } from "@/lib/i18n";
 import ReportContent from "@/components/ReportContent";
+import { sectionMetadata } from "@/lib/page-meta";
+import { router } from "@/site.config";
 
-interface LocaleReportPageProps {
+interface Props {
   readonly params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
-  return NON_DEFAULT_LOCALES.map((locale) => ({ slug: locale }));
+  return router.localeParams();
 }
 
-export async function generateMetadata({
-  params,
-}: LocaleReportPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  if (!isLocaleCode(slug) || slug === "en") return {};
-  const locale = getLocale(slug);
-  const t = getDictionary(locale.code);
-  const url = `${SITE_URL}${localePath(locale.code, "/report")}`;
+export const dynamicParams = false;
 
-  return {
-    title: t.meta.reportTitle,
-    description: t.meta.reportDescription,
-    alternates: {
-      canonical: url,
-      languages: buildHreflangAlternates(SITE_URL, "/report"),
-    },
-    openGraph: {
-      type: "website",
-      title: t.meta.reportTitle,
-      description: t.meta.reportDescription,
-      siteName: t.meta.siteName,
-      locale: locale.bcp47.replace("-", "_"),
-      url,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t.meta.reportTitle,
-      description: t.meta.reportDescription,
-    },
-  };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const route = router.resolve([slug, "report"]);
+  return route ? sectionMetadata(route.locale, "report") : {};
 }
 
 export default async function LocaleReportPage({
   params,
-}: LocaleReportPageProps) {
+}: Props) {
   const { slug } = await params;
   if (!isLocaleCode(slug) || slug === "en") notFound();
   return <ReportContent />;

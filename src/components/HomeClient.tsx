@@ -19,6 +19,7 @@ import { useDictionary, useLanguage } from "@/components/LanguageProvider";
 import { interpolate } from "@/lib/i18n/dictionary";
 import { localizedCountryName } from "@family/i18n/countries";
 import { localePath } from "@family/i18n/urls";
+import { countrySlug } from "@/lib/country-slug";
 
 import WealthDistributionChart from "@/components/WealthDistributionChart";
 import WealthShareBars from "@/components/WealthShareBars";
@@ -348,7 +349,7 @@ export default function HomeClient({ initialCountry }: HomeClientProps) {
         <section className="px-4 sm:px-6 lg:px-8 py-10">
           <div className="max-w-6xl mx-auto">
             <Link
-              href={localePath(locale, `/how-long/${selectedCountry.toLowerCase()}`)}
+              href={localePath(locale, `/how-long/${countrySlug(selectedCountry)}`)}
               className="block bg-accent-periwinkle/8 border border-accent-periwinkle/20 rounded-2xl p-6 sm:p-8 text-center hover:bg-accent-periwinkle/12 hover:border-accent-periwinkle/30 transition-all duration-300"
             >
               <p className="text-text-secondary text-base sm:text-lg">

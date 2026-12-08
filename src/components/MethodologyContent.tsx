@@ -196,7 +196,7 @@ export default function MethodologyContent({
         {/*
          * The Bookshop.org reading list card used to live here. It's now
          * promoted to the site-wide <SupportRail /> rendered in
-         * `app/layout.tsx`, so every page shows it once above the footer.
+         * `RootShell`, so every page shows it once above the footer.
          */}
 
         <nav className="flex gap-6 text-sm" aria-label="Related pages">

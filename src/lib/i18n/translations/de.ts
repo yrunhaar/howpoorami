@@ -3,6 +3,9 @@ import type { Dictionary } from "../dictionary";
 export const de: Dictionary = {
   meta: {
     siteName: "Wie arm bin ich?",
+    mapTitle: "Weltkarte der Vermögensverteilung",
+    mapDescription:
+      "Interaktive Karte mit dem Vermögensanteil des obersten 1 %, dem Median- und dem Durchschnittsvermögen für jedes Land mit Daten von WID.world. Klicke auf ein Land für die vollständige Aufschlüsselung.",
     homeTitle:
       "Wie arm bin ich? Sieh, wo du in der globalen Vermögensverteilung stehst",
     homeDescription:
@@ -11,10 +14,10 @@ export const de: Dictionary = {
     homeOgDescription:
       "Hältst du dich für Mittelschicht? Gib dein Einkommen ein und sieh, wo du wirklich in der Vermögensverteilung stehst. Interaktive Daten für über 30 Länder.",
     countryTitleTemplate:
-      "Wie arm bin ich in {country}? Vermögensverteilung & Ungleichheit",
+      "Wie arm bin ich {inCountry}? Vermögensverteilung & Ungleichheit",
     countryDescriptionTemplate:
       "Sieh, wo du in der Vermögensverteilung von {country} stehst. Vergleiche dein Einkommen und Nettovermögen mit den oberen 1 %, 10 % und unteren 50 %. Interaktive Charts mit Daten von WID.world und OECD.",
-    countryOgTitleTemplate: "Wie arm bin ich in {country}?",
+    countryOgTitleTemplate: "Wie arm bin ich {inCountry}?",
     countryOgDescriptionTemplate:
       "Gib dein Einkommen ein und sieh, wo du wirklich in der Vermögensverteilung von {country} stehst. Interaktive Daten zur Ungleichheit, basierend auf WID.world.",
 

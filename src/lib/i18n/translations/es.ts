@@ -3,6 +3,9 @@ import type { Dictionary } from "../dictionary";
 export const es: Dictionary = {
   meta: {
     siteName: "¿Qué tan pobre soy?",
+    mapTitle: "Mapa mundial de la distribución de la riqueza",
+    mapDescription:
+      "Mapa interactivo con la parte de la riqueza del 1 % más rico, la riqueza mediana y la riqueza media de cada país con datos de WID.world. Haz clic en un país para ver el desglose completo.",
     homeTitle:
       "¿Qué tan pobre soy? Descubre dónde estás en la riqueza global",
     homeDescription:
@@ -11,10 +14,10 @@ export const es: Dictionary = {
     homeOgDescription:
       "¿Te crees clase media? Introduce tus ingresos y descubre dónde estás realmente en la distribución de la riqueza. Datos interactivos para más de 30 países.",
     countryTitleTemplate:
-      "¿Qué tan pobre soy en {country}? Distribución de la riqueza y desigualdad",
+      "¿Qué tan pobre soy {inCountry}? Distribución de la riqueza y desigualdad",
     countryDescriptionTemplate:
       "Descubre dónde estás en la distribución de la riqueza de {country}. Compara tus ingresos y patrimonio con el 1% más rico, el 10% superior y el 50% inferior. Gráficos interactivos con datos de WID.world y la OCDE.",
-    countryOgTitleTemplate: "¿Qué tan pobre soy en {country}?",
+    countryOgTitleTemplate: "¿Qué tan pobre soy {inCountry}?",
     countryOgDescriptionTemplate:
       "Introduce tus ingresos y descubre dónde estás realmente en la distribución de la riqueza de {country}. Datos interactivos sobre desigualdad con WID.world.",
 

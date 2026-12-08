@@ -7,6 +7,7 @@ import {
   type AllCountryCode,
 } from "@/data/countries-extended";
 import { localePath } from "@family/i18n/urls";
+import { countrySlug } from "@/lib/country-slug";
 import WorldMap from "@family/ui/WorldMap";
 
 type Metric = "top1" | "medianWealth" | "meanWealth";
@@ -118,7 +119,7 @@ export default function MapContent() {
             }}
             unit={cfg.unit}
             formatValue={cfg.format}
-            hrefForCountry={(code) => localePath(locale, `/${code.toLowerCase()}`)}
+            hrefForCountry={(code) => localePath(locale, `/${countrySlug(code)}`)}
             noDataLabel={t.map.noDataLabel}
             belowLabel={t.map.legendLow}
             aboveLabel={t.map.legendHigh}

@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  isLocaleCode,
-  getDictionary,
-  getLocale,
-  NON_DEFAULT_LOCALES,
-  type LocaleCode,
-} from "@/lib/i18n";
-import { buildHreflangAlternates, localePath } from "@family/i18n/urls";
-import { getAllCountrySeo, resolveCountryCode, SITE_URL } from "@/lib/seo";
+import { getCountryBySlug } from "@family/i18n/countries";
+import { countryMetadata, homeMetadata } from "@/lib/page-meta";
+import { resolveCountryCode, SITE_URL } from "@/lib/seo";
+import { router } from "@/site.config";
 import HomeClient from "@/components/HomeClient";
 
 interface SlugPageProps {
@@ -16,151 +11,44 @@ interface SlugPageProps {
 }
 
 /**
- * Single dispatcher for every top-level dynamic segment. Resolves either to:
- *   - a non-default locale home (e.g. `/es`, `/de`, `/zh-cn`), or
- *   - an English country page (e.g. `/us`, `/gb`, `/nl`, `/jp`).
- *
- * For codes that overlap (de/fr/it/es/pt are both ISO country codes AND
- * locale codes), the locale interpretation wins. The English page for
- * those countries is reachable inside the dispatcher via the locale-prefixed
- * route (e.g. you visit `/us` for English US — but `/de` is German home;
- * Germany-as-English would only be linked via the locale prefix `/en/de`,
- * which we don't generate since English is at root).
+ * Dispatcher for the one dynamic segment at the root. `router.resolve` decides:
+ *   - a non-default locale code  -> that locale's home (`/de`)
+ *   - an English country slug    -> the English country page (`/germany`)
+ * Country slugs are English names, so they never collide with locale codes.
  */
 export function generateStaticParams() {
-  // Country slugs at root: skip those that overlap with non-default locale codes.
-  const localeSet = new Set<string>(NON_DEFAULT_LOCALES);
-  const countrySlugs = getAllCountrySeo()
-    .filter((c) => !localeSet.has(c.slug))
-    .map((c) => ({ slug: c.slug }));
-
-  // Locale slugs at root.
-  const localeSlugs = NON_DEFAULT_LOCALES.map((l) => ({ slug: l }));
-
-  return [...countrySlugs, ...localeSlugs];
+  return router.rootSlugParams();
 }
 
-export async function generateMetadata({
-  params,
-}: SlugPageProps): Promise<Metadata> {
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: SlugPageProps): Promise<Metadata> {
   const { slug } = await params;
-
-  // Locale precedence
-  if (isLocaleCode(slug) && slug !== "en") {
-    const locale = getLocale(slug);
-    const t = getDictionary(locale.code);
-    const url = `${SITE_URL}${localePath(locale.code, "/")}`;
-    return {
-      title: t.meta.homeTitle,
-      description: t.meta.homeDescription,
-      alternates: {
-        canonical: url,
-        languages: buildHreflangAlternates(SITE_URL, "/"),
-      },
-      openGraph: {
-        type: "website",
-        title: t.meta.homeOgTitle,
-        description: t.meta.homeOgDescription,
-        siteName: t.meta.siteName,
-        locale: locale.bcp47.replace("-", "_"),
-        url,
-        images: [
-          {
-            url: `${SITE_URL}/og-image.png`,
-            width: 1200,
-            height: 630,
-            alt: t.meta.homeOgTitle,
-          },
-        ],
-      },
-      twitter: {
-        card: "summary_large_image",
-        title: t.meta.homeOgTitle,
-        description: t.meta.homeOgDescription,
-        images: [`${SITE_URL}/og-image.png`],
-      },
-    };
-  }
-
-  // Country page
-  const code = resolveCountryCode(slug);
-  if (!code) return {};
-  const { name } = await import("@/data/countries-extended").then(
-    (m) => m.ALL_COUNTRY_MAP[code],
-  );
-  const url = `${SITE_URL}/${slug}`;
-
-  return {
-    title: `How Poor Am I in ${name}? — Wealth Distribution & Inequality`,
-    description: `See where you stand in ${name}'s wealth distribution. Compare your income and net worth to the top 1%, top 10%, and bottom 50%. Interactive charts with data from WID.world and OECD.`,
-    alternates: {
-      canonical: url,
-      languages: buildHreflangAlternates(SITE_URL, `/${slug}`),
-    },
-    openGraph: {
-      type: "website",
-      title: `How Poor Am I in ${name}?`,
-      description: `Enter your income and discover where you really stand in ${name}'s wealth distribution. Interactive inequality data powered by WID.world.`,
-      url,
-      siteName: "How Poor Am I?",
-      locale: "en_US",
-      images: [
-        {
-          url: `${SITE_URL}/og-image.png`,
-          width: 1200,
-          height: 630,
-          alt: `Wealth distribution in ${name}`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `How Poor Am I in ${name}?`,
-      description: `Wealth inequality visualized for ${name}. See where your income ranks.`,
-      images: [
-        {
-          url: `${SITE_URL}/og-image.png`,
-          width: 1200,
-          height: 630,
-          alt: `Wealth distribution in ${name}`,
-        },
-      ],
-    },
-  };
+  const route = router.resolve([slug]);
+  if (!route) return {};
+  if (route.kind === "home") return homeMetadata(route.locale);
+  return route.countrySlug ? countryMetadata(route.locale, route.countrySlug) : {};
 }
 
 export default async function SlugPage({ params }: SlugPageProps) {
   const { slug } = await params;
+  const route = router.resolve([slug]);
+  if (!route) notFound();
 
-  // Locale precedence
-  if (isLocaleCode(slug) && slug !== "en") {
-    return <HomeClient initialLocale={slug as LocaleCode} />;
+  if (route.kind === "home") {
+    return <HomeClient initialLocale={route.locale} />;
   }
 
-  // Country page
-  const code = resolveCountryCode(slug);
-  if (!code) notFound();
-
-  const { name } = await import("@/data/countries-extended").then(
-    (m) => m.ALL_COUNTRY_MAP[code],
-  );
+  const code = route.countrySlug ? resolveCountryCode(route.countrySlug) : null;
+  const country = route.countrySlug ? getCountryBySlug(route.countrySlug) : undefined;
+  if (!code || !country) notFound();
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name,
-        item: `${SITE_URL}/${slug}`,
-      },
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: country.forms.en.name, item: `${SITE_URL}/${slug}` },
     ],
   };
 

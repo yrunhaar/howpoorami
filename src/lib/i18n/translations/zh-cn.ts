@@ -3,16 +3,19 @@ import type { Dictionary } from "../dictionary";
 export const zhCn: Dictionary = {
   meta: {
     siteName: "我到底有多穷？",
+    mapTitle: "世界财富分布地图",
+    mapDescription:
+      "交互式地图，展示拥有WID.world数据的每个国家的最富1%财富份额、财富中位数和平均财富。点击国家查看完整明细。",
     homeTitle: "我到底有多穷？ 看看你在全球财富分布中的位置",
     homeDescription:
       "了解你在财富分布中真正的位置。输入你的收入或净资产，看看你与所在国家最富有和最贫穷的人相比如何。涵盖 30 多个国家的交互式图表。",
     homeOgTitle: "我到底有多穷？ 看看你在哪一档",
     homeOgDescription:
       "你以为自己是中产？输入你的收入，看看你在财富分布中的真实位置。30 多个国家的交互式数据。",
-    countryTitleTemplate: "在{country}我到底有多穷？ 财富分布与不平等",
+    countryTitleTemplate: "{inCountry}我到底有多穷？ 财富分布与不平等",
     countryDescriptionTemplate:
       "看看你在{country}的财富分布中处于什么位置。把你的收入和净资产与最富的 1%、前 10% 以及后 50% 进行对比。基于 WID.world 与 OECD 数据的交互式图表。",
-    countryOgTitleTemplate: "在{country}我到底有多穷？",
+    countryOgTitleTemplate: "{inCountry}我到底有多穷？",
     countryOgDescriptionTemplate:
       "输入你的收入，看看你在{country}的财富分布中真正处于哪一档。基于 WID.world 的交互式不平等数据。",
 

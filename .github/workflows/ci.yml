@@ -29,6 +29,8 @@ jobs:
         run: pnpm lint
       - name: Typecheck
         run: pnpm exec tsc --noEmit
+      - name: Redirects up to date
+        run: pnpm seo:redirects --check
       - name: Unit tests
         run: pnpm test
       - name: Data verify

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function NotFound() {
+export default function NotFoundContent() {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-4 text-center">
       <p className="text-6xl sm:text-8xl font-bold text-accent-periwinkle font-[family-name:var(--font-heading)]">

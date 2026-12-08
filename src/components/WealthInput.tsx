@@ -34,6 +34,7 @@ import {
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
 import { interpolate } from "@/lib/i18n/dictionary";
 import { localePath } from "@family/i18n/urls";
+import { countrySlug } from "@/lib/country-slug";
 import IncomeRefinementPanel from "./IncomeRefinementPanel";
 
 interface WealthInputProps {
@@ -506,7 +507,7 @@ export default function WealthInput({
               ? inputValue
               : null;
 
-            const howLongPath = `/how-long/${country.code.toLowerCase()}`;
+            const howLongPath = `/how-long/${countrySlug(country.code)}`;
             const compareUrl = incomeForLink
               ? `${localePath(locale, howLongPath)}?income=${incomeForLink}`
               : localePath(locale, howLongPath);
@@ -671,7 +672,7 @@ function ShareButtons({
     shareUrl ||
     (countryCode === "GLOBAL"
       ? "https://howpoorami.org"
-      : `https://howpoorami.org/${countryCode.toLowerCase()}`);
+      : `https://howpoorami.org/${countrySlug(countryCode)}`);
 
   const handleCopy = useCallback(() => {
     const onSuccess = () => {

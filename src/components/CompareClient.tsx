@@ -1,5 +1,7 @@
 "use client";
 
+import { localePath } from "@family/i18n/urls";
+import { countrySlug } from "@/lib/country-slug";
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -325,7 +327,7 @@ export default function CompareClient({ initialCountry }: CompareClientProps) {
           {!isGlobal && (
             <div className="mt-12">
               <Link
-                href={`/${selectedCountry.toLowerCase()}`}
+                href={localePath(locale, `/${countrySlug(selectedCountry)}`)}
                 className="block bg-accent-periwinkle/8 border border-accent-periwinkle/20 rounded-2xl p-6 sm:p-8 text-center hover:bg-accent-periwinkle/12 hover:border-accent-periwinkle/30 transition-all duration-300"
               >
                 <p className="text-text-secondary text-base sm:text-lg">

@@ -1,60 +1,30 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import {
-  NON_DEFAULT_LOCALES,
-  getDictionary,
-  getLocale,
-  isLocaleCode,
-  type LocaleCode,
-} from "@/lib/i18n";
-import { buildHreflangAlternates, localePath } from "@family/i18n/urls";
-import { SITE_URL } from "@/lib/seo";
+import { isLocaleCode, type LocaleCode } from "@/lib/i18n";
 import CompareClient from "@/components/CompareClient";
+import { sectionMetadata } from "@/lib/page-meta";
+import { router } from "@/site.config";
 
-interface LocaleHowLongPageProps {
+interface Props {
   readonly params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
-  return NON_DEFAULT_LOCALES.map((locale) => ({ slug: locale }));
+  return router.localeParams();
 }
 
-export async function generateMetadata({
-  params,
-}: LocaleHowLongPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  if (!isLocaleCode(slug) || slug === "en") return {};
-  const locale = getLocale(slug);
-  const t = getDictionary(locale.code);
-  const url = `${SITE_URL}${localePath(locale.code, "/how-long")}`;
+export const dynamicParams = false;
 
-  return {
-    title: t.meta.compareTitle,
-    description: t.meta.compareDescription,
-    alternates: {
-      canonical: url,
-      languages: buildHreflangAlternates(SITE_URL, "/how-long"),
-    },
-    openGraph: {
-      type: "website",
-      title: t.meta.compareTitle,
-      description: t.meta.compareDescription,
-      siteName: t.meta.siteName,
-      locale: locale.bcp47.replace("-", "_"),
-      url,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t.meta.compareTitle,
-      description: t.meta.compareDescription,
-    },
-  };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const route = router.resolve([slug, "how-long"]);
+  return route ? sectionMetadata(route.locale, "how-long") : {};
 }
 
 export default async function LocaleHowLongPage({
   params,
-}: LocaleHowLongPageProps) {
+}: Props) {
   const { slug } = await params;
   if (!isLocaleCode(slug) || slug === "en") notFound();
   // Locale prop forwarded; CompareClient uses LanguageProvider which derives

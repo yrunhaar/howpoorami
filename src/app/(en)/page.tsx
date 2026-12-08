@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
+import { homeMetadata } from "@/lib/page-meta";
 import HomeClient from "@/components/HomeClient";
 import HowToJsonLd from "@/components/HowToJsonLd";
+
+export const metadata: Metadata = homeMetadata("en");
 
 export default function Home() {
   return (

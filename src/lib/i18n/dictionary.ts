@@ -14,11 +14,13 @@ export interface Dictionary {
   /** Browser/SEO metadata used by `generateMetadata`. */
   readonly meta: {
     readonly siteName: string;
+    readonly mapTitle: string;
+    readonly mapDescription: string;
     readonly homeTitle: string;
     readonly homeDescription: string;
     readonly homeOgTitle: string;
     readonly homeOgDescription: string;
-    /** "How Poor Am I in {country}? — Wealth Distribution & Inequality" */
+    /** Title for /{country}; {inCountry} is the localized "in Germany" phrase */
     readonly countryTitleTemplate: string;
     /** Description for /{country}, with {country} placeholder */
     readonly countryDescriptionTemplate: string;

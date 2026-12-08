@@ -3,6 +3,9 @@ import type { Dictionary } from "../dictionary";
 export const fr: Dictionary = {
   meta: {
     siteName: "À quel point suis-je pauvre ?",
+    mapTitle: "Carte mondiale de la répartition des richesses",
+    mapDescription:
+      "Carte interactive de la part de patrimoine du 1 % le plus riche, du patrimoine médian et du patrimoine moyen de chaque pays disposant de données WID.world. Cliquez sur un pays pour le détail complet.",
     homeTitle:
       "À quel point suis-je pauvre ? Voyez où vous vous situez dans la richesse mondiale",
     homeDescription:
@@ -11,10 +14,10 @@ export const fr: Dictionary = {
     homeOgDescription:
       "Vous vous croyez de la classe moyenne ? Saisissez votre revenu et découvrez votre place réelle dans la distribution de la richesse. Données interactives pour plus de 30 pays.",
     countryTitleTemplate:
-      "À quel point suis-je pauvre en {country} ? Distribution de la richesse et inégalités",
+      "À quel point suis-je pauvre {inCountry} ? Distribution de la richesse et inégalités",
     countryDescriptionTemplate:
       "Voyez où vous vous situez dans la distribution de la richesse en {country}. Comparez votre revenu et votre patrimoine au 1 % le plus riche, aux 10 % du haut et aux 50 % du bas. Graphiques interactifs avec des données de WID.world et de l'OCDE.",
-    countryOgTitleTemplate: "À quel point suis-je pauvre en {country} ?",
+    countryOgTitleTemplate: "À quel point suis-je pauvre {inCountry} ?",
     countryOgDescriptionTemplate:
       "Saisissez votre revenu et découvrez votre place réelle dans la distribution de la richesse en {country}. Données interactives sur les inégalités, basées sur WID.world.",
 

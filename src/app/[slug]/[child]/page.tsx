@@ -1,16 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  NON_DEFAULT_LOCALES,
-  getDictionary,
-  getLocale,
-  isLocaleCode,
-  type LocaleCode,
-} from "@/lib/i18n";
-import { buildHreflangAlternates, localePath } from "@family/i18n/urls";
-import { interpolate } from "@/lib/i18n/dictionary";
-import { localizedCountryName } from "@family/i18n/countries";
-import { getAllCountrySeo, resolveCountryCode, SITE_URL } from "@/lib/seo";
+import { countryMetadata } from "@/lib/page-meta";
+import { resolveCountryCode } from "@/lib/seo";
+import { router } from "@/site.config";
 import HomeClient from "@/components/HomeClient";
 
 interface LocaleCountryPageProps {
@@ -18,73 +10,27 @@ interface LocaleCountryPageProps {
 }
 
 /**
- * Locale + country combination: `/{locale}/{country}` for non-default
- * locales (e.g. `/de/us`, `/zh-cn/jp`). Static-path siblings under
- * `[slug]` (about, faq, methodology, how-long, compare-countries) take
- * precedence; this catch-all handles country slugs only.
+ * `/{locale}/{country}` for non-default locales (`/de/germany`). Static
+ * siblings under `[slug]` (about, faq, how-long, ...) take precedence; this
+ * route only ever receives a country slug, which `router.resolve` verifies.
  */
 export function generateStaticParams() {
-  const countries = getAllCountrySeo();
-  return NON_DEFAULT_LOCALES.flatMap((locale) =>
-    countries.map((c) => ({ slug: locale, child: c.slug })),
-  );
+  return router.localeCountryParams();
 }
 
-export async function generateMetadata({
-  params,
-}: LocaleCountryPageProps): Promise<Metadata> {
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: LocaleCountryPageProps): Promise<Metadata> {
   const { slug, child } = await params;
-  if (!isLocaleCode(slug) || slug === "en") return {};
-  const code = resolveCountryCode(child);
-  if (!code) return {};
-
-  const locale = getLocale(slug);
-  const t = getDictionary(locale.code);
-  const { name: englishName } = await import(
-    "@/data/countries-extended"
-  ).then((m) => m.ALL_COUNTRY_MAP[code]);
-  const name = localizedCountryName(code, locale.code, englishName);
-  const defaultPath = `/${child}`;
-  const url = `${SITE_URL}${localePath(locale.code, defaultPath)}`;
-
-  return {
-    title: interpolate(t.meta.countryTitleTemplate, { country: name }),
-    description: interpolate(t.meta.countryDescriptionTemplate, { country: name }),
-    alternates: {
-      canonical: url,
-      languages: buildHreflangAlternates(SITE_URL, defaultPath),
-    },
-    openGraph: {
-      type: "website",
-      title: interpolate(t.meta.countryOgTitleTemplate, { country: name }),
-      description: interpolate(t.meta.countryOgDescriptionTemplate, { country: name }),
-      siteName: t.meta.siteName,
-      locale: locale.bcp47.replace("-", "_"),
-      url,
-      images: [
-        {
-          url: `${SITE_URL}/og-image.png`,
-          width: 1200,
-          height: 630,
-          alt: interpolate(t.meta.countryOgTitleTemplate, { country: name }),
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: interpolate(t.meta.countryOgTitleTemplate, { country: name }),
-      description: interpolate(t.meta.countryOgDescriptionTemplate, { country: name }),
-      images: [`${SITE_URL}/og-image.png`],
-    },
-  };
+  const route = router.resolve([slug, child]);
+  if (route?.kind !== "country" || !route.countrySlug) return {};
+  return countryMetadata(route.locale, route.countrySlug);
 }
 
-export default async function LocaleCountryPage({
-  params,
-}: LocaleCountryPageProps) {
+export default async function LocaleCountryPage({ params }: LocaleCountryPageProps) {
   const { slug, child } = await params;
-  if (!isLocaleCode(slug) || slug === "en") notFound();
-  const code = resolveCountryCode(child);
-  if (!code) notFound();
-  return <HomeClient initialLocale={slug as LocaleCode} initialCountry={code} />;
+  const route = router.resolve([slug, child]);
+  const code = route?.kind === "country" ? resolveCountryCode(child) : null;
+  if (!route || !code) notFound();
+  return <HomeClient initialLocale={route.locale} initialCountry={code} />;
 }
