@@ -24,11 +24,6 @@ export const en: Dictionary = {
     countryNeutralOgTitleTemplate: "{country}: How Poor Am I?",
     countryNeutralOgDescriptionTemplate: "Enter your income and see where you rank in {country}. Sourced data, year shown.",
 
-    compareTitle: "How Long to Match a Billionaire? Salary vs. Mega-Wealth",
-    compareDescription:
-      "How many years, lifetimes, or entire historical eras would it take to earn as much as a billionaire? Enter your salary and put mega-wealth into perspective.",
-    compareCountryTitleTemplate:
-      "How Long to Match the Richest in {country}? Billionaire Comparison",
     compareCountryDescriptionTemplate:
       "How many years would it take you to earn as much as the richest person in {country}?{richestSuffix} Enter your salary and find out.",
 
@@ -96,15 +91,11 @@ export const en: Dictionary = {
     wagesKeepingUpH2: "Are Wages Keeping Up?",
     wagesKeepingUpLead:
       "Wages, consumer prices, and house prices. All indexed to 2000. When the lines diverge, someone is falling behind.",
-    seeBillionaireCta:
-      "See how long it would take you to earn as much as the richest person in {country}",
-    seeBillionaireCtaButton: "Try the billionaire comparison →",
     compareAcrossCountriesCta:
       "How would your wealth rank in a different country?",
     compareAcrossCountriesCtaButton: "Compare across countries →",
     attribution:
       "Data sourced from WID.world, OECD, and SWIID. Open-source project for educational purposes.",
-    tryBillionaireFooter: "Try the billionaire comparison",
     avgTop1WealthTemplate: "Average top 1% wealth: {amount}",
     richestInCountryTemplate: "Richest in {country}: {name} ({amount})",
     seeMatchThemLink: "See how long it would take to match them →",
@@ -262,10 +253,7 @@ export const en: Dictionary = {
     atYourPaceLabel: "At your current pace, you'd need…",
     historicalContext: "What does that mean?",
     comparisonsTitle: "Time comparisons",
-    billionaireLifetimeTemplate: "{name} reached this within a single lifetime.",
     tryDifferentSalary: "Try a different salary",
-    noDataTemplate:
-      "Billionaire comparison data is not yet available for {country}.",
     noDataHint: "Try selecting a major economy like the US, UK, France, Germany, or Japan.",
     salaryLabelTemplate:
       "Enter your gross (pre-tax) annual income ({currency}). Or we'll use the median",
@@ -280,7 +268,6 @@ export const en: Dictionary = {
     earnsPerSecondTemplate: "{name} earns per second",
     growthAssumptionTemplate: "If their wealth grew at {rate}%/year",
     cardYourDailyEarnings: "Your daily earnings",
-    cardDailyVsBillionaireTemplate: "vs. {name}'s {amount}/day",
     cardWealthRatio: "Wealth ratio",
     cardWealthRatioSublabelTemplate: "{name} has {x}× more wealth than you",
     cardHomesTheirWealthCouldBuy: "Homes their wealth could buy",
@@ -465,7 +452,6 @@ export const en: Dictionary = {
     rowGini: "Gini coefficients",
     rowPopulation: "Population",
     rowExchangeRates: "Exchange rates",
-    rowBillionaire: "Billionaire net worth",
     rowTaxRates: "Effective tax rates",
     rowAcademicPapers: "Academic papers",
   },

@@ -1,1 +1,4174 @@
-[]
+[
+  {
+    "site": "howgreenami",
+    "domain": "howgreenami.org",
+    "countries": [
+      {
+        "iso2": "AE",
+        "slug": "united-arab-emirates",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 21.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "AF",
+        "slug": "afghanistan",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "AG",
+        "slug": "antigua-and-barbuda",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 6.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "AL",
+        "slug": "albania",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.8,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "AM",
+        "slug": "armenia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "AO",
+        "slug": "angola",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "AR",
+        "slug": "argentina",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "AT",
+        "slug": "austria",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 6.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "AU",
+        "slug": "australia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 14.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "AW",
+        "slug": "aruba",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 8,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "AZ",
+        "slug": "azerbaijan",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BA",
+        "slug": "bosnia-and-herzegovina",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 6.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BB",
+        "slug": "barbados",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BD",
+        "slug": "bangladesh",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BE",
+        "slug": "belgium",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 7.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BF",
+        "slug": "burkina-faso",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BG",
+        "slug": "bulgaria",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 5.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BH",
+        "slug": "bahrain",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 23.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BI",
+        "slug": "burundi",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BJ",
+        "slug": "benin",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BM",
+        "slug": "bermuda",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 8.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BN",
+        "slug": "brunei",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 25.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BO",
+        "slug": "bolivia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BR",
+        "slug": "brazil",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BS",
+        "slug": "bahamas",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 6.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BT",
+        "slug": "bhutan",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BW",
+        "slug": "botswana",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BY",
+        "slug": "belarus",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 6.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "BZ",
+        "slug": "belize",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CA",
+        "slug": "canada",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 14,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CD",
+        "slug": "dr-congo",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CF",
+        "slug": "central-african-republic",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CG",
+        "slug": "republic-of-the-congo",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CH",
+        "slug": "switzerland",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CI",
+        "slug": "ivory-coast",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CL",
+        "slug": "chile",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CM",
+        "slug": "cameroon",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CN",
+        "slug": "china",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 8.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CO",
+        "slug": "colombia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CR",
+        "slug": "costa-rica",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CU",
+        "slug": "cuba",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CV",
+        "slug": "cape-verde",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CY",
+        "slug": "cyprus",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 5.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "CZ",
+        "slug": "czech-republic",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 7.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "DE",
+        "slug": "germany",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 7.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "DJ",
+        "slug": "djibouti",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "DK",
+        "slug": "denmark",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "DM",
+        "slug": "dominica",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "DO",
+        "slug": "dominican-republic",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.8,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "DZ",
+        "slug": "algeria",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "EC",
+        "slug": "ecuador",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "EE",
+        "slug": "estonia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 7.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "EG",
+        "slug": "egypt",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "ER",
+        "slug": "eritrea",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "ES",
+        "slug": "spain",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "ET",
+        "slug": "ethiopia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "FI",
+        "slug": "finland",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 5.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "FJ",
+        "slug": "fiji",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "FO",
+        "slug": "faroe-islands",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 14.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "FR",
+        "slug": "france",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "GA",
+        "slug": "gabon",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "GB",
+        "slug": "united-kingdom",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "GD",
+        "slug": "grenada",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "GE",
+        "slug": "georgia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "GH",
+        "slug": "ghana",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "GL",
+        "slug": "greenland",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 10.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "GM",
+        "slug": "gambia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "GN",
+        "slug": "guinea",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "GQ",
+        "slug": "equatorial-guinea",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "GR",
+        "slug": "greece",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 5.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "GT",
+        "slug": "guatemala",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "GW",
+        "slug": "guinea-bissau",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "GY",
+        "slug": "guyana",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "HK",
+        "slug": "hong-kong",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "HN",
+        "slug": "honduras",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "HR",
+        "slug": "croatia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "HT",
+        "slug": "haiti",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "HU",
+        "slug": "hungary",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "ID",
+        "slug": "indonesia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "IE",
+        "slug": "ireland",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 6.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "IL",
+        "slug": "israel",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 6.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "IN",
+        "slug": "india",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "IQ",
+        "slug": "iraq",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "IR",
+        "slug": "iran",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "IS",
+        "slug": "iceland",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 9.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "IT",
+        "slug": "italy",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 5.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "JM",
+        "slug": "jamaica",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "JO",
+        "slug": "jordan",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "JP",
+        "slug": "japan",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 8,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "KE",
+        "slug": "kenya",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "KG",
+        "slug": "kyrgyzstan",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "KH",
+        "slug": "cambodia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "KI",
+        "slug": "kiribati",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "KM",
+        "slug": "comoros",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "KN",
+        "slug": "saint-kitts-and-nevis",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "KP",
+        "slug": "north-korea",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "KR",
+        "slug": "south-korea",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 11.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "KW",
+        "slug": "kuwait",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 20.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "KZ",
+        "slug": "kazakhstan",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 12.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "LA",
+        "slug": "laos",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "LB",
+        "slug": "lebanon",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "LC",
+        "slug": "saint-lucia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "LK",
+        "slug": "sri-lanka",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "LR",
+        "slug": "liberia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "LS",
+        "slug": "lesotho",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "LT",
+        "slug": "lithuania",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "LU",
+        "slug": "luxembourg",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 10.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "LV",
+        "slug": "latvia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "LY",
+        "slug": "libya",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 8.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MA",
+        "slug": "morocco",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.8,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MD",
+        "slug": "moldova",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "ME",
+        "slug": "montenegro",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MG",
+        "slug": "madagascar",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MK",
+        "slug": "north-macedonia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "ML",
+        "slug": "mali",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MM",
+        "slug": "myanmar",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MN",
+        "slug": "mongolia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 13.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MO",
+        "slug": "macao",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MR",
+        "slug": "mauritania",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MT",
+        "slug": "malta",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MU",
+        "slug": "mauritius",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MV",
+        "slug": "maldives",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MW",
+        "slug": "malawi",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MX",
+        "slug": "mexico",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MY",
+        "slug": "malaysia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 8.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "MZ",
+        "slug": "mozambique",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "NA",
+        "slug": "namibia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "NC",
+        "slug": "new-caledonia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 17.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "NE",
+        "slug": "niger",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "NG",
+        "slug": "nigeria",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "NI",
+        "slug": "nicaragua",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.8,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "NL",
+        "slug": "netherlands",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 6.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "NO",
+        "slug": "norway",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "NP",
+        "slug": "nepal",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "NR",
+        "slug": "nauru",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.8,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "NZ",
+        "slug": "new-zealand",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 5.8,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "OM",
+        "slug": "oman",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 15.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "PA",
+        "slug": "panama",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "PE",
+        "slug": "peru",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "PF",
+        "slug": "french-polynesia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "PG",
+        "slug": "papua-new-guinea",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.8,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "PH",
+        "slug": "philippines",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "PK",
+        "slug": "pakistan",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.8,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "PL",
+        "slug": "poland",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 7.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "PS",
+        "slug": "palestine",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "PT",
+        "slug": "portugal",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "PY",
+        "slug": "paraguay",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "QA",
+        "slug": "qatar",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 38.8,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "RO",
+        "slug": "romania",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "RS",
+        "slug": "serbia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 6.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "RU",
+        "slug": "russia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 12.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "RW",
+        "slug": "rwanda",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SA",
+        "slug": "saudi-arabia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 22.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SB",
+        "slug": "solomon-islands",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SC",
+        "slug": "seychelles",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SD",
+        "slug": "sudan",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SE",
+        "slug": "sweden",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SG",
+        "slug": "singapore",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 8.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SI",
+        "slug": "slovenia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 5.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SK",
+        "slug": "slovakia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 5.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SL",
+        "slug": "sierra-leone",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SN",
+        "slug": "senegal",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SO",
+        "slug": "somalia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SR",
+        "slug": "suriname",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SS",
+        "slug": "south-sudan",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "ST",
+        "slug": "sao-tome-and-principe",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SV",
+        "slug": "el-salvador",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SY",
+        "slug": "syria",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "SZ",
+        "slug": "eswatini",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "TC",
+        "slug": "turks-and-caicos-islands",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 8,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "TD",
+        "slug": "chad",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "TG",
+        "slug": "togo",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "TH",
+        "slug": "thailand",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "TJ",
+        "slug": "tajikistan",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "TL",
+        "slug": "east-timor",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "TM",
+        "slug": "turkmenistan",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 8.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "TN",
+        "slug": "tunisia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "TO",
+        "slug": "tonga",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.9,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "TR",
+        "slug": "turkey",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "TT",
+        "slug": "trinidad-and-tobago",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 22.8,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "TZ",
+        "slug": "tanzania",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "UA",
+        "slug": "ukraine",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.6,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "UG",
+        "slug": "uganda",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.1,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "US",
+        "slug": "united-states",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 14.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "UY",
+        "slug": "uruguay",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "UZ",
+        "slug": "uzbekistan",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "VC",
+        "slug": "saint-vincent-and-the-grenadines",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 2.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "VE",
+        "slug": "venezuela",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.5,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "VG",
+        "slug": "british-virgin-islands",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 4.8,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "VN",
+        "slug": "vietnam",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 3.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "VU",
+        "slug": "vanuatu",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "WS",
+        "slug": "samoa",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 1.2,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "YE",
+        "slug": "yemen",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.3,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "ZA",
+        "slug": "south-africa",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 6.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "ZM",
+        "slug": "zambia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.4,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "ZW",
+        "slug": "zimbabwe",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "CO2 emissions per person",
+          "value": 0.7,
+          "unit": "tCO2",
+          "year": 2023
+        }
+      }
+    ]
+  },
+  {
+    "site": "howaffordable",
+    "domain": "howaffordable.org",
+    "countries": [
+      {
+        "iso2": "AU",
+        "slug": "australia",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "Median home price to household income",
+          "value": 10.7,
+          "unit": "x income",
+          "year": 2025
+        }
+      },
+      {
+        "iso2": "BE",
+        "slug": "belgium",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "Median home price to household income",
+          "value": 6.1,
+          "unit": "x income",
+          "year": 2025
+        }
+      },
+      {
+        "iso2": "DK",
+        "slug": "denmark",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "Median home price to household income",
+          "value": 8.2,
+          "unit": "x income",
+          "year": 2025
+        }
+      },
+      {
+        "iso2": "FI",
+        "slug": "finland",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "Median home price to household income",
+          "value": 4.5,
+          "unit": "x income",
+          "year": 2025
+        }
+      },
+      {
+        "iso2": "FR",
+        "slug": "france",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "Median home price to household income",
+          "value": 6.1,
+          "unit": "x income",
+          "year": 2025
+        }
+      },
+      {
+        "iso2": "GB",
+        "slug": "united-kingdom",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "Median home price to household income",
+          "value": 6.9,
+          "unit": "x income",
+          "year": 2023
+        }
+      },
+      {
+        "iso2": "IE",
+        "slug": "ireland",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "Median home price to household income",
+          "value": 7.9,
+          "unit": "x income",
+          "year": 2025
+        }
+      },
+      {
+        "iso2": "NL",
+        "slug": "netherlands",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "Median home price to household income",
+          "value": 9.8,
+          "unit": "x income",
+          "year": 2025
+        }
+      },
+      {
+        "iso2": "NO",
+        "slug": "norway",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "Median home price to household income",
+          "value": 5.9,
+          "unit": "x income",
+          "year": 2025
+        }
+      },
+      {
+        "iso2": "PT",
+        "slug": "portugal",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "Median home price to household income",
+          "value": 9.2,
+          "unit": "x income",
+          "year": 2025
+        }
+      },
+      {
+        "iso2": "SE",
+        "slug": "sweden",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "Median home price to household income",
+          "value": 8.3,
+          "unit": "x income",
+          "year": 2025
+        }
+      },
+      {
+        "iso2": "US",
+        "slug": "united-states",
+        "locales": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "zh-cn",
+          "ja",
+          "pt",
+          "it"
+        ],
+        "headline": {
+          "label": "Median home price to household income",
+          "value": 4.5,
+          "unit": "x income",
+          "year": 2025
+        }
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 {
-  "version": "0.1.11",
-  "source_commit": "0026b830ec53245e8f45f1308c5e0cc2fcea7d1f",
+  "version": "0.1.12",
+  "source_commit": "42579891ec245b3c36f3c782f3d49e4e5ca8cb22",
   "files": {
     "scripts/family-sync.mjs": "c5c12ab25c72285ecca482e6832fa812f1efb4579995044a18fc62a3780f8c92",
     "src/family/brand/FamilyBar.tsx": "e39f9e75b075206021c4461b6e8c4fb88016c2ad8603c0345eb3a5966e5237ef",
@@ -88,7 +88,7 @@
     "src/family/ui/SourceBadge.tsx": "942d4797d70a8929389cc68b7a8021c3a09956595e3e47827eec7678b15cfa8a",
     "src/family/ui/StateBlock.tsx": "78510c251f76abb56441b5b68056b0943197b109f444de3a232f29e01b9b1297",
     "src/family/ui/ThemeProvider.tsx": "67c4a4371a85af5013786cd8c0332316553c7672b40ba7b79d04d832b92dfa34",
-    "src/family/ui/WorldMap.tsx": "2a34632f50ed6c78e3d7fb0a9ec9b82b84b9921b58b66d1f3e0e464d7a54bcbf",
+    "src/family/ui/WorldMap.tsx": "318e7e7d63b2029b5a350aaefce13de510be12abc6846197c6392c066b75f8c1",
     "src/family/ui/smart-not-found.test.ts": "c77f4e9c7fff57c01de735eea5e489f05436b534ffabf5d28e0c9b5686861684",
     "src/family/world-map/color-scale.ts": "af1b6a11a4e2eae9e1d74d2f0398c35774d6ad3eb9483f8bf8b1225276950b1e",
     "src/family/world-map/iso-numeric.ts": "923f7b6414e720964ae73cb10dec081b7315976a2f99bce088193ce4b673268d",

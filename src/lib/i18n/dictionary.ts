@@ -32,11 +32,6 @@ export interface Dictionary {
     readonly countryNeutralOgTitleTemplate: string;
     readonly countryNeutralOgDescriptionTemplate: string;
 
-    // Compare (How Long?) page
-    readonly compareTitle: string;
-    readonly compareDescription: string;
-    /** "How Long to Match the Richest in {country}? — Billionaire Comparison" */
-    readonly compareCountryTitleTemplate: string;
     /** "How many years would it take you to earn as much as the richest person in {country}?{richestSuffix} Enter your salary and find out." */
     readonly compareCountryDescriptionTemplate: string;
 
@@ -102,12 +97,9 @@ export interface Dictionary {
     readonly centuryOfChangeLead: string;
     readonly wagesKeepingUpH2: string;
     readonly wagesKeepingUpLead: string;
-    readonly seeBillionaireCta: string;
-    readonly seeBillionaireCtaButton: string;
     readonly compareAcrossCountriesCta: string;
     readonly compareAcrossCountriesCtaButton: string;
     readonly attribution: string;
-    readonly tryBillionaireFooter: string;
 
     // Cross-link block under the wealth result on the home page
     /** "Average top 1% wealth: {amount}" */
@@ -314,13 +306,8 @@ export interface Dictionary {
     readonly atYourPaceLabel: string;
     readonly historicalContext: string;
     readonly comparisonsTitle: string;
-    /** "{name} earned this in a single lifetime." */
-    readonly billionaireLifetimeTemplate: string;
     readonly tryDifferentSalary: string;
 
-    // Empty-state when no billionaire data
-    /** "Billionaire comparison data is not yet available for {country}." */
-    readonly noDataTemplate: string;
     readonly noDataHint: string;
 
     // Salary input label/placeholder/hint
@@ -349,8 +336,6 @@ export interface Dictionary {
     /** "If their wealth grew at {rate}%/year" */
     readonly growthAssumptionTemplate: string;
     readonly cardYourDailyEarnings: string;
-    /** "vs. {name}'s {amount}/day" */
-    readonly cardDailyVsBillionaireTemplate: string;
     readonly cardWealthRatio: string;
     /** "{name} has {x}× more wealth than you" */
     readonly cardWealthRatioSublabelTemplate: string;
@@ -585,7 +570,6 @@ export interface Dictionary {
     readonly rowGini: string;
     readonly rowPopulation: string;
     readonly rowExchangeRates: string;
-    readonly rowBillionaire: string;
     readonly rowTaxRates: string;
     readonly rowAcademicPapers: string;
   };

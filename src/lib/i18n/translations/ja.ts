@@ -25,12 +25,6 @@ export const ja: Dictionary = {
     countryNeutralOgTitleTemplate: "{country}:私はどれだけ貧しい？",
     countryNeutralOgDescriptionTemplate: "所得を入力して、{country}での順位を確かめましょう。出典と年を明示したデータ。",
 
-    compareTitle:
-      "億万長者に追いつくには？ 年収 vs. 巨大資産",
-    compareDescription:
-      "億万長者と同じ額を稼ぐには、何年、何世代、あるいは何時代分かかるのか。年収を入力して、巨大資産を実感としてとらえ直しましょう。",
-    compareCountryTitleTemplate:
-      "{country}の最富裕者に追いつくには？ 億万長者比較",
     compareCountryDescriptionTemplate:
       "{country}の最富裕者と同じ額を稼ぐには、何年かかるか。{richestSuffix}年収を入力して試算しましょう。",
 
@@ -97,15 +91,11 @@ export const ja: Dictionary = {
     wagesKeepingUpH2: "賃金は追いついている？",
     wagesKeepingUpLead:
       "賃金、消費者物価、住宅価格。すべて 2000 年を基準にしています。線が乖離するとき、誰かが取り残されています。",
-    seeBillionaireCta:
-      "{country}で最も裕福な人と同じ額を稼ぐのに、どれくらいかかるか見てみましょう",
-    seeBillionaireCtaButton: "億万長者比較を試す →",
     compareAcrossCountriesCta:
       "別の国だったら、あなたの資産はどの位に来るでしょう？",
     compareAcrossCountriesCtaButton: "国別に比較 →",
     attribution:
       "データ提供：WID.world、OECD、SWIID。教育目的のオープンソースプロジェクトです。",
-    tryBillionaireFooter: "億万長者比較を試す",
     avgTop1WealthTemplate: "上位 1% の平均資産：{amount}",
     richestInCountryTemplate: "{country} の最富裕者：{name}（{amount}）",
     seeMatchThemLink: "追いつくのに必要な年数を見る →",
@@ -262,9 +252,7 @@ export const ja: Dictionary = {
     atYourPaceLabel: "今のペースだと…",
     historicalContext: "それはどういう意味？",
     comparisonsTitle: "時間スケールでの比較",
-    billionaireLifetimeTemplate: "{name} は 1 生のうちに到達しました。",
     tryDifferentSalary: "別の年収で試す",
-    noDataTemplate: "{country} の億万長者比較データはまだありません。",
     noDataHint:
       "アメリカ・イギリス・フランス・ドイツ・日本など主要経済国を選んでみてください。",
     salaryLabelTemplate:
@@ -280,7 +268,6 @@ export const ja: Dictionary = {
     earnsPerSecondTemplate: "{name} の 1 秒あたりの稼ぎ",
     growthAssumptionTemplate: "資産が年率 {rate}% で増えた場合",
     cardYourDailyEarnings: "あなたの 1 日の収入",
-    cardDailyVsBillionaireTemplate: "{name} の {amount}/日 と比較",
     cardWealthRatio: "資産比",
     cardWealthRatioSublabelTemplate: "{name} の資産はあなたの {x} 倍",
     cardHomesTheirWealthCouldBuy: "その資産で買える住宅の数",
@@ -464,7 +451,6 @@ export const ja: Dictionary = {
     rowGini: "ジニ係数",
     rowPopulation: "人口",
     rowExchangeRates: "為替レート",
-    rowBillionaire: "億万長者の純資産",
     rowTaxRates: "実効税率",
     rowAcademicPapers: "学術論文",
   },

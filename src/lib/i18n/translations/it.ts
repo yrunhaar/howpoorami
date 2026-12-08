@@ -25,12 +25,6 @@ export const it: Dictionary = {
     countryNeutralOgTitleTemplate: "{country}: quanto sono povero?",
     countryNeutralOgDescriptionTemplate: "Inserisci il tuo reddito e scopri la tua posizione in {country}. Dati con fonte e anno.",
 
-    compareTitle:
-      "Quanto tempo per raggiungere un miliardario? Stipendio vs. mega-ricchezza",
-    compareDescription:
-      "Quanti anni, vite o intere epoche serviresti a guadagnare quanto un miliardario? Inserisci il tuo stipendio e metti la mega-ricchezza in prospettiva.",
-    compareCountryTitleTemplate:
-      "Quanto tempo per raggiungere la persona più ricca in {country}? Confronto con un miliardario",
     compareCountryDescriptionTemplate:
       "Quanti anni ti servirebbero per guadagnare quanto la persona più ricca in {country}?{richestSuffix} Inserisci il tuo stipendio e scoprilo.",
 
@@ -99,15 +93,11 @@ export const it: Dictionary = {
     wagesKeepingUpH2: "I salari stanno tenendo il passo?",
     wagesKeepingUpLead:
       "Salari, prezzi al consumo e prezzi delle case. Tutti indicizzati al 2000. Quando le linee divergono, qualcuno resta indietro.",
-    seeBillionaireCta:
-      "Vedi quanto tempo ti servirebbe per guadagnare quanto la persona più ricca di {country}",
-    seeBillionaireCtaButton: "Prova il confronto con un miliardario →",
     compareAcrossCountriesCta:
       "Come si classificherebbe la tua ricchezza in un altro paese?",
     compareAcrossCountriesCtaButton: "Confronta tra paesi →",
     attribution:
       "Dati da WID.world, OCSE e SWIID. Progetto open source a scopo didattico.",
-    tryBillionaireFooter: "Prova il confronto con un miliardario",
     avgTop1WealthTemplate: "Patrimonio medio del top 1%: {amount}",
     richestInCountryTemplate: "Persona più ricca in {country}: {name} ({amount})",
     seeMatchThemLink: "Vedi quanto tempo servirebbe per raggiungerlo →",
@@ -268,9 +258,7 @@ export const it: Dictionary = {
     atYourPaceLabel: "Al tuo ritmo attuale, ti servirebbero…",
     historicalContext: "Cosa significa?",
     comparisonsTitle: "Confronti temporali",
-    billionaireLifetimeTemplate: "{name} ci è arrivato in una sola vita.",
     tryDifferentSalary: "Prova un altro stipendio",
-    noDataTemplate: "Per {country} non sono ancora disponibili dati sui miliardari.",
     noDataHint:
       "Prova con un'economia importante come USA, Regno Unito, Francia, Germania o Giappone.",
     salaryLabelTemplate:
@@ -287,7 +275,6 @@ export const it: Dictionary = {
     earnsPerSecondTemplate: "{name} guadagna al secondo",
     growthAssumptionTemplate: "Se il suo patrimonio crescesse del {rate}% l'anno",
     cardYourDailyEarnings: "Il tuo guadagno giornaliero",
-    cardDailyVsBillionaireTemplate: "vs. {amount}/giorno di {name}",
     cardWealthRatio: "Rapporto di ricchezza",
     cardWealthRatioSublabelTemplate: "{name} ha {x}× più patrimonio di te",
     cardHomesTheirWealthCouldBuy: "Case che il suo patrimonio potrebbe comprare",
@@ -472,7 +459,6 @@ export const it: Dictionary = {
     rowGini: "Coefficienti di Gini",
     rowPopulation: "Popolazione",
     rowExchangeRates: "Tassi di cambio",
-    rowBillionaire: "Patrimonio dei miliardari",
     rowTaxRates: "Aliquote effettive",
     rowAcademicPapers: "Articoli accademici",
   },

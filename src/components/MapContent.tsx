@@ -12,6 +12,7 @@ import type { LocaleCode } from "@family/i18n/locales";
 import { localePath } from "@family/i18n/urls";
 import { countrySlug } from "@/lib/country-slug";
 import WorldMap from "@family/ui/WorldMap";
+import { MAP_ARIA_LABEL } from "@/lib/i18n/provenance-labels";
 
 type Metric = "top1" | "medianWealth" | "meanWealth";
 
@@ -118,6 +119,7 @@ export default function MapContent() {
             formatValue={(v: number) => cfg.format(v, locale)}
             hrefForCountry={(code) => localePath(locale, `/${countrySlug(code)}`)}
             noDataLabel={t.map.noDataLabel}
+            ariaLabel={MAP_ARIA_LABEL[locale]}
             belowLabel={t.map.legendLow}
             aboveLabel={t.map.legendHigh}
           />

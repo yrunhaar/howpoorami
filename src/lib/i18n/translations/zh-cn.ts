@@ -23,11 +23,6 @@ export const zhCn: Dictionary = {
     countryNeutralOgTitleTemplate: "{country}:我到底有多穷？",
     countryNeutralOgDescriptionTemplate: "输入你的收入,看看你在{country}的排名。数据有来源并标明年份。",
 
-    compareTitle: "追上亿万富豪要多久？ 工资与超级财富对比",
-    compareDescription:
-      "你需要多少年、几生几世，乃至整段历史时期才能挣到亿万富豪那么多钱？输入你的工资，将超级财富放进真实尺度。",
-    compareCountryTitleTemplate:
-      "追上{country}首富要多久？ 亿万富豪对比",
     compareCountryDescriptionTemplate:
       "要挣到{country}首富那么多钱，你需要多少年？{richestSuffix}输入你的工资即可估算。",
 
@@ -93,13 +88,10 @@ export const zhCn: Dictionary = {
     wagesKeepingUpH2: "工资跟上了吗？",
     wagesKeepingUpLead:
       "工资、消费品价格与房价。全部以 2000 年为基准。当曲线分叉时，总有人被甩下。",
-    seeBillionaireCta: "看看你需要多久才能赚到 {country}最富有的人那么多钱",
-    seeBillionaireCtaButton: "试试亿万富豪对比 →",
     compareAcrossCountriesCta: "如果换一个国家，你的财富会排在第几？",
     compareAcrossCountriesCtaButton: "跨国比较 →",
     attribution:
       "数据来源：WID.world、OECD、SWIID。开源项目，仅供教育用途。",
-    tryBillionaireFooter: "试试亿万富豪对比",
     avgTop1WealthTemplate: "最富 1% 的平均财富：{amount}",
     richestInCountryTemplate: "{country}最富有的人：{name}（{amount}）",
     seeMatchThemLink: "看看追上他需要多久 →",
@@ -251,9 +243,7 @@ export const zhCn: Dictionary = {
     atYourPaceLabel: "以你目前的速度，你需要……",
     historicalContext: "这意味着什么？",
     comparisonsTitle: "时间尺度对比",
-    billionaireLifetimeTemplate: "{name} 在一辈子内就达到了。",
     tryDifferentSalary: "试试别的工资",
-    noDataTemplate: "暂无 {country} 的亿万富豪对比数据。",
     noDataHint: "可以试试美国、英国、法国、德国或日本等大型经济体。",
     salaryLabelTemplate: "请输入你的税前年收入（{currency}），或使用国家中位数",
     usingMedianTemplate: "使用国家税前收入中位数：{amount}/年",
@@ -267,7 +257,6 @@ export const zhCn: Dictionary = {
     earnsPerSecondTemplate: "{name} 每秒赚取",
     growthAssumptionTemplate: "假设其财富年化收益 {rate}%",
     cardYourDailyEarnings: "你的日收入",
-    cardDailyVsBillionaireTemplate: "对比 {name} 每天的 {amount}",
     cardWealthRatio: "财富倍数",
     cardWealthRatioSublabelTemplate: "{name} 的财富是你的 {x} 倍",
     cardHomesTheirWealthCouldBuy: "其财富能买下的住宅数量",
@@ -449,7 +438,6 @@ export const zhCn: Dictionary = {
     rowGini: "基尼系数",
     rowPopulation: "人口",
     rowExchangeRates: "汇率",
-    rowBillionaire: "亿万富豪净资产",
     rowTaxRates: "实际税率",
     rowAcademicPapers: "学术论文",
   },

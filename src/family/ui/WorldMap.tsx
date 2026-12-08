@@ -50,6 +50,8 @@ interface WorldMapProps {
   readonly formatValue?: (v: number) => string;
   /** Strings — exposed for i18n. */
   readonly noDataLabel?: string;
+  /** Accessible name of the map (localize per page). */
+  readonly ariaLabel?: string;
   readonly belowLabel?: string;
   readonly aboveLabel?: string;
 }
@@ -71,6 +73,7 @@ export default function WorldMap({
   highlightCode,
   formatValue,
   noDataLabel = "No data",
+  ariaLabel = "World choropleth map",
   belowLabel,
   aboveLabel,
 }: WorldMapProps) {
@@ -155,7 +158,7 @@ export default function WorldMap({
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           className="w-full h-auto"
           role="img"
-          aria-label="World choropleth map"
+          aria-label={ariaLabel}
           onMouseLeave={() => setTooltip(null)}
         >
           <defs>
