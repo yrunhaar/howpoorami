@@ -46,7 +46,7 @@ export function ShareSheet({ url, title, text, imageUrl, copy, variant = "primar
         <Share2 size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
         {copy.share}
       </button>
-      <dialog ref={dialog} aria-labelledby="share-title" className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-lg border border-hairline bg-surface-raised p-0 text-fg shadow-3 backdrop:bg-black/40">
+      <dialog ref={dialog} aria-labelledby="share-title" className="m-auto w-[min(32rem,calc(100vw-2rem))] border-t border-hairline py-0 text-fg shadow-3 backdrop:bg-black/40">
         <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
           <h2 id="share-title" className="font-display text-xl font-medium">{copy.shareTitle}</h2>
           <button type="button" aria-label={copy.close} onClick={() => dialog.current?.close()} className="grid size-11 place-items-center rounded-sm hover:bg-surface-sunken">

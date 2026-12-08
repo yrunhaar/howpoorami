@@ -48,8 +48,8 @@ export function InsightArticle({ post, chrome, linkLabels, locale = "en" }: { po
           <p className="mt-4 text-sm text-fg/80">{l.published} <time dateTime={post.date}>{post.date}</time> · {post.minutes} {l.minRead}</p>
         </header>
         <article>
-          <div className="mt-8 rounded-xl border border-hairline bg-surface-raised p-5" role="note">
-            <p className="mb-1 text-xs uppercase tracking-widest text-[color:var(--accent)]">{l.inShort}</p>
+          <div className="mt-8 border-t border-hairline py-5" role="note">
+            <p className="mb-1 text-xs text-[color:var(--accent)]">{l.inShort}</p>
             <p className="leading-relaxed text-fg">{post.inShort}</p>
           </div>
           <InsightMarkdown source={post.body} />
@@ -77,7 +77,7 @@ export function InsightArticle({ post, chrome, linkLabels, locale = "en" }: { po
                   const r = resolveInsightLink(raw);
                   const label = linkLabels[raw] ?? raw;
                   return (
-                    <li key={raw} className="rounded-xl border border-hairline bg-surface-raised p-4">
+                    <li key={raw} className="border-t border-hairline py-4">
                       {r.external ? <a href={r.href} rel="noopener" className="font-medium hover:underline">{label}</a> : <Link href={lp(r.href)} className="font-medium hover:underline">{label}</Link>}
                     </li>
                   );

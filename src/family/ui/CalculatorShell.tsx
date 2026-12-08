@@ -10,7 +10,7 @@ export interface CalculatorShellProps {
 /** The hero calculator frame: raised surface, hairline, generous padding, privacy line. */
 export function CalculatorShell({ eyebrow, privacy, children }: CalculatorShellProps) {
   return (
-    <div data-calculator className="rounded-lg border border-hairline bg-surface-raised p-5 shadow-1 sm:p-8">
+    <div data-calculator className="border-t border-hairline py-5 sm:py-8">
       <p className="text-label mb-5 text-fg-muted">{eyebrow}</p>
       {children}
       <p className="mt-6 flex items-center gap-2 text-xs text-fg-muted">

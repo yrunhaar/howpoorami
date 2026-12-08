@@ -42,12 +42,12 @@ export function IntentLanding(p: IntentLandingProps) {
         breadcrumbList([{ name: p.homeLabel, url: `${p.siteUrl}${localePath(p.locale, "/")}` }, { name: p.title, url }]),
       ]} />
       <div className="mx-auto max-w-5xl">
-        <h1 className="font-display text-4xl font-semibold sm:text-5xl">{p.title}</h1>
+        <h1 className="font-display text-4xl font-medium sm:text-5xl">{p.title}</h1>
         <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-fg/90">{p.answer}</p>
         <div className="mt-8">{p.calculator}</div>
         {p.sections.map((s) => (
           <section key={s.heading} className="mt-12 max-w-[62ch]">
-            <h2 className="font-display text-2xl font-semibold">{s.heading}</h2>
+            <h2 className="font-display text-2xl font-medium">{s.heading}</h2>
             {s.paragraphs.map((t) => (<p key={t.slice(0, 40)} className="mt-3 leading-relaxed text-fg/80">{t}</p>))}
             {s.table && (
               <div className="mt-4 overflow-x-auto"><table className="w-full text-sm">
@@ -58,12 +58,12 @@ export function IntentLanding(p: IntentLandingProps) {
           </section>
         ))}
         {p.footer}
-        <section className="mt-14 max-w-[62ch]"><h2 className="font-display mb-4 text-2xl font-semibold">{p.faqHeading}</h2><Faq items={p.faq} /></section>
+        <section className="mt-14 max-w-[62ch]"><h2 className="font-display mb-4 text-2xl font-medium">{p.faqHeading}</h2><Faq items={p.faq} /></section>
         <section className="mt-14">
-          <h2 className="font-display mb-4 text-2xl font-semibold">{p.relatedHeading}</h2>
+          <h2 className="font-display mb-4 text-2xl font-medium">{p.relatedHeading}</h2>
           <ul className="grid gap-3 sm:grid-cols-2">
             {p.related.map((r) => (
-              <li key={r.href} className="rounded-xl border border-hairline bg-surface-raised p-4">
+              <li key={r.href} className="border-t border-hairline py-4">
                 {r.external ? <a href={r.href} rel="noopener" className="font-medium hover:underline">{r.label}</a> : <Link href={localePath(p.locale, r.href)} className="font-medium hover:underline">{r.label}</Link>}
               </li>
             ))}

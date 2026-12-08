@@ -1,53 +1,45 @@
-import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 
 /**
- * Family fonts, self-hosted by next/font at build time.
+ * Family fonts (Direction A, Broadsheet), self-hosted by next/font at build time.
+ *
+ * - Newsreader (opsz 6-72, wght 200-800, roman + italic): display, big numbers,
+ *   quotes and the sentence calculator.
+ * - Instrument Sans (wdth 75-100, wght 400-700): UI, labels and chart text
+ *   (charts condense ticks with `font-stretch: 85%`). No monospace face.
  *
  * Only the "latin" subset is loaded: it covers every glyph of the six Latin
- * locales (en es de fr pt it). latin-ext would add ~240 KB of preloaded files
- * for glyphs none of them use. CJK (ja, zh-cn) uses system stacks defined in
- * tokens.css (0 font bytes).
- *
- * Fraunces roman is preloaded; the italic (lens word, emphasis) is a separate
- * instance with the same family name so it is fetched only when used.
- * WONK is dropped (spec Open Q1: the 3-axis file was over the ~120 KB budget).
+ * locales (en es de fr pt it). CJK (ja, zh-cn) falls back to the system stacks
+ * in tokens.css (0 font bytes). The italic is a separate instance with the same
+ * family name and is not preloaded, so it is fetched only when a page uses it.
  */
-export const fraunces = Fraunces({
+export const newsreader = Newsreader({
   subsets: ["latin"],
   style: "normal",
-  axes: ["opsz", "SOFT"],
-  variable: "--font-fraunces",
+  axes: ["opsz"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-export const frauncesItalic = Fraunces({
+export const newsreaderItalic = Newsreader({
   subsets: ["latin"],
   style: "italic",
-  axes: ["opsz", "SOFT"],
-  variable: "--font-fraunces-italic",
-  display: "swap",
-  preload: false,
-});
-
-export const inter = Inter({
-  subsets: ["latin"],
   axes: ["opsz"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-export const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
+  variable: "--font-newsreader-italic",
   display: "swap",
   preload: false,
+});
+
+export const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-instrument",
+  display: "swap",
 });
 
 /** className for <html>: exposes the font CSS variables. */
 export const fontVariables = [
-  fraunces.variable,
-  frauncesItalic.variable,
-  inter.variable,
-  plexMono.variable,
+  newsreader.variable,
+  newsreaderItalic.variable,
+  instrumentSans.variable,
 ].join(" ");

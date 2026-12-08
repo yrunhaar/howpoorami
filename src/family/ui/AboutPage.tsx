@@ -37,11 +37,11 @@ export function AboutPage(p: AboutPageProps) {
         breadcrumbList([{ name: p.homeLabel, url: `${p.siteUrl}${localePath(p.locale, "/")}` }, { name: p.title, url }]),
       ]} />
       <div className="mx-auto max-w-[62ch]">
-        <h1 className="font-display text-4xl font-semibold sm:text-5xl">{p.title}</h1>
+        <h1 className="font-display text-4xl font-medium sm:text-5xl">{p.title}</h1>
         <p className="mt-5 text-lg leading-relaxed text-fg/90">{p.inShort}</p>
         {p.sections.map((s) => (
           <section key={s.id} id={s.id} className="mt-12 scroll-mt-24">
-            <h2 className="font-display text-2xl font-semibold">{s.heading}</h2>
+            <h2 className="font-display text-2xl font-medium">{s.heading}</h2>
             {s.paragraphs?.map((t) => (<p key={t.slice(0, 40)} className="mt-3 leading-relaxed text-fg/80">{t}</p>))}
             {s.bullets && (<ul className="mt-3 list-disc space-y-2 pl-6 text-fg/80">{s.bullets.map((b) => (<li key={b.slice(0, 40)}>{b}</li>))}</ul>)}
             {s.extra}

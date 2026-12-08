@@ -1,5 +1,8 @@
+@import "./motion.css";
+
 /* ==========================================================================
- * how* family design tokens: shared, byte-identical in all three repos.
+ * how* family design tokens (v0.2, Direction A "Broadsheet"): shared, byte-identical
+ * in all three repos. Cool paper, ink, one accent; hairline rules instead of boxes.
  * Lives at src/family/styles/tokens.css. Kept in sync by scripts/family-sync.mjs.
  *
  * Import order in src/app/globals.css:
@@ -86,38 +89,38 @@
   color-scheme: light dark;
 
   /* Surfaces */
-  --surface: light-dark(var(--paper-100), var(--night-950));
-  --surface-raised: light-dark(var(--paper-50), var(--night-850));
-  --surface-sunken: light-dark(var(--paper-200), var(--night-900));
-  --surface-inverse: light-dark(var(--paper-950), var(--night-100));
+  --surface: light-dark(#FBFBF8, #0F1114);
+  --surface-raised: light-dark(#FBFBF8, #14171B);
+  --surface-sunken: light-dark(#F1F1EC, #181B20);
+  --surface-inverse: light-dark(#15171A, #ECEDEF);
 
   /* Text */
-  --fg: light-dark(var(--paper-950), var(--night-100));
-  --fg-muted: light-dark(var(--paper-600), var(--night-400));
-  --fg-subtle: light-dark(var(--paper-500), var(--night-500)); /* >= 3:1: disabled, large text, icons only */
-  --fg-inverse: light-dark(var(--paper-50), var(--night-950));
+  --fg: light-dark(#15171A, #ECEDEF);
+  --fg-muted: light-dark(#454A52, #B4B9C1);
+  --fg-subtle: light-dark(#6E7580, #8A919C); /* >= 3:1: disabled, large text, icons only */
+  --fg-inverse: light-dark(#FBFBF8, #0F1114);
 
   /* Lines */
-  --hairline: light-dark(var(--paper-300), var(--night-800)); /* decorative dividers */
-  --hairline-strong: light-dark(var(--paper-500), var(--night-500)); /* input borders, >= 3:1 */
+  --hairline: light-dark(#DCDDD8, #2B2F36); /* decorative dividers */
+  --hairline-strong: light-dark(#858C97, #6E7580); /* input borders, >= 3:1 */
 
   /* Accent (ramp comes from accent-<site>.css) */
   --accent: light-dark(var(--accent-600), var(--accent-400)); /* fills, links, icons, "you" */
   --accent-hover: light-dark(var(--accent-700), var(--accent-300));
   --accent-text: light-dark(var(--accent-600), var(--accent-300)); /* accent used as body-size text */
   --accent-fg: light-dark(var(--white), var(--night-950)); /* text on an --accent fill */
-  --accent-soft: light-dark(var(--accent-100), var(--accent-950)); /* tinted panels, selected rows */
+  --accent-soft: light-dark(var(--accent-50), var(--accent-950)); /* tinted panels, selected rows */
   --accent-line: light-dark(var(--accent-300), var(--accent-700)); /* decorative accent rules */
   --focus: light-dark(var(--accent-600), var(--accent-300));
   --selection: light-dark(var(--accent-200), var(--accent-800));
 
   /* Data roles (one chart grammar across the family) */
   --data-you: var(--accent);
-  --data-ref: light-dark(var(--paper-800), var(--night-200)); /* the country / benchmark */
-  --data-dist: light-dark(var(--paper-500), var(--night-500)); /* distribution line, >= 3:1 */
-  --data-dist-fill: light-dark(var(--paper-300), var(--night-800)); /* decorative area under it */
-  --data-grid: light-dark(var(--paper-300), var(--night-800));
-  --data-axis: light-dark(var(--paper-600), var(--night-400)); /* tick labels are text: >= 4.5 */
+  --data-ref: light-dark(#454A52, #B4B9C1); /* the country / benchmark */
+  --data-dist: light-dark(#6E7580, #8A919C); /* distribution line, >= 3:1 */
+  --data-dist-fill: light-dark(#F1F1EC, #181B20); /* decorative area under it */
+  --data-grid: light-dark(#DCDDD8, #2B2F36);
+  --data-axis: light-dark(#6E7580, #8A919C); /* tick labels are text: >= 4.5 */
 
   /* State (always icon + words; colour is never the only cue) */
   --positive: light-dark(var(--green-light), var(--green-dark));
@@ -141,29 +144,33 @@
   --cat-6: light-dark(var(--cat-light-6), var(--cat-dark-6));
 
   /* Elevation: hairline first; shadows only for floating layers */
-  --elev-1: 0 1px 2px light-dark(rgb(28 25 23 / 0.06), rgb(0 0 0 / 0.4));
+  --elev-1: none; /* Broadsheet: hairlines, not shadows, for in-flow elements */
   --elev-2: 0 4px 12px -2px light-dark(rgb(28 25 23 / 0.10), rgb(0 0 0 / 0.5)), 0 1px 2px light-dark(rgb(28 25 23 / 0.06), rgb(0 0 0 / 0.4));
   --elev-3: 0 16px 40px -8px light-dark(rgb(28 25 23 / 0.18), rgb(0 0 0 / 0.6)), 0 2px 6px light-dark(rgb(28 25 23 / 0.08), rgb(0 0 0 / 0.4));
 
-  /* Type families (next/font sets --font-fraunces / --font-inter / --font-plex-mono on <html>) */
-  --family-display: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --family-text: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --family-num: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Type families (next/font sets --font-newsreader / --font-instrument on <html>).
+   * No monospace: figures use Instrument Sans tabular lining numerals. */
+  --family-display: var(--font-newsreader), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --family-text: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --family-num: var(--family-text);
 
   /* Measure */
   --measure: 62ch;
   --measure-cjk: 40ic;
 
   /* Fluid space (360 -> 1280px) */
-  --space-gutter: clamp(1rem, 0.413rem + 2.6087vw, 2.5rem);
-  --space-section: clamp(3rem, 1.0435rem + 8.6957vw, 8rem);
+  /* 8px base; sections on a 96 -> 144px rhythm; gutter 20 -> 56px */
+  --space-gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+  --space-section: clamp(6rem, 4.6667rem + 3.7037vw, 9rem);
+  --space-section-sm: clamp(3rem, 2.3333rem + 1.8519vw, 4.5rem);
 
   /* Motion */
   --dur-fast: 120ms;
   --dur-base: 200ms;
   --dur-slow: 320ms;
-  --dur-reveal: 600ms;
-  --dur-count: 900ms;
+  --dur-reveal: 900ms;
+  --dur-count: 1100ms;
+  --dur-draw: 1800ms;
 
   /* Layers */
   --z-header: 40;
@@ -175,14 +182,14 @@
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
 
-/* CJK: system fonts only (zero font bytes), Latin glyphs still from Inter / Fraunces */
+/* CJK: system fonts only (zero font bytes), Latin glyphs still from Instrument Sans / Newsreader */
 :lang(ja) {
-  --family-text: var(--font-inter), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
-  --family-display: var(--font-fraunces), "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif CJK JP", "Noto Serif JP", serif;
+  --family-text: var(--font-instrument), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+  --family-display: var(--font-newsreader), "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif CJK JP", "Noto Serif JP", serif;
 }
 :lang(zh-CN) {
-  --family-text: var(--font-inter), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
-  --family-display: var(--font-fraunces), "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+  --family-text: var(--font-instrument), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --family-display: var(--font-newsreader), "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
 }
 
 /* -------------------------------------------------------------------------
@@ -259,45 +266,48 @@
 @theme {
   --spacing: 0.25rem; /* 4-pt: p-1 = 4px, p-4 = 16px, p-6 = 24px, p-12 = 48px */
 
-  /* Fluid type: 1.2 ratio at 360px -> 1.25 at 1280px; base 16 -> 18px */
+  /* Fluid type: major third (1.25), 360 -> 1440px; body 16 -> 18px */
   --text-2xs: 0.75rem;
   --text-2xs--line-height: 1.4;
-  --text-xs: clamp(0.8125rem, 0.7969rem + 0.0694vw, 0.875rem);
-  --text-xs--line-height: 1.45;
-  --text-sm: clamp(0.875rem, 0.8424rem + 0.1449vw, 0.9375rem);
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
   --text-sm--line-height: 1.5;
-  --text-base: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   --text-base--line-height: 1.6;
-  --text-lg: clamp(1.2rem, 1.1193rem + 0.3587vw, 1.4063rem);
+  --text-lg: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
   --text-lg--line-height: 1.45;
-  --text-xl: clamp(1.44rem, 1.3156rem + 0.5527vw, 1.7578rem);
-  --text-xl--line-height: 1.3;
-  --text-2xl: clamp(1.728rem, 1.5444rem + 0.8161vw, 2.1973rem);
-  --text-2xl--line-height: 1.2;
-  --text-3xl: clamp(2.0736rem, 1.8103rem + 1.1704vw, 2.7466rem);
-  --text-3xl--line-height: 1.15;
-  --text-4xl: clamp(2.4883rem, 2.1186rem + 1.6433vw, 3.4332rem);
-  --text-4xl--line-height: 1.1;
-  --text-5xl: clamp(2.986rem, 2.4751rem + 2.2705vw, 4.2915rem);
-  --text-5xl--line-height: 1.05;
-  --text-6xl: clamp(3.5832rem, 2.8862rem + 3.0978vw, 5.3644rem);
-  --text-6xl--line-height: 1;
-  --text-hero: clamp(3.5rem, 1.7391rem + 7.8261vw, 8rem);
-  --text-hero--line-height: 0.92;
+  --text-xl: clamp(1.4rem, 1.2rem + 0.9vw, 1.95rem);
+  --text-xl--line-height: 1.25;
+  --text-2xl: clamp(1.6rem, 1.35rem + 1.2vw, 2.45rem);
+  --text-2xl--line-height: 1.12;
+  --text-3xl: clamp(1.9rem, 1.5rem + 1.8vw, 3.05rem);
+  --text-3xl--line-height: 1.05;
+  --text-4xl: clamp(2.4rem, 1.7rem + 3.2vw, 4.4rem);
+  --text-4xl--line-height: 1.04;
+  --text-5xl: clamp(2.75rem, 1.85rem + 4.2vw, 5.5rem);
+  --text-5xl--line-height: 1;
+  --text-6xl: clamp(3.1rem, 2rem + 5.2vw, 6.6rem);
+  --text-6xl--line-height: 0.96;
+  --text-hero: clamp(3.1rem, 2rem + 5.2vw, 6.6rem);
+  --text-hero--line-height: 0.94;
+  --text-num: clamp(4.2rem, 2.6rem + 7vw, 8.8rem);
+  --text-num--line-height: 0.9;
 
   --tracking-display: -0.02em;
-  --tracking-label: 0.06em;
+  --tracking-label: 0;
 
-  --radius-xs: 4px;   /* badges, chips */
-  --radius-sm: 6px;   /* buttons, inputs */
-  --radius-md: 10px;  /* cards */
-  --radius-lg: 16px;  /* hero calculator, sheets */
-  --radius-xl: 24px;  /* feature panels, OG frame */
-  --radius-2xl: 24px; /* alias: keeps legacy rounded-2xl the same as xl */
+  /* Broadsheet: near-square corners; hairline rules do the grouping */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
   --radius-pill: 9999px;
 
-  --container-measure: 40rem;   /* ~62ch of Inter at 18px */
-  --container-page: 76rem;      /* 1216px content width */
+  --container-measure: 40rem;   /* ~66ch of Instrument Sans at 18px */
+  --container-page: 77.5rem;    /* 1240px incl. gutters */
   --container-wide: 90rem;      /* full-bleed charts, maps */
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -314,16 +324,18 @@
     color: var(--fg);
     font-family: var(--family-text);
     font-optical-sizing: auto;
-    font-synthesis: style; /* Inter italic not loaded (saves a file); its italic is close to a slanted roman, so oblique synthesis is acceptable. Weight is never synthesised. */
+    font-synthesis: style; /* Instrument Sans italic is not loaded; oblique synthesis is acceptable for rare UI emphasis. Weight is never synthesised. */
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scrollbar-color: var(--hairline-strong) transparent;
   }
-  body { font-size: var(--text-base); line-height: 1.6; }
+  body { font-size: var(--text-base); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1 { font-variation-settings: "opsz" 72; letter-spacing: -0.028em; }
+  h1 em, h2 em { font-weight: 400; color: var(--accent-text); }
   h1, h2, h3 {
     font-family: var(--family-display);
-    font-variation-settings: "SOFT" 30, "WONK" 0;
-    font-weight: 600;
+    font-variation-settings: "opsz" 60;
+    font-weight: 500;
     letter-spacing: var(--tracking-display);
     text-wrap: balance;
   }
@@ -354,24 +366,23 @@
 
 /* Numbers: every figure, table cell and axis tick */
 @utility num { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum", "lnum"; }
-/* Instrument label: mono caps eyebrow ("SOURCE · 2024"); CJK drops caps + tracking */
+/* Label: small sans, sentence case, no tracking (the mono caps kicker is retired in v0.2) */
 @utility text-label {
-  font-family: var(--family-num);
-  font-size: var(--text-2xs);
+  font-family: var(--family-text);
+  font-size: var(--text-xs);
   line-height: 1.4;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  font-weight: 500;
-  &:lang(ja), &:lang(zh-CN) { letter-spacing: 0; text-transform: none; font-family: var(--family-text); }
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
 }
 @utility text-lead { font-size: var(--text-lg); line-height: 1.45; color: var(--fg-muted); text-wrap: pretty; }
 @utility text-hero-number {
   font-family: var(--family-display);
-  font-size: var(--text-hero);
-  line-height: 0.92;
-  font-weight: 600;
-  font-variation-settings: "SOFT" 60, "WONK" 0, "opsz" 144;
-  letter-spacing: -0.03em;
+  font-size: var(--text-num);
+  line-height: 0.9;
+  font-weight: 300;
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.04em;
   font-variant-numeric: lining-nums tabular-nums;
 }
 @utility prose-measure { max-inline-size: var(--measure); &:lang(ja), &:lang(zh-CN) { max-inline-size: var(--measure-cjk); } }
@@ -382,3 +393,6 @@
   padding: 0.25rem 0.75rem; font-size: var(--text-sm);
 }
 @utility section-y { padding-block: var(--space-section); }
+@utility section-y-sm { padding-block: var(--space-section-sm); }
+/* Hairline rule above a block: the Broadsheet replacement for card boxes */
+@utility rule-top { border-top: 1px solid var(--fg); padding-top: 1.5rem; }

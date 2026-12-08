@@ -20,7 +20,7 @@ export function InsightHub({ posts, chrome, title, intro, description, locale = 
         <p className="mt-4 max-w-[62ch] leading-relaxed text-fg/80">{intro}</p>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2">
           {posts.map((p) => (
-            <li key={p.slug} className="rounded-xl border border-hairline bg-surface-raised p-5">
+            <li key={p.slug} className="border-t border-hairline py-5">
               <Link href={localePath(locale, `/insights/${p.slug}`)} className="font-display text-xl hover:underline">{p.title}</Link>
               <p className="mt-2 text-sm text-fg/80">{p.description}</p>
               <p className="mt-3 text-xs text-fg-muted"><time dateTime={p.date}>{p.date}</time> · {p.minutes} {l.minRead}</p>

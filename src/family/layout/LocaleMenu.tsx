@@ -8,10 +8,12 @@ interface LocaleMenuProps {
   readonly locale: LocaleCode;
   readonly label: string;
   readonly onSelect: (next: LocaleCode) => void;
+  /** Open the list upwards (footer placement). */
+  readonly up?: boolean;
 }
 
 /** Popover list of the 8 locales by native name. Closes on Escape or outside click. */
-export function LocaleMenu({ locale, label, onSelect }: LocaleMenuProps) {
+export function LocaleMenu({ locale, label, onSelect, up = false }: LocaleMenuProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -49,7 +51,7 @@ export function LocaleMenu({ locale, label, onSelect }: LocaleMenuProps) {
         <ul
           role="listbox"
           aria-label={label}
-          className="animate-dropdown-in absolute right-0 top-full z-[var(--z-popover)] mt-1 w-44 overflow-hidden rounded-md border border-hairline bg-surface-raised py-1 shadow-2"
+          className={`animate-dropdown-in absolute z-[var(--z-popover)] ${up ? "bottom-full left-0 mb-1" : "right-0 top-full mt-1"} w-44 overflow-hidden rounded-md border border-hairline bg-surface-raised py-1 shadow-2`}
         >
           {LOCALE_CODES.map((code) => (
             <li key={code} role="option" aria-selected={code === locale}>

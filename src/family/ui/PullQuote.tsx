@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { InkWords } from "./motion/InkWords";
+import { Reveal } from "./motion/Reveal";
 
 export interface PullQuoteProps {
   /** Verbatim text, without quotation marks. */
@@ -10,20 +12,27 @@ export interface PullQuoteProps {
   readonly sourceLabel?: string;
 }
 
-/** Editorial pull quote: large italic display type, accent rule, attribution with source link and year. */
+/** Broadsheet pull quote: Newsreader Light italic, a hanging accent quote mark, words ink in on scroll. */
 export function PullQuote({ text, attribution, year, sourceUrl, sourceLabel }: PullQuoteProps) {
   return (
-    <figure className="container-page my-14 mx-auto max-w-3xl border-l-4 pl-6 sm:pl-8" style={{ borderColor: "var(--accent)" }}>
-      <blockquote cite={sourceUrl}>
-        <p className="font-display text-3xl italic leading-snug text-fg sm:text-4xl">{`“${text}”`}</p>
-      </blockquote>
-      <figcaption className="mt-4 text-sm text-fg-muted">
-        {attribution}, {year}.{" "}
-        <a href={sourceUrl} rel="noopener noreferrer" target="_blank" className="text-[color:var(--accent)] underline underline-offset-2">
-          {sourceLabel ?? "Source"}
-        </a>
-      </figcaption>
-    </figure>
+    <Reveal as="figure" fade={false} className="container-page section-y-sm">
+      <div className="relative pt-16 md:pl-[88px] md:pt-0">
+        <span aria-hidden="true" className="absolute left-0 top-[-0.12em] font-display text-[7rem] leading-none text-accent md:text-[9rem]">
+          {"“"}
+        </span>
+        <blockquote cite={sourceUrl} className="m-0">
+          <p className="max-w-[20ch] font-display text-4xl font-light italic leading-[1.08] tracking-[-0.02em] text-fg [font-variation-settings:'opsz'_72] text-balance">
+            <InkWords text={text} />
+          </p>
+        </blockquote>
+        <figcaption className="mt-6 text-sm text-fg-subtle">
+          {attribution}, {year}.{" "}
+          <a href={sourceUrl} rel="noopener noreferrer" target="_blank" className="link-draw text-fg-muted hover:text-fg">
+            {sourceLabel ?? "Source"}
+          </a>
+        </figcaption>
+      </div>
+    </Reveal>
   );
 }
 
@@ -36,13 +45,13 @@ export interface DataCalloutProps {
   readonly badge: ReactNode;
 }
 
-/** One number, one comparison, source and year. */
+/** One number, one comparison, source and year, on a hairline rule (no box). */
 export function DataCallout({ figure, children, badge }: DataCalloutProps) {
   return (
-    <aside className="my-10 rounded-xl border border-hairline bg-surface-raised p-6" role="note">
-      <p className="font-display text-5xl font-semibold leading-none text-[color:var(--accent)]">{figure}</p>
-      <p className="mt-3 max-w-[62ch] leading-relaxed text-fg/80">{children}</p>
-      <div className="mt-3 text-sm text-fg-muted">{badge}</div>
+    <aside className="my-12 border-t border-fg pt-6" role="note">
+      <p className="num font-display text-6xl font-light leading-none tracking-[-0.04em] text-accent-text [font-variation-settings:'opsz'_72]">{figure}</p>
+      <p className="mt-3 max-w-[52ch] text-lg leading-snug text-fg">{children}</p>
+      <div className="text-sm text-fg-muted">{badge}</div>
     </aside>
   );
 }

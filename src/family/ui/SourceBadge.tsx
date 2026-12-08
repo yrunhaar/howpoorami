@@ -50,7 +50,7 @@ export function SourceBadge({ source, year, updated, href, labels = DEFAULT_LABE
     source
   );
   return (
-    <div data-source-badge className="relative mt-3 text-left font-mono text-[11px] leading-relaxed text-fg-subtle">
+    <div data-source-badge className="relative mt-3 text-left text-xs leading-relaxed text-fg-subtle">
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         <span className="sr-only">{labels.source}: </span>
         <span>{name}</span>
@@ -60,7 +60,7 @@ export function SourceBadge({ source, year, updated, href, labels = DEFAULT_LABE
         <span>{labels.updated} {updated}</span>
         {citation ? (
           <details className="group relative inline-block">
-            <summary className="inline-flex min-h-6 cursor-pointer list-none items-center rounded-sm border border-hairline px-1.5 text-fg-muted hover:text-fg">
+            <summary className="inline-flex min-h-6 cursor-pointer list-none items-center text-fg-muted underline decoration-dotted underline-offset-2 hover:text-fg">
               {c.cite}
             </summary>
             <dl className="absolute left-0 top-full z-20 mt-2 grid w-72 max-w-[85vw] grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-md border border-hairline-strong bg-surface-raised p-3 text-xs text-fg shadow-2">

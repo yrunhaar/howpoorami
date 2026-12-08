@@ -80,7 +80,7 @@ export function GuideArticle({ guide, related, chrome, locale = "en", available 
           <Link href={lp("/")} className="hover:underline">{l.home}</Link> / <Link href={lp("/guides")} className="hover:underline">{l.guides}</Link> / <span>{guide.short}</span>
         </nav>
         <header className="max-w-[62ch]">
-          <p className="text-xs uppercase tracking-widest text-[color:var(--accent)] mb-2">{guide.topic}</p>
+          <p className="text-xs text-[color:var(--accent)] mb-2">{guide.topic}</p>
           <h1 className="font-display text-4xl sm:text-5xl text-fg">{guide.title}</h1>
           <p className="mt-4 text-sm text-fg/80">
             {l.reviewed} <time dateTime={guide.reviewed}>{guide.reviewed}</time> · {guide.minutes} {l.minRead}
@@ -98,8 +98,8 @@ export function GuideArticle({ guide, related, chrome, locale = "en", available 
             </ol>
           </aside>
           <article>
-            <div className="rounded-xl border border-hairline bg-surface-raised p-5" role="note">
-              <p className="text-xs uppercase tracking-widest text-[color:var(--accent)] mb-1">{l.inShort}</p>
+            <div className="border-t border-hairline py-5" role="note">
+              <p className="text-xs text-[color:var(--accent)] mb-1">{l.inShort}</p>
               <p className="text-fg leading-relaxed">{guide.inShort}</p>
             </div>
             <MDXRemote source={withCiteComponents(guide.body, locale, available)} components={components} />
@@ -129,7 +129,7 @@ export function GuideArticle({ guide, related, chrome, locale = "en", available 
                 <h2 className="font-display text-2xl mb-4">{l.related}</h2>
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {related.map((r) => (
-                    <li key={r.slug} className="rounded-xl border border-hairline bg-surface-raised p-4">
+                    <li key={r.slug} className="border-t border-hairline py-4">
                       <Link href={lp(`/guides/${r.slug}`)} className="font-medium hover:underline">{r.short}</Link>
                       <p className="text-sm text-fg/80 mt-1">{r.description}</p>
                     </li>
@@ -137,7 +137,7 @@ export function GuideArticle({ guide, related, chrome, locale = "en", available 
                 </ul>
               </section>
             )}
-            <div className="mt-14 rounded-xl border border-hairline bg-surface-raised p-6 text-center">
+            <div className="mt-14 border-t border-hairline py-6 text-center">
               <Link href={lp(guide.cta.href)} className="font-medium text-[color:var(--accent)] hover:underline">{guide.cta.label} →</Link>
             </div>
           </article>

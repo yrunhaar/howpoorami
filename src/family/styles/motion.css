@@ -1,0 +1,59 @@
+/* ==========================================================================
+ * how* family motion primitives (v0.2, Broadsheet). Shared, synced by family-sync.
+ * IntersectionObserver adds `.in` (family/ui/motion/Reveal.tsx); CSS does the rest.
+ * Under prefers-reduced-motion every primitive renders in its final state.
+ * ========================================================================== */
+
+/* Serif italics: the italic Newsreader instance is a separate next/font family */
+:where(h1, h2, h3, blockquote, .font-display) :where(em, i),
+.font-display.italic,
+:where(.font-display) .italic {
+  font-family: var(--font-newsreader-italic), var(--family-display);
+}
+
+/* Section reveal: fade and rise once when scrolled into view */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+}
+[data-reveal].in { opacity: 1; transform: none; }
+
+/* Word-rise H1: each word rises from a mask (RiseWords.tsx sets --i) */
+.rise-w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.06em 0.1em; margin: 0 -0.06em -0.1em; }
+.rise-w > span { display: inline-block; transform: translateY(108%); transition: transform 1s var(--ease-out) calc(var(--i, 0) * 70ms); }
+.in .rise-w > span, .rise-w.in > span, [data-rise].in .rise-w > span { transform: none; }
+
+/* Quote ink-in: words go from faint to full ink (InkWords.tsx sets --i) */
+.ink-w { opacity: 0.12; transition: opacity 0.5s calc(var(--i, 0) * 45ms); }
+.in .ink-w { opacity: 1; }
+
+/* Stroke draw-in: give the path pathLength="1" and class draw-line */
+.draw-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--dur-draw) var(--ease-in-out) calc(var(--i, 0) * 0.3s); }
+.in .draw-line { stroke-dashoffset: 0; }
+.draw-area { clip-path: inset(0 100% 0 0); transition: clip-path var(--dur-draw) var(--ease-in-out); }
+.in .draw-area { clip-path: inset(0 0 0 0); }
+.draw-bar { transform: scaleX(0); transform-box: fill-box; transform-origin: left center; transition: transform 1s var(--ease-out) calc(var(--i, 0) * 80ms); }
+.in .draw-bar { transform: none; }
+/* End labels fade in after the line has drawn */
+.end-label { opacity: 0; transform: translateX(-6px); transition: opacity 0.6s, transform 0.6s var(--ease-out); transition-delay: calc(1.5s + var(--i, 0) * 0.15s); }
+.in .end-label { opacity: 1; transform: none; }
+
+/* Underline-draw links (nav, footer, inline CTAs) */
+.link-draw {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 3px;
+  transition: background-size 0.3s var(--ease-out), color var(--dur-base);
+}
+.link-draw:hover, .link-draw[aria-current="page"] { background-size: 100% 1px; text-decoration: none; }
+
+/* Fade-up for swapped text (comedic line) */
+@keyframes how-fade-up { from { opacity: 0; transform: translateY(8px); } }
+.fade-up { animation: how-fade-up 0.6s var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], .rise-w > span, .ink-w, .end-label, .draw-bar { opacity: 1 !important; transform: none !important; }
+  .draw-line { stroke-dashoffset: 0 !important; }
+  .draw-area { clip-path: none !important; }
+}

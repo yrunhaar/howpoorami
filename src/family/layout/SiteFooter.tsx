@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
-import { Glyph } from "../brand/Glyph";
+import { Wordmark } from "../brand/Wordmark";
 import { CHROME } from "../i18n/chrome";
 import type { LocaleCode } from "../i18n/locales";
-import { ArrowUpRight } from "../icons";
 import { SITE_ORDER, SITES, type SiteId } from "../sites";
 
 export interface FooterLink {
@@ -21,6 +20,7 @@ export interface SiteFooterProps {
   readonly locale: LocaleCode;
   /** Path appended to sibling domains (locale prefix only). */
   readonly siblingPath: string;
+  /** Plain links. Since v0.2 they render as one flat row (titles are used as aria-labels). */
   readonly columns: readonly FooterColumn[];
   /** Source names (and optional links) shown in the bottom line. */
   readonly sources: readonly FooterLink[];
@@ -28,21 +28,18 @@ export interface SiteFooterProps {
   readonly dataUpdated?: ReactNode;
   /** Extra bottom-line content, e.g. build date or licence. */
   readonly extra?: ReactNode;
+  /** Language switcher slot (the header no longer carries one on desktop). */
+  readonly language?: ReactNode;
 }
 
-const LENS_KEY = {
-  poor: "lensPoor",
-  green: "lensGreen",
-  afford: "lensAfford",
-} as const;
+const LENS_KEY = { poor: "lensPoor", green: "lensGreen", afford: "lensAfford" } as const;
+const SITE_COLOR = { poor: "var(--how-poor)", green: "var(--how-green)", afford: "var(--how-afford)" } as const;
 
-const LINK_CLASS = "text-fg-muted hover:text-accent-text";
-
-function FooterAnchor({ link }: Readonly<{ link: FooterLink }>) {
+function FooterAnchor({ link, className = "" }: Readonly<{ link: FooterLink; className?: string }>) {
   return (
     <a
       href={link.href}
-      className={LINK_CLASS}
+      className={`link-draw hover:text-fg ${className}`}
       {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {link.label}
@@ -50,52 +47,39 @@ function FooterAnchor({ link }: Readonly<{ link: FooterLink }>) {
   );
 }
 
-/** Family cards, link columns, then sources and data-updated slot. */
-export function SiteFooter({
-  siteId,
-  locale,
-  siblingPath,
-  columns,
-  sources,
-  dataUpdated,
-  extra,
-}: SiteFooterProps) {
+/** Broadsheet footer: a heavy rule, the three sister sites on hairlines, one row of plain links, then sources. */
+export function SiteFooter({ siteId, locale, siblingPath, columns, sources, dataUpdated, extra, language }: SiteFooterProps) {
   const t = CHROME[locale];
   const suffix = siblingPath === "/" ? "" : siblingPath;
+  const links = columns.flatMap((c) => c.links);
   return (
-    <footer className="bg-surface-sunken section-y border-t border-hairline">
-      <div className="container-page flex flex-col gap-10">
-        <ul aria-label={t.familyAria} className="grid gap-4 md:grid-cols-3">
-          {SITE_ORDER.map((id) => {
+    <footer className="mt-24 border-t-[3px] border-fg py-12 sm:mt-36">
+      <div className="container-page">
+        <ul aria-label={t.familyAria} className="grid md:grid-cols-3">
+          {SITE_ORDER.map((id, i) => {
             const site = SITES[id];
             const current = id === siteId;
+            const color = SITE_COLOR[site.glyph];
             const body = (
               <>
-                <span className="flex items-center justify-between gap-2">
-                  <Glyph kind={site.glyph} size={28} className="text-accent" />
-                  {current ? (
-                    <span className="text-label text-fg-muted">{t.youAreHere}</span>
-                  ) : (
-                    <ArrowUpRight size={20} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
-                  )}
+                <span className="text-xs font-semibold" style={{ color }}>
+                  {t[LENS_KEY[site.glyph]]}
                 </span>
-                <span className="font-display text-xl font-semibold text-fg">{site.brand}</span>
-                <span className="text-sm text-fg-muted">{t[LENS_KEY[site.glyph]]}</span>
+                <Wordmark siteId={id} color={color} className="text-xl leading-tight sm:text-2xl" />
+                {current ? <span className="text-xs text-fg-subtle">{t.youAreHere}</span> : null}
               </>
             );
-            const cardClass =
-              "flex h-full flex-col gap-2 rounded-md border bg-surface-raised p-5 no-underline";
+            const cell = `grid h-full content-start gap-1.5 py-4 pr-6 no-underline md:pb-6 ${
+              i > 0 ? "border-t border-hairline md:border-l md:border-t-0 md:pl-6" : ""
+            }`;
             return (
               <li key={id}>
                 {current ? (
-                  <div aria-current="page" className={`${cardClass} border-accent-line`}>
+                  <div aria-current="page" className={cell}>
                     {body}
                   </div>
                 ) : (
-                  <a
-                    href={`${site.url}${suffix}`}
-                    className={`${cardClass} border-hairline text-fg-muted transition-shadow hover:shadow-1`}
-                  >
+                  <a href={`${site.url}${suffix}`} className={`${cell} group`}>
                     {body}
                   </a>
                 )}
@@ -103,23 +87,15 @@ export function SiteFooter({
             );
           })}
         </ul>
-
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {columns.map((col) => (
-            <nav key={col.title} aria-label={col.title}>
-              <h2 className="text-label mb-3 text-fg">{col.title}</h2>
-              <ul className="flex flex-col gap-2 text-sm">
-                {col.links.map((link) => (
-                  <li key={`${link.href}-${link.label}`}>
-                    <FooterAnchor link={link} />
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+        <div className="mt-12 flex flex-wrap items-start justify-between gap-6 border-t border-hairline pt-6 text-sm text-fg-muted">
+          <nav aria-label={columns.map((c) => c.title).join(", ")} className="flex max-w-[60rem] flex-wrap gap-x-6 gap-y-2">
+            {links.map((link) => (
+              <FooterAnchor key={`${link.href}-${link.label}`} link={link} />
+            ))}
+          </nav>
+          {language}
         </div>
-
-        <div className="text-label flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-hairline pt-6 text-fg-muted">
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-fg-subtle">
           <span>{t.sources}:</span>
           {sources.map((s) => (
             <FooterAnchor key={s.label} link={s} />

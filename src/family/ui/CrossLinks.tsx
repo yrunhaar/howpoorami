@@ -12,10 +12,10 @@ export function CrossLinks({ links, copy }: { readonly links: readonly CrossLink
       <h2 id="cross-links" className="font-[family-name:var(--family-display)] text-xl mb-3">{copy.heading}</h2>
       <ul className="grid gap-3 sm:grid-cols-2">
         {links.map((l) => (
-          <li key={l.site} className="rounded-xl border border-hairline bg-surface-raised p-4">
+          <li key={l.site} className="border-t border-hairline py-4">
             <a href={l.url} className="font-medium hover:underline">{l.brand}</a>
             <p className="mt-1 text-sm text-fg/80">
-              {l.headline.label}: <span className="font-mono">{l.headline.value} {l.headline.unit}</span> ({l.headline.year})
+              {l.headline.label}: <span className="">{l.headline.value} {l.headline.unit}</span> ({l.headline.year})
             </p>
           </li>
         ))}

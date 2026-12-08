@@ -18,7 +18,7 @@ export function CountryCard({ iso2, name, href, stat, context, cta }: CountryCar
       <Link
         href={href}
         aria-label={`${cta}: ${name}`}
-        className="group flex h-full items-center gap-4 rounded-md border border-hairline bg-surface-raised p-4 transition-[box-shadow,border-color] duration-[var(--dur-fast)] hover:border-hairline-strong hover:shadow-1"
+        className="group flex h-full items-center gap-4 border-t border-hairline py-4 transition-[box-shadow,border-color] duration-[var(--dur-fast)] hover:border-hairline-strong"
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- static 1-3 KB SVG flag */}
         <img src={`/family/flags/${iso2.toLowerCase()}.svg`} alt="" width={28} height={28} loading="lazy" className="size-7 shrink-0 rounded-full" />

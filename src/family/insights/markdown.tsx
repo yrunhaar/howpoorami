@@ -12,7 +12,7 @@ function inline(text: string, key: string): ReactNode[] {
     if (m.index > last) out.push(text.slice(last, m.index));
     const t = m[0]; const k = `${key}-${i++}`;
     if (t.startsWith("**")) out.push(<strong key={k} className="font-semibold text-fg">{t.slice(2, -2)}</strong>);
-    else if (t.startsWith("`")) out.push(<code key={k} className="font-mono text-[0.9em]">{t.slice(1, -1)}</code>);
+    else if (t.startsWith("`")) out.push(<code key={k} className="text-[0.9em]">{t.slice(1, -1)}</code>);
     else if (t.startsWith("[")) {
       const [, label, href] = /^\[([^\]]+)\]\((.+)\)$/.exec(t) ?? [];
       out.push(href.startsWith("http")

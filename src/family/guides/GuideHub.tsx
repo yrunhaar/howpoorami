@@ -15,8 +15,8 @@ export function GuideHub({ guides, chrome, title, intro, locale = "en" }: { guid
         <p className="mt-4 text-fg/80 leading-relaxed">{intro}</p>
         <ul className="mt-10 grid gap-4">
           {guides.map((g) => (
-            <li key={g.slug} className="rounded-xl border border-hairline bg-surface-raised p-5">
-              <p className="text-xs uppercase tracking-widest text-[color:var(--accent)]">{g.topic}</p>
+            <li key={g.slug} className="border-t border-hairline py-5">
+              <p className="text-xs text-[color:var(--accent)]">{g.topic}</p>
               <Link href={localePath(locale, `/guides/${g.slug}`)} className="mt-1 block font-display text-xl hover:underline">{g.title}</Link>
               <p className="mt-2 text-sm text-fg/80">{g.description}</p>
             </li>
