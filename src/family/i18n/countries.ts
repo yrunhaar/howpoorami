@@ -9,6 +9,7 @@
 import type { LocaleCode } from "./locales";
 import { COUNTRY_META, type CountryMeta } from "./country-meta";
 import countryTable from "./country-table.generated.json";
+import { derivePhrases } from "./country-grammar";
 
 export type CountryNamesByLocale = Readonly<
   Partial<Record<LocaleCode, string>>
@@ -380,11 +381,21 @@ type LatinLocale = "en" | "es" | "de" | "fr" | "pt" | "it";
 function buildForms(row: TableRow, meta: CountryMeta | undefined): Country["forms"] {
   const curated = COUNTRY_NAMES[row.iso2] ?? {};
   const name = (l: LocaleCode): string => curated[l] ?? row.names[l] ?? row.names.en;
-  const latin = (l: LatinLocale): CountryForm => ({
-    name: name(l),
-    in: meta?.phrases[l].in ?? name(l),
-    of: meta?.phrases[l].of ?? name(l),
+  const derived = derivePhrases(row.iso2, {
+    es: name("es"),
+    de: name("de"),
+    fr: name("fr"),
+    pt: name("pt"),
+    it: name("it"),
   });
+  const latin = (l: LatinLocale): CountryForm => {
+    const rule = l === "en" ? undefined : derived[l];
+    return {
+      name: name(l),
+      in: meta?.phrases[l].in ?? rule?.in ?? name(l),
+      of: meta?.phrases[l].of ?? rule?.of ?? name(l),
+    };
+  };
   return {
     en: latin("en"),
     es: latin("es"),

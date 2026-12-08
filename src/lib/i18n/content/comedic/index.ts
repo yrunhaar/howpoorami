@@ -7,6 +7,7 @@
  * `useLanguage()` from `@/components/LanguageProvider`.
  */
 
+import { fillWithCountries } from "@family/i18n/country-phrases";
 import type { LocaleCode } from "@family/i18n/locales";
 import type { ComedicLines, PercentileTier } from "./types";
 import { en } from "./en";
@@ -57,8 +58,9 @@ export function getPercentileLineFor(
   const tier = pickTier(percentileTiers, percentile);
   const index = Math.abs(Math.floor((percentile * 7.3) % tier.lines.length));
   const below = Math.max(0, Math.min(100, Math.round(percentile)));
-  return tier.lines[index]
-    .replace(/\{country\}/g, countryName)
-    .replace(/\{below\}/g, String(below))
-    .replace(/\{above\}/g, String(100 - below));
+  return fillWithCountries(tier.lines[index], locale, {
+    country: countryName,
+    below: String(below),
+    above: String(100 - below),
+  });
 }

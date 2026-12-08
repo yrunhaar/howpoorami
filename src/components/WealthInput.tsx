@@ -9,7 +9,7 @@ import {
   useRef,
   useSyncExternalStore,
 } from "react";
-import Link from "next/link";
+import Link from "@family/ui/Link";
 import { type CountryData, findPercentile } from "@/data/wealth-data";
 import { formatCurrency, getCurrencySymbol } from "@/lib/format";
 import { toUSD, fromUSD } from "@/lib/currency";

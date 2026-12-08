@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@family/ui/Link";
 import { ALL_COUNTRY_MAP, type AllCountryCode, isAllCountryCode } from "@/data/countries-extended";
 import CountrySelector from "@/components/CountrySelector";
 import CurrencySelector from "@/components/CurrencySelector";

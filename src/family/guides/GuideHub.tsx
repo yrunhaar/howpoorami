@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "../ui/Link";
 import { JsonLd } from "../ui/JsonLd";
 import { breadcrumbList } from "../seo/jsonld";
 import type { Guide } from "./loader";

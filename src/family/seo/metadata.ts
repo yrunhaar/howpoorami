@@ -27,7 +27,7 @@ export interface PageMetadataInput {
   readonly locales?: readonly LocaleCode[];
 }
 
-/** Brand without trailing punctuation ("How Poor Am I?" -> "how poor am i"). */
+/** Brand without trailing punctuation ("How poor am I?" -> "how poor am i"). */
 function brandStem(brand: string): string {
   return brand.replace(/[\s?？!！.。]+$/u, "").toLowerCase();
 }

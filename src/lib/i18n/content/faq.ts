@@ -30,9 +30,9 @@ const en: FaqContent = {
     "Everything you need to know about how the tool works, where the data comes from, and what it means.",
   items: [
     {
-      question: "What is How Poor Am I?",
+      question: "What is How poor am I?",
       answer:
-        "How Poor Am I? is a free, open-source tool that shows where you stand in your country's wealth distribution. Enter your income or net wealth and instantly see your percentile, how your wealth compares to the national median, and how long it would take you to match the richest person in your country.",
+        "How poor am I? is a free, open-source tool that shows where you stand in your country's wealth distribution. Enter your income or net wealth and instantly see your percentile, how your wealth compares to the national median, and how long it would take you to match the richest person in your country.",
     },
     {
       question: "How is my wealth percentile calculated?",
@@ -92,7 +92,7 @@ const en: FaqContent = {
     {
       question: "Is this financial advice?",
       answer:
-        "No. How Poor Am I? is an educational tool designed to visualize wealth inequality data. It does not provide financial, tax, or investment advice. For personal financial decisions, consult a qualified financial advisor.",
+        "No. How poor am I? is an educational tool designed to visualize wealth inequality data. It does not provide financial, tax, or investment advice. For personal financial decisions, consult a qualified financial advisor.",
     },
     {
       question: "How often is the data updated?",
@@ -100,7 +100,7 @@ const en: FaqContent = {
         "All data is fetched at build time from public APIs. No external calls are made when you use the tool. The fetch script can be re-run at any time to pull the latest data from WID.world, the World Bank and the ECB. In practice, the underlying research databases are updated annually, so the data typically reflects the most recent available year for each country (2022-2024 depending on the variable and country).",
     },
     {
-      question: "Is How Poor Am I? open source?",
+      question: "Is How poor am I? open source?",
       answer:
         "Yes. The entire codebase is open source under the MIT License. You can inspect the data processing pipeline, suggest improvements, report bugs, or run your own instance. The repository is available on GitHub at github.com/yrunhaar/howpoorami.",
     },

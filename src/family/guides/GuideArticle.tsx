@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "../ui/Link";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
 import type { ReactNode } from "react";
 import { JsonLd } from "../ui/JsonLd";

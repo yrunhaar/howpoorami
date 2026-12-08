@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@family/ui/Link";
 import { LazyMotion, domAnimation, m } from "framer-motion";
 import type { AllCountryCode } from "@/data/countries-extended";
 import { PURCHASING_POWER } from "@/data/purchasing-power";

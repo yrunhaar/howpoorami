@@ -77,7 +77,7 @@ async function renderOg(): Promise<number> {
     for (const locale of ogLocales) {
       const dict = getDictionary(locale);
       const brand = dict.meta.siteName;
-      let title = e.title.replace(/\s*\|.*$/, "").replace(/\.\s*How Poor Am I\?$/i, "");
+      let title = e.title.replace(/\s*\|.*$/, "").replace(/\.\s*How poor am I\?$/i, "");
       let sentence = e.description;
       let number: string | undefined;
       let strip: number | undefined;

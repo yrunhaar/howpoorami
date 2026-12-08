@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./Link";
 import { useEffect, useState } from "react";
 import { StateBlock } from "./StateBlock";
 import { getCountryBySlug } from "../i18n/countries";

@@ -1,3 +1,4 @@
+import { tokenizeLocaleTable } from "@family/i18n/country-phrases";
 import type { LocaleCode } from "@family/i18n/locales";
 
 export interface LandingCommon {
@@ -8,7 +9,7 @@ export interface LandingCommon {
 }
 
 /** Shared strings for the localized landings. Placeholders: {country} {top1} {top10} {bottom50} {year}. */
-export const COMMON: Readonly<Record<Exclude<LocaleCode, "en">, LandingCommon>> = {
+const RAW_COMMON: Readonly<Record<Exclude<LocaleCode, "en">, LandingCommon>> = {
   es: { faqHeading: "Preguntas frecuentes", relatedHeading: "Sigue explorando", home: "Inicio", calc: "La calculadora completa", tableHeading: "Cómo se reparte en grandes países",
     tableIntro: "Parte del total que tiene cada grupo de adultos (datos de WID).", head: ["País", "1% superior", "10% superior", "40% central", "50% inferior"],
     dataSentence: "En {country}, el 10% superior de adultos posee el {top10} de la riqueza privada, el 1% superior el {top1} y la mitad inferior el {bottom50} (WID, {year}).",
@@ -45,3 +46,5 @@ export const COMMON: Readonly<Record<Exclude<LocaleCode, "en">, LandingCommon>> 
     dataSentenceIncome: "In {country}, il 10% superiore degli adulti riceve il {top10} del reddito al lordo delle imposte e la metà inferiore il {bottom50} (WID).",
     methodHeading: "Fonti e limiti", methodText: "Le cifre provengono da WID.world e sono mostrate con il loro anno. Le indagini non colgono le famiglie più ricche, quindi WID le combina con dati fiscali e conti nazionali; restano comunque stime." },
 };
+
+export const COMMON: Readonly<Record<Exclude<LocaleCode, "en">, LandingCommon>> = tokenizeLocaleTable(RAW_COMMON);

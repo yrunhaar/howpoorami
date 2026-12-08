@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "../ui/Link";
 import type { ReactNode } from "react";
 import { slugify } from "../guides/loader";
 import { MD_LINK_SRC } from "../urlPattern";

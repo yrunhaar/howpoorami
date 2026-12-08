@@ -45,17 +45,17 @@ describe("Navigation", () => {
   it("renders nav items", () => {
     render(<Navigation />);
 
-    // The wordmark carries an aria-label; "How Poor Am I?" is also the home nav item
+    // The wordmark carries an aria-label; "How poor am I?" is also the home nav item
     expect(screen.getByLabelText("How poor am I?")).toBeInTheDocument();
-    expect(screen.getAllByText("How Poor Am I?").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("How poor am I?").length).toBeGreaterThanOrEqual(1);
   });
 
   it("home link is active on country routes", () => {
     mockPathname = "/us";
     render(<Navigation />);
 
-    // The home link "How Poor Am I?" should be marked active (aria-current="page")
-    const homeLinks = screen.getAllByText("How Poor Am I?");
+    // The home link "How poor am I?" should be marked active (aria-current="page")
+    const homeLinks = screen.getAllByText("How poor am I?");
     // There are two: the brand link and the nav item. The nav item has aria-current.
     const activeLink = homeLinks.find(
       (el) => el.getAttribute("aria-current") === "page",

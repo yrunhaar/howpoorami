@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@family/ui/Link";
 import { getCountryByIso2 } from "@family/i18n/countries";
 import type { LocaleCode } from "@family/i18n/locales";
 import { getIncomePage, incomePageCodes, percentileOf } from "@/lib/income-page";

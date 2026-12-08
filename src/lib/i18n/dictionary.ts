@@ -1,3 +1,4 @@
+import { fillTemplate } from "@family/i18n/country-phrases";
 /**
  * Dictionary shape — every translated locale must provide all keys.
  *
@@ -818,8 +819,5 @@ export function interpolate(
   template: string,
   vars: Readonly<Record<string, string | number>>,
 ): string {
-  return template.replace(/\{(\w+)\}/g, (_match, key: string) => {
-    const value = vars[key];
-    return value === undefined ? `{${key}}` : String(value);
-  });
+  return fillTemplate(template, vars);
 }

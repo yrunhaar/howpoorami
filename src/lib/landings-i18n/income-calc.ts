@@ -1,3 +1,4 @@
+import { fillTemplate, tokenizeLocaleTable } from "@family/i18n/country-phrases";
 import type { LocaleCode } from "@family/i18n/locales";
 
 export interface IncomeCalcCopy {
@@ -6,7 +7,7 @@ export interface IncomeCalcCopy {
 }
 
 /** Strings for the in-page income calculator. Placeholders: {country} {median} {p90} {pct}. */
-export const INCOME_CALC: Readonly<Record<LocaleCode, IncomeCalcCopy>> = {
+const RAW_INCOME_CALC: Readonly<Record<LocaleCode, IncomeCalcCopy>> = {
   en: { country: "Country", amount: "Annual pre-tax income, in US dollars", noData: "No sourced income distribution for this country.", median: "The median adult in {country} earns {median}", p90: "; the top 10% start near {p90}", bottom: "You are in the bottom 10% of adults.", top1: "You are in the top 1% of adults.", pct: "You earn more than about {pct}% of adults in {country}", above: " (above the median)", below: " (below the median)", topTen: " (top 10%)", full: "Full distribution for {country}" },
   es: { country: "País", amount: "Ingresos anuales antes de impuestos, en dólares", noData: "No hay distribución de ingresos con fuente para este país.", median: "El adulto mediano en {country} gana {median}", p90: "; el 10% superior empieza cerca de {p90}", bottom: "Estás en el 10% inferior de adultos.", top1: "Estás en el 1% superior de adultos.", pct: "Ganas más que alrededor del {pct}% de los adultos en {country}", above: " (por encima de la mediana)", below: " (por debajo de la mediana)", topTen: " (10% superior)", full: "Distribución completa de {country}" },
   de: { country: "Land", amount: "Jahreseinkommen vor Steuern in US-Dollar", noData: "Für dieses Land liegt keine belegte Einkommensverteilung vor.", median: "Der mediane Erwachsene in {country} verdient {median}", p90: "; die oberen 10 % beginnen bei etwa {p90}", bottom: "Du gehörst zu den unteren 10 % der Erwachsenen.", top1: "Du gehörst zu den oberen 1 % der Erwachsenen.", pct: "Du verdienst mehr als etwa {pct} % der Erwachsenen in {country}", above: " (über dem Median)", below: " (unter dem Median)", topTen: " (obere 10 %)", full: "Vollständige Verteilung für {country}" },
@@ -17,4 +18,6 @@ export const INCOME_CALC: Readonly<Record<LocaleCode, IncomeCalcCopy>> = {
   it: { country: "Paese", amount: "Reddito annuo lordo, in dollari", noData: "Nessuna distribuzione del reddito con fonte per questo Paese.", median: "L'adulto mediano in {country} guadagna {median}", p90: "; il 10% superiore inizia intorno a {p90}", bottom: "Sei nel 10% inferiore degli adulti.", top1: "Sei nell'1% superiore degli adulti.", pct: "Guadagni più di circa il {pct}% degli adulti in {country}", above: " (sopra la mediana)", below: " (sotto la mediana)", topTen: " (10% superiore)", full: "Distribuzione completa per {country}" },
 };
 
-export const fill = (t: string, v: Readonly<Record<string, string>>) => t.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "");
+export const INCOME_CALC: Readonly<Record<LocaleCode, IncomeCalcCopy>> = tokenizeLocaleTable(RAW_INCOME_CALC);
+
+export const fill = (t: string, v: Readonly<Record<string, string>>) => fillTemplate(t, v).replace(/\{\w+\}/g, "");

@@ -33,7 +33,7 @@ const entries: ManifestEntry[] = [];
 
 entries.push({
   key: "home", kind: "core", path: "/", locales: LOCALE_CODES, indexable: true, lastmod: lastmodOf(updated(["wid-wealth", "wid-income"]), TEMPLATE_VERSION),
-  og: "own", title: "How Poor Am I?", description: "Where do you stand? Compare your income and wealth with your country's distribution.",
+  og: "own", title: "How poor am I?", description: "Where do you stand? Compare your income and wealth with your country's distribution.",
   datasets: ["wid-wealth", "wid-income"], facts: 0, words: 0, links: 0,
 });
 

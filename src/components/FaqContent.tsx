@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@family/ui/Link";
 import type { FaqContent as FaqContentData, FaqItem } from "@/lib/i18n/content/faq";
 import type { LocaleCode } from "@family/i18n/locales";
 import { localePath } from "@family/i18n/urls";

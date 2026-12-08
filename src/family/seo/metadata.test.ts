@@ -3,7 +3,7 @@ import { buildMetadata, titleHasBrand, withBrand } from "./metadata";
 
 const base = {
   siteUrl: "https://example.org",
-  brand: "How Poor Am I?",
+  brand: "How poor am I?",
   locale: "en" as const,
   defaultPath: "/about",
   description: "d",
@@ -12,11 +12,11 @@ const base = {
 
 describe("withBrand", () => {
   it("appends the brand once", () => {
-    expect(withBrand("About", "How Poor Am I?")).toBe("About | How Poor Am I?");
+    expect(withBrand("About", "How poor am I?")).toBe("About | How poor am I?");
   });
   it("does not append when the title already carries the brand", () => {
-    expect(withBrand("How Poor Am I in Germany? Wealth", "How Poor Am I?")).toBe(
-      "How Poor Am I in Germany? Wealth",
+    expect(withBrand("How poor am I in Germany? Wealth", "How poor am I?")).toBe(
+      "How poor am I in Germany? Wealth",
     );
     expect(titleHasBrand("Wie arm bin ich in Deutschland?", "Wie arm bin ich?")).toBe(true);
   });
@@ -24,10 +24,10 @@ describe("withBrand", () => {
 
 describe("buildMetadata", () => {
   it("never repeats the brand in the title", () => {
-    const m = buildMetadata({ ...base, title: "About. How Poor Am I?" });
-    expect(m.title).toEqual({ absolute: "About. How Poor Am I?" });
+    const m = buildMetadata({ ...base, title: "About. How poor am I?" });
+    expect(m.title).toEqual({ absolute: "About. How poor am I?" });
     const plain = buildMetadata({ ...base, title: "Methodology" });
-    expect(plain.title).toEqual({ absolute: "Methodology | How Poor Am I?" });
+    expect(plain.title).toEqual({ absolute: "Methodology | How poor am I?" });
   });
 
   it("emits canonical, 8 hreflang entries and x-default", () => {

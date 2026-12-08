@@ -1,5 +1,6 @@
 "use client";
 
+import { fillTemplate } from "@family/i18n/country-phrases";
 import type { ReactNode } from "react";
 import { ChevronRight } from "@family/icons";
 import { BigNumber } from "@family/ui/BigNumber";
@@ -25,7 +26,7 @@ const focusInput = (selector: string): void => {
 
 /** Right-hand card next to the calculator: median context first, the user's result once they enter a figure. */
 export function MedianCard({ ui, countryName, medianValue, source, result, inputSelector = "[data-calculator] input" }: MedianCardProps) {
-  const explain = ui.medianExplain.replace("{country}", countryName);
+  const explain = fillTemplate(ui.medianExplain, { country: countryName });
   return (
     <div className="rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8" aria-live="polite">
       {result ? (

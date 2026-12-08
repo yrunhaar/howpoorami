@@ -71,7 +71,7 @@ export interface MethodologyContent {
 const en: MethodologyContent = {
   h1: "Methodology",
   intro:
-    "This page explains the data sources, models, and assumptions behind How Poor Am I? The goal is full transparency. Every number you see in the tool can be traced back to its source and calculation.",
+    "This page explains the data sources, models, and assumptions behind How poor am I? The goal is full transparency. Every number you see in the tool can be traced back to its source and calculation.",
   wealthData: {
     heading: "Wealth Distribution Data",
     bodyTemplate:

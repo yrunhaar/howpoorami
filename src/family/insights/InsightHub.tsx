@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "../ui/Link";
 import { JsonLd } from "../ui/JsonLd";
 import { blog, breadcrumbList } from "../seo/jsonld";
 import { LOCALES, type LocaleCode } from "../i18n/locales";

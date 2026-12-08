@@ -10,6 +10,7 @@
  * `LanguageProvider` so the active locale flows through React context.
  */
 
+import { tokenizeLocaleTable } from "@family/i18n/country-phrases";
 import type { Dictionary } from "./dictionary";
 import {
   DEFAULT_LOCALE,
@@ -25,7 +26,7 @@ import { ja } from "./translations/ja";
 import { pt } from "./translations/pt";
 import { it } from "./translations/it";
 
-const DICTIONARIES: Readonly<Record<LocaleCode, Dictionary>> = {
+const DICTIONARIES: Readonly<Record<LocaleCode, Dictionary>> = tokenizeLocaleTable<Record<LocaleCode, Dictionary>>({
   en,
   es,
   de,
@@ -34,7 +35,7 @@ const DICTIONARIES: Readonly<Record<LocaleCode, Dictionary>> = {
   ja,
   pt,
   it,
-};
+});
 
 /**
  * Resolve the dictionary for `locale`. Falls back to English if the locale

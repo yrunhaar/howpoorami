@@ -31,7 +31,7 @@ export function slugLocales(slug: string): readonly LocaleCode[] {
   return LOCALE_CODES.filter((l) => guides(l).some((g) => g.slug === slug));
 }
 
-export const BRAND = "How Poor Am I?";
+export const BRAND = "How poor am I?";
 
 export function guideChrome(locale: LocaleCode = "en"): GuideChrome {
   return {

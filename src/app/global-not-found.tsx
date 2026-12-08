@@ -3,7 +3,7 @@ import RootShell from "@/components/RootShell";
 import NotFoundContent from "@/components/NotFoundContent";
 import { baseMetadata } from "@/lib/base-metadata";
 
-export const metadata: Metadata = { ...baseMetadata, title: { absolute: "404 | How Poor Am I?" } };
+export const metadata: Metadata = { ...baseMetadata, title: { absolute: "404 | How poor am I?" } };
 
 /** Rendered for every unknown URL, including removed countries (404, no redirect). */
 export default function GlobalNotFound() {

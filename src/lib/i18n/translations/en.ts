@@ -2,26 +2,26 @@ import type { Dictionary } from "../dictionary";
 
 export const en: Dictionary = {
   meta: {
-    siteName: "How Poor Am I?",
+    siteName: "How poor am I?",
     mapTitle: "World map of wealth distribution",
     mapDescription:
       "Interactive map of the top 1% wealth share, median wealth and mean wealth for every country with WID.world data. Click a country for the full breakdown.",
-    homeTitle: "How Poor Am I? See Where You Stand in Global Wealth",
+    homeTitle: "How poor am I? See Where You Stand in Global Wealth",
     homeDescription:
       "Find out where you really stand in the wealth distribution. Enter your income or net wealth and discover how you compare to the richest. And poorest. People in your country. Interactive charts for 30+ countries.",
-    homeOgTitle: "How Poor Am I? See Where You Stand",
+    homeOgTitle: "How poor am I? See Where You Stand",
     homeOgDescription:
       "Think you're middle class? Enter your income and find out where you really stand in the wealth distribution. Interactive data for 30+ countries.",
     countryTitleTemplate:
-      "How Poor Am I {inCountry}? Wealth Distribution & Inequality",
+      "How poor am I {inCountry}? Wealth Distribution & Inequality",
     countryDescriptionTemplate:
       "See where you stand in {country}'s wealth distribution. Compare your income and net worth to the top 1%, top 10%, and bottom 50%. Interactive charts with data from WID.world and OECD.",
-    countryOgTitleTemplate: "How Poor Am I {inCountry}?",
+    countryOgTitleTemplate: "How poor am I {inCountry}?",
     countryOgDescriptionTemplate:
       "Enter your income and discover where you really stand in {country}'s wealth distribution. Interactive inequality data powered by WID.world.",
-    countryNeutralTitleTemplate: "{country}: How Poor Am I? Income Distribution",
+    countryNeutralTitleTemplate: "{country}: How poor am I? Income Distribution",
     countryNeutralDescriptionTemplate: "See where your income stands in {country}: percentiles from the poorest to the top 1%, with the source and year of every figure.",
-    countryNeutralOgTitleTemplate: "{country}: How Poor Am I?",
+    countryNeutralOgTitleTemplate: "{country}: How poor am I?",
     countryNeutralOgDescriptionTemplate: "Enter your income and see where you rank in {country}. Sourced data, year shown.",
 
     compareCountryDescriptionTemplate:
@@ -32,22 +32,22 @@ export const en: Dictionary = {
     compareCountriesDescription:
       "How would your wealth or income rank in another country? Enter an amount and see your percentile in 30+ countries side by side.",
 
-    aboutTitle: "About. How Poor Am I?",
+    aboutTitle: "About. How poor am I?",
     aboutDescription:
-      "How Poor Am I is a free, open-source tool that visualizes global wealth inequality using data from WID.world, OECD, and SWIID.",
-    faqTitle: "FAQ. How Poor Am I?",
+      "How poor am I is a free, open-source tool that visualizes global wealth inequality using data from WID.world, OECD, and SWIID.",
+    faqTitle: "FAQ. How poor am I?",
     faqDescription:
-      "Frequently asked questions about How Poor Am I. The data, the calculations, and what the percentiles really mean.",
-    methodologyTitle: "Methodology. How Poor Am I?",
+      "Frequently asked questions about How poor am I. The data, the calculations, and what the percentiles really mean.",
+    methodologyTitle: "Methodology. How poor am I?",
     methodologyDescription:
-      "Inside the methodology behind How Poor Am I. Data sources, percentile estimation, age adjustment, and PPP conversion.",
+      "Inside the methodology behind How poor am I. Data sources, percentile estimation, age adjustment, and PPP conversion.",
     reportTitle:
       "Free Personal Wealth Inequality Report. Generate Yours Now",
     reportDescription:
       "Generate a free, beautifully designed PDF report of your personal wealth percentile, with country-specific charts, a century of inequality trends, and what your number means in context. No signup, no payment, fully private.",
   },
   nav: {
-    home: "How Poor Am I?",
+    home: "How poor am I?",
     howLong: "How Long?",
     compareCountries: "Compare",
     report: "Report",
@@ -71,7 +71,7 @@ export const en: Dictionary = {
     groupHint: "Click any group for details",
   },
   home: {
-    h1: "How Poor Am I?",
+    h1: "How poor am I?",
     heroSubtitle:
       "Enter your income or wealth and discover where you really stand.",
     scrollToExplore: "Scroll to explore more",
@@ -458,7 +458,7 @@ export const en: Dictionary = {
   cta: {
     support: {
       heading: "Support this project",
-      body: "How Poor Am I? is free, open-source, and ad-free. Maintaining the data pipeline, adding new countries, and keeping translations fresh takes real time. If the site has helped you understand inequality better, a small contribution keeps the site running and free for everyone.",
+      body: "How poor am I? is free, open-source, and ad-free. Maintaining the data pipeline, adding new countries, and keeping translations fresh takes real time. If the site has helped you understand inequality better, a small contribution keeps the site running and free for everyone.",
       ctaLabel: "Buy me a coffee",
     },
     furtherReading: {

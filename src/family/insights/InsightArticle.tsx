@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "../ui/Link";
 import { JsonLd } from "../ui/JsonLd";
 import { blogPosting, breadcrumbList, faqPage, type JsonLdBlock } from "../seo/jsonld";
 import { InsightMarkdown } from "./markdown";

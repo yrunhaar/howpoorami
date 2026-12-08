@@ -4,7 +4,7 @@ import { fmtNumber } from "@family/lib/format";
 import ProvenanceBadge from "@/components/ProvenanceBadge";
 import { useState, useMemo, useCallback } from "react";
 import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
-import Link from "next/link";
+import Link from "@family/ui/Link";
 import {
   ALL_COUNTRIES,
   ALL_COUNTRY_MAP,

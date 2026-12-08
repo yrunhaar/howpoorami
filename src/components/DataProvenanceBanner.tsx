@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@family/ui/Link";
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
 import { localePath } from "@family/i18n/urls";
 

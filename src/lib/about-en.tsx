@@ -15,7 +15,7 @@ const SECTIONS: readonly AboutSection[] = [
     "We state our values openly so you can weigh our work. We believe everyone deserves enough to live with dignity. We believe the growing distance between the bottom and the very top is a choice societies make, not a law of nature. And we believe fortunes on the scale now seen at the very top, alongside real hardship, are unfair. These views shape which questions we ask. They never change a number: every figure on the site comes straight from the sources below, with its year."],
     extra: <PullQuote {...QUOTES.mandela} sourceLabel="Source" /> },
   { id: "who", heading: "Who is behind it", paragraphs: [
-    `How Poor Am I? is published by ${publisher}. It is part of a small family of open tools that use the same methods and design: howgreenami.org (carbon footprints) and howaffordable.org (housing). The code is open source under the MIT licence and the text is licensed CC BY 4.0.`] },
+    `How poor am I? is published by ${publisher}. It is part of a small family of open tools that use the same methods and design: howgreenami.org (carbon footprints) and howaffordable.org (housing). The code is open source under the MIT licence and the text is licensed CC BY 4.0.`] },
   { id: "editorial-standards", heading: "Editorial standards", bullets: [
     "Every number has a source, a year and a link. If a figure is estimated or modelled, we say so.",
     "We use the most recent release of each dataset that passes our validation checks, and we show the data year next to each figure rather than implying it is today's.",
@@ -34,15 +34,15 @@ const SECTIONS: readonly AboutSection[] = [
   { id: "privacy", heading: "Privacy", paragraphs: [
     "Everything you enter is calculated in your browser. Your income, wealth and country choices are never sent to a server, stored or shared. Shared result links contain only a rounded percentile and a country code, never your amount."] },
   { id: "cite", heading: "How to cite", paragraphs: [
-    `How Poor Am I? (2026). Data from WID.world and the World Bank. ${SITE_URL}/about (accessed on the date you read it). A machine-readable citation is in CITATION.cff in the repository. Please also cite the underlying datasets, listed on the Data page.`] },
+    `How poor am I? (2026). Data from WID.world and the World Bank. ${SITE_URL}/about (accessed on the date you read it). A machine-readable citation is in CITATION.cff in the repository. Please also cite the underlying datasets, listed on the Data page.`] },
 ];
 
 export default function AboutEn() {
   return (
     <AboutPage
-      locale="en" siteUrl={SITE_URL} brand="How Poor Am I?" homeLabel="Home" title="About How Poor Am I?"
-      description="How Poor Am I? is a free, open educational tool that shows where an income or a level of wealth sits within a country's distribution and the world's."
-      inShort="How Poor Am I? is a free, open educational tool. It shows where an income or a level of wealth sits within a country's distribution and the world's, and explains what that position means."
+      locale="en" siteUrl={SITE_URL} brand="How poor am I?" homeLabel="Home" title="About How poor am I?"
+      description="How poor am I? is a free, open educational tool that shows where an income or a level of wealth sits within a country's distribution and the world's."
+      inShort="How poor am I? is a free, open educational tool. It shows where an income or a level of wealth sits within a country's distribution and the world's, and explains what that position means."
       sections={SECTIONS} logo={`${SITE_URL}${SITE_OG_IMAGE}`} sameAs={[REPO_URL, "https://howgreenami.org", "https://howaffordable.org"]}
     />
   );
