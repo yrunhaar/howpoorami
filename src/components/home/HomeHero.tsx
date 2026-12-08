@@ -11,6 +11,8 @@ import { fill } from "@/lib/landings-i18n/income-calc";
 import { getIncomePage, incomePageCodes, percentileOf } from "@/lib/income-page";
 import { headlinePct, quipTier } from "@/lib/home-viz";
 import type { HomeBroadsheetCopy } from "@/lib/i18n/content/home-broadsheet";
+import { ALL_COUNTRY_MAP } from "@/data/countries-extended";
+import { fromUSD, toUSD } from "@/lib/currency";
 import { DensityCurve } from "./DensityCurve";
 import { HomeCharts } from "./HomeCharts";
 
@@ -23,17 +25,25 @@ export interface HomeHeroProps {
   readonly viewCountry: string;
 }
 
-const DEFAULT_USD = 42000;
+const DEFAULT_AMOUNT = 42000;
+
+/** Currency of a country, or USD when we hold no exchange rate for it. */
+function currencyFor(iso: string): string {
+  const code = ALL_COUNTRY_MAP[iso]?.currency;
+  return code && (code === "USD" || fromUSD(1, code) !== 1) ? code : "USD";
+}
 
 /** Hero (H1, one line, sentence calculator) + live result, then the tabbed charts fed by the same state. */
 export function HomeHero({ locale, h1, copy, geo, viewCountry }: HomeHeroProps) {
   const id = useId();
   const bcp47 = LOCALES[locale].bcp47;
   const [picked, setPicked] = useState<string | null>(null);
-  const [usd, setUsd] = useState(DEFAULT_USD);
+  const [amount, setAmount] = useState(DEFAULT_AMOUNT);
   const [edited, setEdited] = useState(false);
   const iso = picked ?? (geo && getIncomePage(geo) ? geo : "US");
   const model = getIncomePage(iso);
+  const currency = currencyFor(iso);
+  const usd = toUSD(amount, currency);
   const country = getCountryByIso2(iso);
   const name = country?.forms[locale].name ?? iso;
 
@@ -48,8 +58,8 @@ export function HomeHero({ locale, h1, copy, geo, viewCountry }: HomeHeroProps) 
     [locale, bcp47],
   );
   const compact = useMemo(
-    () => new Intl.NumberFormat(bcp47, { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 0 }),
-    [bcp47],
+    () => new Intl.NumberFormat(bcp47, { style: "currency", currency, notation: "compact", maximumFractionDigits: 0 }),
+    [bcp47, currency],
   );
   const pctFmt = useMemo(() => new Intl.NumberFormat(bcp47, { maximumFractionDigits: 1 }), [bcp47]);
   const grouped = useMemo(() => new Intl.NumberFormat(bcp47, { maximumFractionDigits: 0 }), [bcp47]);
@@ -65,7 +75,12 @@ export function HomeHero({ locale, h1, copy, geo, viewCountry }: HomeHeroProps) 
         : fill(copy.label, { pct: String(result.pct), country: name });
   const tier = result ? quipTier(result) : null;
   const source = model?.source === "pip-dist" ? "World Bank PIP" : "WID.world";
-  const amountText = grouped.format(usd);
+  const amountText = grouped.format(amount);
+  const symbol = useMemo(
+    () => new Intl.NumberFormat(bcp47, { style: "currency", currency, currencyDisplay: "narrowSymbol" }).formatToParts(0).find((p) => p.type === "currency")?.value ?? currency,
+    [bcp47, currency],
+  );
+  const fmtLocal = (n: number): string => compact.format(fromUSD(n, currency));
 
   return (
     <>
@@ -81,7 +96,7 @@ export function HomeHero({ locale, h1, copy, geo, viewCountry }: HomeHeroProps) 
               {copy.pre}{" "}
               <label htmlFor={`${id}-amt`} className="mx-0.5 inline-flex items-baseline border-b-2 border-accent transition-colors focus-within:bg-accent-soft">
                 <span className="sr-only">{copy.amountLabel}</span>
-                <span aria-hidden="true" className="pl-0.5 font-sans text-[0.82em] font-semibold text-fg-subtle">$</span>
+                <span aria-hidden="true" className="pl-0.5 font-sans text-[0.82em] font-semibold text-fg-subtle">{symbol}</span>
                 <input
                   id={`${id}-amt`}
                   inputMode="numeric"
@@ -90,7 +105,7 @@ export function HomeHero({ locale, h1, copy, geo, viewCountry }: HomeHeroProps) 
                   size={Math.max(4, amountText.length)}
                   onChange={(e) => {
                     const n = Number(e.target.value.replace(/[^0-9]/g, "").slice(0, 10));
-                    setUsd(Number.isFinite(n) ? n : 0);
+                    setAmount(Number.isFinite(n) ? n : 0);
                     setEdited(true);
                   }}
                   className="num border-0 bg-transparent px-0.5 font-sans text-[0.82em] font-semibold text-fg outline-none"
@@ -137,7 +152,7 @@ export function HomeHero({ locale, h1, copy, geo, viewCountry }: HomeHeroProps) 
               {fill(copy.quips[tier], { country: name })}
             </p>
           ) : null}
-          {model ? <DensityCurve model={model} usd={usd} youLabel={copy.you} fmt={(n) => compact.format(n)} /> : null}
+          {model ? <DensityCurve model={model} usd={usd} youLabel={copy.you} fmt={fmtLocal} /> : null}
           {country ? (
             <Link href={localePath(locale, `/${country.slug}`)} className="link-draw mt-2 inline-block text-sm font-semibold text-accent-text">
               {viewCountry}: {name} →
@@ -152,7 +167,7 @@ export function HomeHero({ locale, h1, copy, geo, viewCountry }: HomeHeroProps) 
           usd={usd}
           countryName={name}
           copy={copy}
-          fmt={(n) => compact.format(n)}
+          fmt={fmtLocal}
           fmtPct={(n) => `${pctFmt.format(n)}%`}
           source={source}
           iso={iso}

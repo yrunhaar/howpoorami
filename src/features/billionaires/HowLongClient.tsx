@@ -14,13 +14,13 @@ import { funnyYearsLine } from "./funny";
 import { ANNUAL_RETURN_RATE, growthPerDay, growthPerSecond, safeIncome, yearsToMatch } from "./math";
 import TimeComparisons from "./TimeComparisons";
 
-function Card({ label, value, sub }: { readonly label: string; readonly value: string; readonly sub: string }) {
+function Stat({ label, value, sub }: { readonly label: string; readonly value: string; readonly sub: string }) {
   return (
-    <div className="rounded-2xl border border-hairline bg-surface-raised p-5 text-center">
-      <p className="text-fg-muted text-sm">{label}</p>
-      <p className="text-accent-text mt-2 text-2xl font-semibold tabular-nums">{value}</p>
-      <p className="text-fg-muted mt-1 text-xs">{sub}</p>
-    </div>
+    <li className="border-b border-hairline py-4 md:border-b-0 md:border-r md:pr-6 md:last:border-r-0 md:[&+li]:pl-6">
+      <b className="num block font-display text-2xl font-normal leading-none tracking-[-0.02em]">{value}</b>
+      <span className="mt-2 block text-sm font-medium text-fg">{label}</span>
+      <span className="mt-1 block text-sm text-fg-muted">{sub}</span>
+    </li>
   );
 }
 
@@ -40,26 +40,26 @@ export default function HowLongClient() {
   const usd = (v: number, compact = false) => formatCurrency(v, "USD", compact);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-      <header className="text-center">
-        <h1 className="text-fg text-4xl leading-tight sm:text-5xl">{c.h1}</h1>
-        <p className="text-fg-muted mx-auto mt-4 max-w-2xl text-lg">{c.subtitle}</p>
+    <main id="main" className="container-page flex-1 pb-24 pt-[clamp(40px,8vh,96px)]">
+      <header className="max-w-[40rem]">
+        <h1 className="m-0 font-display text-hero font-medium leading-[0.96] text-balance">{c.h1}</h1>
+        <p className="mt-5 max-w-[46ch] text-lg leading-[1.45] text-fg-muted">{c.subtitle}</p>
       </header>
-      <div className="mt-8">
+      <div className="mt-10 max-w-sm">
         <CountrySelector selected={code} onSelect={setCode} />
       </div>
       {!richest ? (
-        <p className="text-fg-muted mt-10 text-center text-lg">{interpolate(c.noData, { country: countryName })}</p>
+        <p className="mt-10 text-lg text-fg-muted">{interpolate(c.noData, { country: countryName })}</p>
       ) : (
         <>
-          <section className="border-hairline bg-surface-raised mt-8 rounded-2xl border p-6 text-center">
-            <p className="text-fg-muted text-sm">{interpolate(c.richestIn, { country: countryName })}</p>
-            <h2 className="text-fg mt-1 text-2xl font-bold sm:text-3xl">{richest.name}</h2>
-            <p className="text-accent-text mt-1 text-xl font-semibold tabular-nums">{usd(richest.netWorth, true)}</p>
-            {richest.source && <p className="text-fg-muted mt-1 text-sm">{richest.source}</p>}
+          <section className="mt-12 border-t border-fg pt-6">
+            <p className="m-0 text-sm font-medium text-fg-subtle">{interpolate(c.richestIn, { country: countryName })}</p>
+            <h2 className="m-0 mt-2 font-display text-3xl font-medium leading-tight sm:text-4xl">{richest.name}</h2>
+            <p className="num mt-1 font-display text-2xl text-accent-text">{usd(richest.netWorth, true)}</p>
+            {richest.source ? <p className="mt-1 text-sm text-fg-muted">{richest.source}</p> : null}
           </section>
-          <section className="mt-8 text-center">
-            <label htmlFor="salary-input" className="text-fg-muted text-sm">{c.salaryLabel}</label>
+          <section className="mt-12 max-w-md">
+            <label htmlFor="salary-input" className="text-sm font-medium text-fg-subtle">{c.salaryLabel}</label>
             <input
               id="salary-input"
               type="text"
@@ -67,45 +67,47 @@ export default function HowLongClient() {
               value={entered ? usd(entered) : ""}
               onChange={(e) => setSalary(e.target.value.replace(/[^0-9]/g, ""))}
               placeholder={usd(country?.medianIncome ?? 0)}
-              className="border-hairline bg-surface-raised text-fg mx-auto mt-2 block w-full max-w-sm rounded-2xl border px-6 py-4 text-center text-2xl tabular-nums"
+              className="num mt-2 block w-full border-0 border-b-2 border-accent bg-transparent px-0.5 py-2 font-display text-3xl text-fg outline-none transition-colors focus:bg-accent-soft"
             />
-            <p className="text-fg-muted mt-2 text-xs">
+            <p className="mt-2 text-xs text-fg-subtle">
               {entered ? c.privacy : interpolate(c.usingMedian, { amount: usd(country?.medianIncome ?? 0) })}
             </p>
           </section>
-          <section className="mt-10 text-center" aria-live="polite">
-            <p className="text-fg-muted text-lg">{interpolate(c.atIncome, { amount: usd(income) })}</p>
-            <p className="text-accent-text text-6xl font-bold sm:text-7xl"><FormattedNumber value={years} /></p>
-            <p className="text-fg text-xl">{c.yearsOfWork}</p>
-            <p className="text-fg-muted mt-2 text-lg">{interpolate(c.toMatch, { name: richest.name })}</p>
-            <p className="text-fg-muted mx-auto mt-4 max-w-xl text-sm italic">
+          <section className="mt-14" aria-live="polite">
+            <p className="m-0 text-base text-fg-muted">{interpolate(c.atIncome, { amount: usd(income) })}</p>
+            <p className="m-0 mt-2 flex flex-wrap items-baseline gap-x-3.5 text-accent-text">
+              <FormattedNumber value={years} className="num font-display text-[length:var(--text-num)] font-light leading-[0.95] tracking-[-0.04em] [font-variation-settings:'opsz'_72]" />
+              <span className="font-display text-2xl italic text-fg">{c.yearsOfWork}</span>
+            </p>
+            <p className="mt-2 text-lg text-fg-muted">{interpolate(c.toMatch, { name: richest.name })}</p>
+            <p className="mt-6 max-w-[34ch] font-display text-xl italic leading-[1.3]">
               {funnyYearsLine(locale, years, richest.name, formatNumber(years))}
             </p>
           </section>
-          <section className="mt-12">
-            <h3 className="text-fg mb-6 text-center text-2xl">{c.perspective}</h3>
+          <section className="mt-16">
+            <h2 className="mb-6 font-display text-2xl font-medium">{c.perspective}</h2>
             <TimeComparisons yearsToMatch={years} billionaireName={richest.name} />
           </section>
-          <section className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <Card
+          <ul className="m-0 mt-14 grid list-none grid-cols-1 border-t border-hairline p-0 md:grid-cols-3">
+            <Stat
               label={interpolate(c.cardPerSecond, { name: richest.name })}
               value={usd(growthPerSecond(richest.netWorth))}
               sub={interpolate(c.cardPerSecondSub, { rate: ANNUAL_RETURN_RATE * 100 })}
             />
-            <Card
+            <Stat
               label={c.cardDaily}
               value={usd(income / 365)}
               sub={interpolate(c.cardDailySub, { amount: usd(growthPerDay(richest.netWorth), true), name: richest.name })}
             />
-            <Card
+            <Stat
               label={c.cardRatio}
               value={`${formatNumber(years)}x`}
               sub={interpolate(c.cardRatioSub, { name: richest.name, x: formatNumber(years) })}
             />
-          </section>
+          </ul>
         </>
       )}
-      <p className="text-fg-muted mx-auto mt-10 max-w-xl text-center text-xs leading-relaxed">
+      <p className="mt-12 max-w-[60ch] text-xs leading-relaxed text-fg-subtle">
         {c.sourceLabel}: {BILLIONAIRE_CITATION}. {c.caveat}
       </p>
     </main>

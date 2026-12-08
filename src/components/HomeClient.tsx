@@ -18,7 +18,7 @@ import { HOME_BROADSHEET } from "@/lib/i18n/content/home-broadsheet";
 import { INCOME_CALC } from "@/lib/landings-i18n/income-calc";
 import { QUOTES } from "@/lib/quotes";
 import { HomeHero } from "@/components/home/HomeHero";
-import { BillionaireSection } from "@/components/home/BillionaireSection";
+import { BillionaireSection } from "@/features/billionaires";
 import { Chapter } from "@/components/home/Chapter";
 
 const EXPLORE = ["US", "DE", "FR", "GB", "JP", "CN", "IN", "BR", "ZA", "NG", "MX", "ES"] as const;
