@@ -110,7 +110,7 @@ export default function IncomeCountryPage({ code }: { readonly code: string }) {
           <img src={`/family/flags/${code.toLowerCase()}.svg`} alt="" width={32} height={32} className="size-8 rounded-full" />
           <p className="text-label text-fg-muted">{concept}</p>
         </div>
-        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-fg text-balance">{interpolate(p.h1, { country: name })}</h1>
+        <h1 className="font-display text-4xl sm:text-5xl font-medium text-fg text-balance">{interpolate(p.h1, { country: name })}</h1>
         <p className="text-lead mt-4">{interpolate(p.subtitle, { country: name })}</p>
         <div className="mt-5"><ProvenanceBadge dataset={model.source} year={model.year} concept={concept} /></div>
       </header>

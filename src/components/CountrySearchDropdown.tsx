@@ -341,7 +341,7 @@ export default function CountrySearchDropdown({
           flex items-center gap-2 w-full rounded-xl border
           bg-surface-raised border-hairline
           transition-colors duration-200
-          ${isOpen ? "ring-2 ring-accent/40" : ""}
+           ${isOpen ? "ring-2 ring-accent/40" : ""}
         `}
       >
         {isOpen ? (
@@ -432,10 +432,7 @@ export default function CountrySearchDropdown({
                   return (
                   <li key={group.region} role="presentation">
                     <span
-                      className="
-                        block px-4 pt-3 pb-1 text-xs font-semibold uppercase
-                        tracking-wider text-fg-muted select-none
-                      "
+                      className="block px-4 pt-3 pb-1 text-xs font-semibold text-fg-muted select-none"
                       role="presentation"
                     >
                       {regionLabel}
@@ -456,7 +453,7 @@ export default function CountrySearchDropdown({
                             className={`
                               flex items-center gap-3 px-4 py-2 text-sm cursor-pointer
                               transition-colors duration-100
-                              ${isActive ? "bg-accent/15 text-accent-text" : ""}
+                               ${isActive ? "bg-accent/15 text-accent-text" : ""}
                               ${isSelected && !isActive ? "text-accent-text" : ""}
                               ${!isActive && !isSelected ? "text-fg/80 hover:bg-accent/10 hover:text-fg" : ""}
                             `}

@@ -6,6 +6,9 @@ import { localePath } from "@family/i18n/urls";
 import { SiteFooter, type FooterColumn, type FooterLink } from "@family/layout/SiteFooter";
 import { LOCALES } from "@family/i18n/locales";
 import { INSIGHT_LABELS } from "@family/insights/labels";
+import { GUIDE_LABELS } from "@family/guides/labels";
+import { DATA_PAGES } from "@family/i18n/data-pages";
+import { LocaleMenu } from "@family/layout/LocaleMenu";
 
 /** Build date stamped at module evaluation time (static export). */
 const BUILD_DATE = new Date();
@@ -21,37 +24,34 @@ const SOURCES: readonly FooterLink[] = [
 
 /** howpoorami's footer: the family SiteFooter fed with this site's links. */
 export default function Footer() {
-  const { locale, t } = useLanguage();
+  const { locale, t, setLocale } = useLanguage();
   const chrome = CHROME[locale];
   const p = (path: string) => localePath(locale, path);
 
+  // Plain links only (no keyword-chip blocks). Landing pages stay reachable via the sitemap and contextual links.
   const columns: readonly FooterColumn[] = [
-    {
-      title: chrome.explore,
-      links: [
-        { href: p("/"), label: t.nav.home },
-        { href: p("/compare-countries"), label: t.nav.compareCountries },
-        { href: p("/map"), label: t.nav.map },
-        { href: p("/report"), label: t.nav.report },
-        { href: p("/insights"), label: INSIGHT_LABELS[locale].insights },
-      ],
-    },
     {
       title: chrome.dataMethod,
       links: [
         { href: p("/methodology"), label: t.footer.methodology },
-        { href: p("/faq"), label: t.footer.faq },
+        { href: p("/data"), label: DATA_PAGES[locale].data.h1 },
+        { href: p("/compare-countries"), label: t.nav.compareCountries },
+        { href: p("/map"), label: t.nav.map },
+        { href: p("/guides"), label: GUIDE_LABELS[locale].guides },
+        { href: p("/insights"), label: INSIGHT_LABELS[locale].insights },
       ],
     },
     {
       title: chrome.about,
       links: [
         { href: p("/about"), label: t.footer.about },
+        { href: p("/faq"), label: t.footer.faq },
         { href: "https://github.com/yrunhaar/howpoorami", label: t.footer.github, external: true },
         { href: KOFI_URL, label: t.footer.support, external: true },
       ],
     },
   ];
+
 
   const formatted = new Intl.DateTimeFormat(LOCALES[locale].bcp47, {
     year: "numeric",
@@ -66,6 +66,7 @@ export default function Footer() {
       siblingPath={p("/")}
       columns={columns}
       sources={SOURCES}
+      language={<LocaleMenu locale={locale} label={chrome.language} onSelect={setLocale} up />}
       dataUpdated={
         <>
           {chrome.dataUpdated}{" "}

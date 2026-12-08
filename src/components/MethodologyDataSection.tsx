@@ -22,8 +22,8 @@ export default function MethodologyDataSection({ locale }: { readonly locale: Lo
                   <th scope="row" className="px-3 py-2 font-medium">{e.title}</th>
                   <td className="px-3 py-2">{e.publisher}</td>
                   <td className="px-3 py-2">{e.licence}</td>
-                  <td className="px-3 py-2 font-mono">{e.latestYear}</td>
-                  <td className="px-3 py-2 font-mono text-xs">{e.vintage}</td>
+                  <td className="px-3 py-2">{e.latestYear}</td>
+                  <td className="px-3 py-2 text-xs">{e.vintage}</td>
                 </tr>
               ))}
             </tbody>

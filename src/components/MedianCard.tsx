@@ -28,7 +28,7 @@ const focusInput = (selector: string): void => {
 export function MedianCard({ ui, countryName, medianValue, source, result, inputSelector = "[data-calculator] input" }: MedianCardProps) {
   const explain = fillTemplate(ui.medianExplain, { country: countryName });
   return (
-    <div className="rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8" aria-live="polite">
+    <div className="border-t border-hairline py-6 sm:py-8" aria-live="polite">
       {result ? (
         <BigNumber size="card" eyebrow={ui.you} value={result.value} sentence={result.sentence} source={source} actions={result.actions}>
           {result.extra}

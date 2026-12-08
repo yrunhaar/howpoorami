@@ -154,7 +154,7 @@ export default function WealthDistributionChart({
             onClick={() => { setZoom(opt.value); setExpandedLabels(new Set()); }}
             className={`
               px-3 py-1 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer
-              ${
+               ${
                 zoom === opt.value
                   ? "bg-accent/20 text-accent-text border border-accent/30"
                   : "bg-surface-raised text-fg/80 border border-hairline hover:text-fg"
@@ -188,7 +188,7 @@ export default function WealthDistributionChart({
                 transition={{ duration: 0.3, delay: i * 0.04 }}
                 className={`
                   rounded-xl border transition-all duration-200
-                  ${isUserSegment
+                   ${isUserSegment
                     ? "border-accent/50 bg-accent/5 ring-1 ring-accent/20"
                     : isExpanded
                       ? "border-hairline bg-surface-raised/80 shadow-lg"

@@ -78,7 +78,7 @@ export default function MapContent() {
   return (
     <main className="container-page bg-surface text-fg pt-10 sm:pt-16 pb-24 text-base sm:text-[1.0625rem]">
       <article className="max-w-5xl">
-        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-balance mb-3">
+        <h1 className="font-display text-4xl sm:text-5xl font-medium text-balance mb-3">
           {t.map.title}
         </h1>
         <p className="text-fg/80 text-lg leading-relaxed mb-8 max-w-2xl">
@@ -106,7 +106,7 @@ export default function MapContent() {
           })}
         </div>
 
-        <div className="rounded-2xl border border-hairline bg-surface-raised shadow-card p-4 sm:p-6">
+        <div className="border-t border-hairline shadow-card py-4 sm:py-6">
           <WorldMap
             dataByCountry={dataByCountry}
             scale={{

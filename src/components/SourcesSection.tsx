@@ -19,7 +19,7 @@ export default function SourcesSection() {
         {DATA_SOURCES.map((source) => (
           <div
             key={source.name}
-            className="bg-surface-raised border border-hairline rounded-xl p-5"
+            className="border-t border-hairline py-5"
           >
             <a
               href={source.url}

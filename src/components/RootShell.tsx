@@ -2,7 +2,6 @@ import "@/app/globals.css";
 import FxRefresh from "@/components/FxRefresh";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import SupportRail from "@/components/SupportRail";
 import { AfterMount } from "@family/ui/AfterMount";
 import { ThemeProvider } from "@family/ui/ThemeProvider";
 import { ThemeScript } from "@family/theme/ThemeScript";
@@ -55,7 +54,6 @@ export default function RootShell({
             {chrome(<Navigation />)}
             <FxRefresh />
             {children}
-            {chrome(<SupportRail />)}
             {chrome(<Footer />)}
           </LanguageProvider>
         </ThemeProvider>

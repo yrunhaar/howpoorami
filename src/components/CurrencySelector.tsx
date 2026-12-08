@@ -286,7 +286,7 @@ export default function CurrencySelector({ selected, onSelect }: CurrencySelecto
                       className={`
                         flex items-center gap-3 px-3 py-2 text-sm cursor-pointer
                         transition-colors duration-100
-                        ${isActive ? "bg-accent/15 text-accent-text" : ""}
+                         ${isActive ? "bg-accent/15 text-accent-text" : ""}
                         ${isSelected && !isActive
                           ? "bg-accent/15 text-accent-text"
                           : ""

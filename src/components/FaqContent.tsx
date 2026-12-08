@@ -40,7 +40,7 @@ export default function FaqContent({ content, locale }: FaqContentProps) {
 
       <main className="container-page bg-surface text-fg pt-10 sm:pt-16 pb-24 text-base sm:text-[1.0625rem]">
         <article className="max-w-3xl">
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold text-balance mb-4">
+          <h1 className="font-display text-4xl sm:text-5xl font-medium text-balance mb-4">
             {content.h1}
           </h1>
 
@@ -54,7 +54,7 @@ export default function FaqContent({ content, locale }: FaqContentProps) {
                 key={item.question}
                 className="group border border-fg/20 rounded-lg"
               >
-                <summary className="cursor-pointer select-none px-5 py-4 font-display text-lg font-semibold list-none flex items-center justify-between gap-4">
+                <summary className="cursor-pointer select-none px-5 py-4 font-display text-lg font-medium list-none flex items-center justify-between gap-4">
                   <span>{item.question}</span>
                   <span
                     className="shrink-0 text-fg/80 transition-transform duration-200 group-open:rotate-45"

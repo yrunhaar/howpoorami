@@ -195,7 +195,7 @@ function SmallInput({
 
 function SectionLegend({ children }: { readonly children: string }) {
   return (
-    <legend className="text-[11px] font-semibold text-fg/80 uppercase tracking-wider mb-2">
+    <legend className="text-[11px] font-semibold text-fg/80 mb-2">
       {children}
     </legend>
   );
@@ -215,7 +215,7 @@ function FactorImpactSummary({
 
   return (
     <div className="pt-3 border-t border-hairline space-y-2">
-      <p className="text-[11px] font-semibold text-fg/80 uppercase tracking-wider">
+      <p className="text-[11px] font-semibold text-fg/80">
         {t.refine.factorImpactTitle}
       </p>
       {upFactors.length > 0 && (

@@ -31,7 +31,7 @@ export default function DataProvenanceBanner() {
       </button>
 
       {expanded && (
-        <div className="mt-3 bg-surface-raised border border-hairline rounded-lg p-4 text-left text-xs text-fg/80 animate-fade-in">
+        <div className="mt-3 border-t border-hairline py-4 text-left text-xs text-fg/80 animate-fade-in">
           <p className="mb-3 leading-relaxed">{t.provenance.intro}</p>
 
           <table className="w-full text-[11px] mb-3">

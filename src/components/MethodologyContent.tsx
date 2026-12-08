@@ -39,7 +39,7 @@ export default function MethodologyContent({
   return (
     <main className="container-page bg-surface text-fg pt-10 sm:pt-16 pb-24 text-base sm:text-[1.0625rem]">
       <article className="max-w-3xl">
-        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-balance mb-8">
+        <h1 className="font-display text-4xl sm:text-5xl font-medium text-balance mb-8">
           {content.h1}
         </h1>
 
@@ -49,7 +49,7 @@ export default function MethodologyContent({
 
         {/* Wealth Distribution Data */}
         <section className="mb-10">
-          <h2 className="font-display text-2xl font-semibold mb-4">
+          <h2 className="font-display text-2xl font-medium mb-4">
             {content.wealthData.heading}
           </h2>
           <p className="text-fg/80 leading-relaxed mb-4">
@@ -70,7 +70,7 @@ export default function MethodologyContent({
 
         {/* Income-to-Wealth Estimation */}
         <section className="mb-10">
-          <h2 className="font-display text-2xl font-semibold mb-4">
+          <h2 className="font-display text-2xl font-medium mb-4">
             {content.incomeEstimation.heading}
           </h2>
           <p className="text-fg/80 leading-relaxed mb-4">
@@ -105,7 +105,7 @@ export default function MethodologyContent({
 
         {/* Percentile Calculation */}
         <section className="mb-10">
-          <h2 className="font-display text-2xl font-semibold mb-4">
+          <h2 className="font-display text-2xl font-medium mb-4">
             {content.percentileCalc.heading}
           </h2>
           <p className="text-fg/80 leading-relaxed">
@@ -121,7 +121,7 @@ export default function MethodologyContent({
 
         {/* Limitations */}
         <section className="mb-10">
-          <h2 className="font-display text-2xl font-semibold mb-4">
+          <h2 className="font-display text-2xl font-medium mb-4">
             {content.limitations.heading}
           </h2>
           <ul className="list-disc list-inside text-fg/80 leading-relaxed space-y-2 ml-2">
@@ -136,7 +136,7 @@ export default function MethodologyContent({
 
         {/* Data Freshness */}
         <section className="mb-10">
-          <h2 className="font-display text-2xl font-semibold mb-4">
+          <h2 className="font-display text-2xl font-medium mb-4">
             {content.dataFreshness.heading}
           </h2>
           <p className="text-fg/80 leading-relaxed mb-4">

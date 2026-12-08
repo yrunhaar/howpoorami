@@ -152,7 +152,7 @@ function Landing({ onStart }: { readonly onStart: () => void }) {
     <>
       {/* Header — matches the typographic scale of CompareClient/CrossCountryCompare. */}
       <div className="text-center mb-10">
-        <h1 className="font-display font-semibold text-balance text-4xl sm:text-5xl lg:text-6xl text-fg leading-tight">
+        <h1 className="font-display font-medium text-balance text-4xl sm:text-5xl lg:text-6xl text-fg leading-tight">
           {t.report.landingTitle}
         </h1>
         <span className="inline-block mt-6 text-xs font-semibold text-warning bg-warning/15 border border-warning/30 rounded-full px-3 py-1.5">
@@ -171,8 +171,8 @@ function Landing({ onStart }: { readonly onStart: () => void }) {
         </button>
       </div>
 
-      <section className="bg-surface-raised border border-hairline rounded-2xl p-6 sm:p-8 mb-8">
-        <h2 className="font-display text-2xl font-semibold mb-3 text-fg">
+      <section className="border-t border-hairline py-6 sm:py-8 mb-8">
+        <h2 className="font-display text-2xl font-medium mb-3 text-fg">
           {t.report.landingLeadHeading}
         </h2>
         <p className="text-fg/80 leading-relaxed">
@@ -199,7 +199,7 @@ function Landing({ onStart }: { readonly onStart: () => void }) {
       </div>
 
       <section className="bg-surface-sunken/50 border border-hairline rounded-2xl p-6 sm:p-8 mb-10">
-        <h2 className="font-display text-2xl font-semibold mb-3 text-fg">
+        <h2 className="font-display text-2xl font-medium mb-3 text-fg">
           {t.report.landingExampleTitle}
         </h2>
         <p className="text-fg/80 leading-relaxed">
@@ -228,7 +228,7 @@ function FeatureCard({ accent, title, body }: FeatureCardProps) {
   } as const;
   return (
     <div className={`border rounded-2xl p-5 ${accentClasses[accent]}`}>
-      <h3 className="font-display text-lg font-semibold mb-2">
+      <h3 className="font-display text-lg font-medium mb-2">
         {title}
       </h3>
       <p className="text-fg/80 text-sm leading-relaxed">{body}</p>
@@ -266,7 +266,7 @@ function Wizard(props: WizardProps) {
   return (
     <>
       <div className="text-center mb-10">
-        <h1 className="font-display font-semibold text-balance text-4xl sm:text-5xl lg:text-6xl text-fg leading-tight">
+        <h1 className="font-display font-medium text-balance text-4xl sm:text-5xl lg:text-6xl text-fg leading-tight">
           {t.report.wizardTitle}
         </h1>
         <p className="text-fg/80 text-lg sm:text-xl mt-4 max-w-2xl mx-auto">
@@ -511,7 +511,7 @@ function FieldGroup({
 }) {
   return (
     <fieldset className="mb-4">
-      <legend className="text-[11px] font-semibold text-fg/80 uppercase tracking-wider mb-2">
+      <legend className="text-[11px] font-semibold text-fg/80 mb-2">
         {label}
       </legend>
       <div className="space-y-2">{children}</div>

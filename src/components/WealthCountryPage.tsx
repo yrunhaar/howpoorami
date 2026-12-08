@@ -44,7 +44,7 @@ export default function WealthCountryPage({ code, slug }: { readonly code: AllCo
             <img src={`/family/flags/${code.toLowerCase()}.svg`} alt="" width={32} height={32} className="size-8 rounded-full" />
             <p className="text-label text-fg-muted">WID.world</p>
           </div>
-          <h1 className="font-display text-4xl font-semibold text-balance text-fg sm:text-5xl">{title}</h1>
+          <h1 className="font-display text-4xl font-medium text-balance text-fg sm:text-5xl">{title}</h1>
           <p className="text-lead mt-4">{t.home.heroSubtitle}</p>
           <ProvenanceBadge dataset="wid-wealth" />
         </header>

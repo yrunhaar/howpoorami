@@ -27,11 +27,12 @@ export default function Navigation() {
   const isActive = (defaultPath: string) =>
     defaultPath === "/" ? isHomePath(stripped) : stripped.startsWith(defaultPath);
 
+  // Four links (Broadsheet masthead); home is the wordmark.
   const items = [
-    { defaultPath: "/", label: t.nav.home },
     { defaultPath: "/compare-countries", label: t.nav.compareCountries },
     { defaultPath: "/map", label: t.nav.map },
     { defaultPath: "/report", label: t.nav.report },
+    { defaultPath: "/methodology", label: t.footer.methodology },
   ];
   const nav: readonly NavItem[] = items.map((item) => ({
     href: localePath(locale, item.defaultPath),

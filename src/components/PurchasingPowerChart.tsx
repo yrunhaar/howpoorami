@@ -124,7 +124,7 @@ export default function PurchasingPowerChart({
 
   if (!data || width < 10 || height < 10) {
     return (
-      <div className="rounded-xl border border-hairline bg-surface-raised p-8 text-center">
+      <div className="border-t border-hairline py-8 text-center">
         <p className="text-fg/80 text-lg">
           Economic trend data is not available for this country.
         </p>

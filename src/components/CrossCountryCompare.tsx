@@ -198,7 +198,7 @@ export default function CrossCountryCompare() {
               transition={{ duration: 0.8 }}
               className="mb-10 max-w-3xl"
             >
-              <h1 className="font-display text-4xl sm:text-5xl font-semibold text-balance text-fg leading-tight">
+              <h1 className="font-display text-4xl sm:text-5xl font-medium text-balance text-fg leading-tight">
                 {t.compareCountries.h1}
               </h1>
               <p className="text-fg/80 text-lg sm:text-xl mt-4 max-w-2xl mx-auto">
@@ -211,7 +211,7 @@ export default function CrossCountryCompare() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="bg-surface-raised border border-hairline rounded-2xl p-6 sm:p-8 mb-8"
+            className="border-t border-hairline py-6 sm:py-8 mb-8"
           >
             <label className="block text-fg/80 text-sm mb-2">
               {t.compareCountries.enterNetWealthLabel}
@@ -317,7 +317,7 @@ export default function CrossCountryCompare() {
                   transition={{ duration: 0.25 }}
                   className="overflow-hidden"
                 >
-                  <div className="bg-surface-raised border border-hairline rounded-xl p-4">
+                  <div className="border-t border-hairline py-4">
                     <input
                       type="text"
                       value={searchQuery}
@@ -370,7 +370,7 @@ export default function CrossCountryCompare() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: i * 0.05 }}
-                    className="bg-surface-raised border border-hairline rounded-xl p-4 sm:p-5"
+                    className="border-t border-hairline py-4 sm:py-5"
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1 min-w-0">

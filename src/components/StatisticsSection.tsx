@@ -34,7 +34,7 @@ const accentColors = {
 
 function StatCard({ label, children, sublabel, accent = "periwinkle" }: StatCardProps) {
   return (
-    <div className="bg-surface-raised border border-hairline rounded-2xl p-6 sm:p-8 text-center">
+    <div className="border-t border-hairline py-6 sm:py-8 text-center">
       <p className="text-fg/80 text-sm sm:text-base mb-3">{label}</p>
       <p className={`text-3xl sm:text-4xl lg:text-5xl font-bold ${accentColors[accent]}`}>
         {children}
@@ -204,7 +204,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div className="bg-surface-raised border border-hairline rounded-2xl p-6 sm:p-8">
+          <div className="border-t border-hairline py-6 sm:py-8">
             <h4 className="text-accent-text font-semibold text-lg mb-6">{t.stats.incomeDistributionTitle}</h4>
             <div className="space-y-4">
               <BarRow label={t.stats.barLabelTop1} value={country.incomeShares.top1} color="#CC6677" />
@@ -219,7 +219,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
             </p>
           </div>
 
-          <div className="bg-surface-raised border border-hairline rounded-2xl p-6 sm:p-8">
+          <div className="border-t border-hairline py-6 sm:py-8">
             <h4 className="text-warning font-semibold text-lg mb-6">{t.stats.wealthDistributionTitle}</h4>
             <div className="space-y-4">
               <BarRow label={t.stats.barLabelTop1} value={country.wealthShares.top1} color="#CC6677" />
@@ -318,7 +318,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
 
 function ThresholdCard({ label, amount, currency }: { readonly label: string; readonly amount: number; readonly currency: string }) {
   return (
-    <div className="bg-surface-raised border border-hairline rounded-xl p-4 text-center">
+    <div className="border-t border-hairline py-4 text-center">
       <p className="text-fg-muted text-xs mb-1">{label}</p>
       <p className="text-fg font-bold text-lg sm:text-xl tabular-nums">
         {formatCurrency(amount, currency, true)}
