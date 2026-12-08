@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "./Link";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { StateBlock } from "./StateBlock";
 import { getCountryBySlug } from "../i18n/countries";
 import type { LocaleCode } from "../i18n/locales";
@@ -84,14 +84,18 @@ export interface SmartNotFoundProps {
  * A known country with no published page gets an explanation, links to the sisters that do
  * publish it, and the methodology page. No redirect: removed countries stay 404.
  */
+const subscribeNone = () => () => {};
+const readPath = () => window.location.pathname;
+/** Server and hydration snapshot: the static shell is English, so no locale and no slug. */
+const serverPath = () => "/";
+
 export function SmartNotFound({ site, sisters }: SmartNotFoundProps) {
-  const [where, setWhere] = useState<{ locale: LocaleCode; slug: string }>({ locale: "en", slug: "" });
+  const path = useSyncExternalStore(subscribeNone, readPath, serverPath);
+  const { locale } = stripLocale(path);
+  const slug = slugFromPath(path);
   useEffect(() => {
-    const { locale } = stripLocale(window.location.pathname);
-    setWhere({ locale, slug: slugFromPath(window.location.pathname) });
     document.documentElement.lang = locale === "zh-cn" ? "zh-CN" : locale;
-  }, []);
-  const { locale, slug } = where;
+  }, [locale]);
   const ui = UI_COPY[locale];
   const country = slug ? getCountryBySlug(slug) : undefined;
   const name = country?.forms[locale].name ?? "";

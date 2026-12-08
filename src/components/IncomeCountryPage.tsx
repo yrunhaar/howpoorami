@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import ProvenanceBadge from "@/components/ProvenanceBadge";
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
 import { interpolate } from "@/lib/i18n/dictionary";
@@ -37,20 +37,25 @@ function Section({ n, title, children }: { readonly n: string; readonly title: s
   );
 }
 
+const subscribeNone = () => () => {};
+const serverIncomeParam = () => "";
+function readIncomeParam(): string {
+  const v = new URLSearchParams(window.location.search).get("income");
+  return v && Number(v) > 0 ? String(Number(v)) : "";
+}
+
 /** Income-only country page: WID pre-tax income percentiles, or PIP survey deciles. */
 export default function IncomeCountryPage({ code }: { readonly code: string }) {
   const t = useDictionary();
   const { locale } = useLanguage();
   const ui = UI_COPY[locale];
-  const [raw, setRaw] = useState("");
+  const [edited, setRaw] = useState<string | null>(null);
+  const initialRaw = useSyncExternalStore(subscribeNone, readIncomeParam, serverIncomeParam);
+  const raw = edited ?? initialRaw;
   const model = getIncomePage(code);
   const country = getCountryByIso2(code);
 
   // Shareable state: ?income=<bucketed amount>. Read once on mount, written on change.
-  useEffect(() => {
-    const v = new URLSearchParams(window.location.search).get("income");
-    if (v && Number(v) > 0) setRaw(String(Number(v)));
-  }, []);
   const amount = Number(raw.replace(/[ , ]/g, ""));
   useEffect(() => {
     const url = new URL(window.location.href);

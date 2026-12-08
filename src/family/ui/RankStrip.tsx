@@ -4,7 +4,7 @@ export interface RankStripProps {
   /** 0-100, where the reader (or the median) sits. */
   readonly you: RankMarker;
   readonly markers?: readonly RankMarker[];
-  readonly ref?: RankMarker;
+  readonly reference?: RankMarker;
   /** Optional density, one value per bin from the poorest to the richest. */
   readonly density?: readonly number[];
   readonly label: string;
@@ -13,7 +13,7 @@ export interface RankStripProps {
 const clamp = (p: number) => Math.min(100, Math.max(0, p));
 
 /** Percentile axis 0-100 with a "you" pin. Pure CSS, readable without JS, exposed as an image with a text label. */
-export function RankStrip({ you, markers = [], ref, density, label }: RankStripProps) {
+export function RankStrip({ you, markers = [], reference, density, label }: RankStripProps) {
   const max = density ? Math.max(...density, 1) : 1;
   return (
     <figure role="img" aria-label={`${label}: ${you.label}`} className="relative w-full pt-9 pb-8" data-rank-strip>
@@ -35,9 +35,9 @@ export function RankStrip({ you, markers = [], ref, density, label }: RankStripP
           {m.label}
         </span>
       ))}
-      {ref ? (
-        <span className="absolute top-0 -translate-x-1/2 text-label text-data-ref" style={{ left: `${clamp(ref.p)}%` }}>
-          {ref.label}
+      {reference ? (
+        <span className="absolute top-0 -translate-x-1/2 text-label text-data-ref" style={{ left: `${clamp(reference.p)}%` }}>
+          {reference.label}
         </span>
       ) : null}
       <span className="you-pin absolute top-0 bottom-6 flex w-0 -translate-x-1/2 flex-col items-center" style={{ left: `${clamp(you.p)}%` }}>

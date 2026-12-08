@@ -38,7 +38,7 @@ interface HomeClientProps {
 
 /** Home: editorial hero with the calculator as the hero object, then countries, topics and FAQ. */
 export default function HomeClient({ topics, otherWays }: HomeClientProps) {
-  const [selectedCountry, setSelectedCountry] = useState<AllCountryCode>("US");
+  const [pickedCountry, setSelectedCountry] = useState<AllCountryCode | null>(null);
   const [globalCurrency, setGlobalCurrency] = useState("USD");
   const geoCountry = useGeoCountry();
   const t = useDictionary();
@@ -47,9 +47,7 @@ export default function HomeClient({ topics, otherWays }: HomeClientProps) {
   const ui = UI_COPY[locale];
   const faq = getFaqContent(locale);
 
-  useEffect(() => {
-    if (geoCountry) setSelectedCountry(geoCountry);
-  }, [geoCountry]);
+  const selectedCountry: AllCountryCode = pickedCountry ?? geoCountry ?? "US";
 
   const isGlobal = selectedCountry === "GLOBAL";
   const rawCountry = ALL_COUNTRY_MAP[selectedCountry];

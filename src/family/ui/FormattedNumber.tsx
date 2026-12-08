@@ -57,21 +57,17 @@ function AnimatedFormattedNumber({
   readonly className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [displayValue, setDisplayValue] = useState(value);
+  // null = not animating (show the real value, so SSR and later value changes stay in sync);
+  // 0-1 = eased progress of the one-time count-up.
+  const [progress, setProgress] = useState<number | null>(null);
   const hasAnimated = useRef(false);
   const rafId = useRef<number | null>(null);
-
-  // Sync immediately when value changes after initial animation
-  useEffect(() => {
-    if (hasAnimated.current) {
-      setDisplayValue(value);
-    }
-  }, [value]);
+  const displayValue = progress === null ? value : progress * value;
 
   // Animate from 0 → value when element first scrolls into view
   useEffect(() => {
     const el = ref.current;
-    if (!el || hasAnimated.current) return;
+    if (!el) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -82,17 +78,16 @@ function AnimatedFormattedNumber({
         const startTime = performance.now();
 
         function tick(now: number) {
-          const progress = Math.min((now - startTime) / 2000, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setDisplayValue(eased * value);
-          if (progress < 1) {
+          const t = Math.min((now - startTime) / 2000, 1);
+          setProgress(1 - Math.pow(1 - t, 3));
+          if (t < 1) {
             rafId.current = requestAnimationFrame(tick);
           } else {
             rafId.current = null;
           }
         }
 
-        setDisplayValue(0);
+        setProgress(0);
         rafId.current = requestAnimationFrame(tick);
       },
       { threshold: 0.1 },
@@ -106,7 +101,7 @@ function AnimatedFormattedNumber({
         rafId.current = null;
       }
     };
-  }, [value]);
+  }, []);
 
   return (
     <span ref={ref}>

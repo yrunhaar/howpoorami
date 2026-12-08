@@ -17,18 +17,13 @@ export default function AnimatedCounter({
   suffix = "",
   decimals = 0,
 }: AnimatedCounterProps) {
-  // Initialize with `end` so SSR HTML shows the real value
-  const [count, setCount] = useState(end);
+  // null = not animating: show the real `end` (SSR HTML, and later `end` changes, stay in sync);
+  // 0-1 = eased progress of the one-time count-up.
+  const [progress, setProgress] = useState<number | null>(null);
+  const count = progress === null ? end : progress * end;
   const ref = useRef<HTMLSpanElement>(null);
   const rafId = useRef<number | null>(null);
   const hasAnimated = useRef(false);
-
-  // Sync if `end` changes (e.g. country switch) without animation
-  useEffect(() => {
-    if (hasAnimated.current) {
-      setCount(end);
-    }
-  }, [end]);
 
   // Animate from 0 → end when element scrolls into view
   useEffect(() => {
@@ -48,7 +43,7 @@ export default function AnimatedCounter({
           const elapsed = now - startTime;
           const progress = Math.min(elapsed / durationMs, 1);
           const eased = 1 - Math.pow(1 - progress, 3);
-          setCount(eased * end);
+          setProgress(eased);
 
           if (progress < 1) {
             rafId.current = requestAnimationFrame(tick);
@@ -58,7 +53,7 @@ export default function AnimatedCounter({
         }
 
         // Brief reset to 0 then animate up
-        setCount(0);
+        setProgress(0);
         rafId.current = requestAnimationFrame(tick);
       },
       { threshold: 0.1 },
@@ -73,7 +68,7 @@ export default function AnimatedCounter({
         rafId.current = null;
       }
     };
-  }, [end, duration]);
+  }, [duration]);
 
   return (
     <span ref={ref} className="tabular-nums">

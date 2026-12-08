@@ -153,10 +153,7 @@ export default function WealthHoardingChart({
   const t = useDictionary();
   const groupLabels = useMemo(() => buildGroupLabels(t), [t]);
 
-  const shares = useMemo(
-    () => getDetailedShares(country),
-    [country.code, country.wealthShares.bottom50, country.wealthShares.middle40, country.wealthShares.top10, country.wealthShares.top1],
-  );
+  const shares = getDetailedShares(country);
 
   const innerWidth = width - MARGIN.left - MARGIN.right;
   const innerHeight = height - MARGIN.top - MARGIN.bottom;
