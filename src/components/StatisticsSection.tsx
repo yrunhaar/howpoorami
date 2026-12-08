@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import AnimatedCounter from "./AnimatedCounter";
+import AnimatedCounter from "@family/ui/AnimatedCounter";
 import { type CountryData, GLOBAL_STATS, getWealthThresholds } from "@/data/wealth-data";
 import { formatCurrency } from "@/lib/format";
 import { fromUSD } from "@/lib/currency";

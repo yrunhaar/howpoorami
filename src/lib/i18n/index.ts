@@ -15,7 +15,7 @@ import {
   DEFAULT_LOCALE,
   isLocaleCode,
   type LocaleCode,
-} from "./locales";
+} from "@family/i18n/locales";
 import { en } from "./translations/en";
 import { es } from "./translations/es";
 import { de } from "./translations/de";
@@ -55,5 +55,5 @@ export {
   NON_DEFAULT_LOCALES,
   getLocale,
   isLocaleCode,
-} from "./locales";
-export type { LocaleCode, LocaleInfo } from "./locales";
+} from "@family/i18n/locales";
+export type { LocaleCode, LocaleInfo } from "@family/i18n/locales";

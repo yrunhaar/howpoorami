@@ -46,8 +46,8 @@ import { toUSD, fromUSD } from "@/lib/currency";
 import { formatCurrency } from "@/lib/format";
 import { getDictionary } from "@/lib/i18n";
 import { interpolate } from "@/lib/i18n/dictionary";
-import { localizedCountryName } from "@/lib/i18n/country-names";
-import type { LocaleCode } from "@/lib/i18n/locales";
+import { localizedCountryName } from "@family/i18n/countries";
+import type { LocaleCode } from "@family/i18n/locales";
 import type { ReportInputs } from "./types";
 
 const KOFI_URL = "https://ko-fi.com/yrunhaar";

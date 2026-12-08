@@ -33,7 +33,7 @@ import {
 } from "@/hooks/useShareableState";
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
 import { interpolate } from "@/lib/i18n/dictionary";
-import { localePath } from "@/lib/i18n/urls";
+import { localePath } from "@family/i18n/urls";
 import IncomeRefinementPanel from "./IncomeRefinementPanel";
 
 interface WealthInputProps {

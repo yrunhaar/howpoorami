@@ -9,13 +9,13 @@ import type {
   GeometryCollection,
   GeometryObject,
 } from "topojson-specification";
-import topology from "@/lib/world-map/topology.json";
-import { numericToAlpha2 } from "@/lib/world-map/iso-numeric";
+import topology from "../world-map/topology.json";
+import { numericToAlpha2 } from "../world-map/iso-numeric";
 import {
   buildLegendBins,
   valueToColor,
   type ScaleConfig,
-} from "@/lib/world-map/color-scale";
+} from "../world-map/color-scale";
 
 const WIDTH = 1000;
 const HEIGHT = 520;

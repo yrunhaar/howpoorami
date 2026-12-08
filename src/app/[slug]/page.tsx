@@ -7,7 +7,7 @@ import {
   NON_DEFAULT_LOCALES,
   type LocaleCode,
 } from "@/lib/i18n";
-import { buildHreflangAlternates, localePath } from "@/lib/i18n/urls";
+import { buildHreflangAlternates, localePath } from "@family/i18n/urls";
 import { getAllCountrySeo, resolveCountryCode, SITE_URL } from "@/lib/seo";
 import HomeClient from "@/components/HomeClient";
 

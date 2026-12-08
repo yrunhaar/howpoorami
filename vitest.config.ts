@@ -15,6 +15,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      "@family": path.resolve(__dirname, "./src/family"),
     },
   },
 });

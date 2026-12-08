@@ -6,7 +6,7 @@
  * key to your locale code, translate every string in place.
  */
 
-import type { LocaleCode } from "../locales";
+import type { LocaleCode } from "@family/i18n/locales";
 
 export interface AboutContent {
   readonly h1: string;

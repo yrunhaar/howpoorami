@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllCountrySeo, resolveCountryCode, SITE_URL } from "@/lib/seo";
-import { buildHreflangAlternates } from "@/lib/i18n/urls";
+import { buildHreflangAlternates } from "@family/i18n/urls";
 import { RICHEST_BY_COUNTRY } from "@/data/billionaires";
 import CompareClient from "@/components/CompareClient";
 

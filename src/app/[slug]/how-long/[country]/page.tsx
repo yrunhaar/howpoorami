@@ -8,9 +8,9 @@ import {
   isLocaleCode,
   type LocaleCode,
 } from "@/lib/i18n";
-import { buildHreflangAlternates, localePath } from "@/lib/i18n/urls";
+import { buildHreflangAlternates, localePath } from "@family/i18n/urls";
 import { interpolate } from "@/lib/i18n/dictionary";
-import { localizedCountryName } from "@/lib/i18n/country-names";
+import { localizedCountryName } from "@family/i18n/countries";
 import { getAllCountrySeo, resolveCountryCode, SITE_URL } from "@/lib/seo";
 import { RICHEST_BY_COUNTRY } from "@/data/billionaires";
 import CompareClient from "@/components/CompareClient";

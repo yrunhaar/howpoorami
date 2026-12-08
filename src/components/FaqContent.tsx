@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { FaqContent as FaqContentData, FaqItem } from "@/lib/i18n/content/faq";
-import type { LocaleCode } from "@/lib/i18n/locales";
-import { localePath } from "@/lib/i18n/urls";
+import type { LocaleCode } from "@family/i18n/locales";
+import { localePath } from "@family/i18n/urls";
 
 interface FaqContentProps {
   readonly content: FaqContentData;

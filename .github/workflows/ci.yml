@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Family sync check
+        run: node scripts/family-sync.mjs check --remote
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm exec tsc --noEmit
+      - name: Unit tests
+        run: pnpm test
+      - name: Data verify
+        # Added by WP P3 (scripts/data/verify.ts); no-op until that script exists.
+        run: |
+          if [ -f scripts/data/verify.ts ]; then pnpm exec tsx scripts/data/verify.ts; else echo "scripts/data/verify.ts not present yet"; fi

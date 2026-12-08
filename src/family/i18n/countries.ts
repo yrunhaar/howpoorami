@@ -7,6 +7,7 @@
  */
 
 import type { LocaleCode } from "./locales";
+import { COUNTRY_META, type CountryMeta } from "./country-meta";
 
 export type CountryNamesByLocale = Readonly<
   Partial<Record<LocaleCode, string>>
@@ -336,4 +337,72 @@ export function localizedCountryName(
   fallback: string,
 ): string {
   return COUNTRY_NAMES[code]?.[locale] ?? fallback;
+}
+
+// ---------------------------------------------------------------------------
+// Country registry: iso codes, URL slug and grammar forms in every locale.
+// ---------------------------------------------------------------------------
+
+export interface CountryForm {
+  /** Nominative name, e.g. "Germany". */
+  readonly name: string;
+  /** Locative phrase, e.g. "in Germany", "en Alemania". */
+  readonly in: string;
+  /** Possessive phrase, e.g. "of Germany", "de Alemania". */
+  readonly of: string;
+}
+
+export interface Country {
+  readonly iso2: string;
+  readonly iso3: string;
+  /** English kebab-case name; the URL segment for the country. */
+  readonly slug: string;
+  readonly forms: Readonly<Record<LocaleCode, CountryForm>>;
+}
+
+function buildForms(iso2: string, meta: CountryMeta): Country["forms"] {
+  const names = COUNTRY_NAMES[iso2] ?? {};
+  const name = (l: LocaleCode): string => names[l] ?? names.en ?? iso2;
+  const latin = (l: "en" | "es" | "de" | "fr" | "pt" | "it"): CountryForm => ({
+    name: name(l),
+    ...meta.phrases[l],
+  });
+  return {
+    en: latin("en"),
+    es: latin("es"),
+    de: latin("de"),
+    fr: latin("fr"),
+    pt: latin("pt"),
+    it: latin("it"),
+    ja: { name: name("ja"), in: `${name("ja")}で`, of: `${name("ja")}の` },
+    "zh-cn": {
+      name: name("zh-cn"),
+      in: `在${name("zh-cn")}`,
+      of: `${name("zh-cn")}的`,
+    },
+  };
+}
+
+export const COUNTRIES: readonly Country[] = Object.entries(COUNTRY_META).map(
+  ([iso2, meta]) => ({
+    iso2,
+    iso3: meta.iso3,
+    slug: meta.slug,
+    forms: buildForms(iso2, meta),
+  }),
+);
+
+const BY_ISO2: ReadonlyMap<string, Country> = new Map(
+  COUNTRIES.map((c) => [c.iso2, c]),
+);
+const BY_SLUG: ReadonlyMap<string, Country> = new Map(
+  COUNTRIES.map((c) => [c.slug, c]),
+);
+
+export function getCountryByIso2(iso2: string): Country | undefined {
+  return BY_ISO2.get(iso2.toUpperCase());
+}
+
+export function getCountryBySlug(slug: string): Country | undefined {
+  return BY_SLUG.get(slug);
 }

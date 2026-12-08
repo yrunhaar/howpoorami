@@ -1,8 +1,8 @@
 import Link from "next/link";
 import TaxSourcesTable from "@/components/TaxSourcesTable";
 import type { MethodologyContent as MethodologyContentData } from "@/lib/i18n/content/methodology";
-import type { LocaleCode } from "@/lib/i18n/locales";
-import { localePath } from "@/lib/i18n/urls";
+import type { LocaleCode } from "@family/i18n/locales";
+import { localePath } from "@family/i18n/urls";
 
 interface MethodologyContentProps {
   readonly content: MethodologyContentData;

@@ -7,7 +7,7 @@
  * `useLanguage()` from `@/components/LanguageProvider`.
  */
 
-import type { LocaleCode } from "../../locales";
+import type { LocaleCode } from "@family/i18n/locales";
 import type { ComedicLines, PercentileTier, YearsTier } from "./types";
 import { en } from "./en";
 import { es } from "./es";

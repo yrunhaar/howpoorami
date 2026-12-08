@@ -7,7 +7,7 @@ import { scaleLinear } from "@visx/scale";
 import { AxisBottom, AxisLeft } from "@visx/axis";
 import { curveMonotoneX } from "@visx/curve";
 import { localPoint } from "@visx/event";
-import ChartTooltip from "@/components/ChartTooltip";
+import ChartTooltip from "@family/ui/ChartTooltip";
 import { useDictionary } from "@/components/LanguageProvider";
 import {
   PURCHASING_POWER,

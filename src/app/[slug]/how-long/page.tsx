@@ -8,7 +8,7 @@ import {
   isLocaleCode,
   type LocaleCode,
 } from "@/lib/i18n";
-import { buildHreflangAlternates, localePath } from "@/lib/i18n/urls";
+import { buildHreflangAlternates, localePath } from "@family/i18n/urls";
 import { SITE_URL } from "@/lib/seo";
 import CompareClient from "@/components/CompareClient";
 

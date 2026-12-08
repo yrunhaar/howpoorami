@@ -5,7 +5,7 @@
  * strings); we sum it into a single net-worth figure that drives the PDF.
  */
 
-import type { LocaleCode } from "@/lib/i18n/locales";
+import type { LocaleCode } from "@family/i18n/locales";
 import type { AllCountryCode } from "@/data/countries-extended";
 
 export interface EstimateFields {

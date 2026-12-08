@@ -6,7 +6,7 @@
  * full Q&A graph in every language.
  */
 
-import type { LocaleCode } from "../locales";
+import type { LocaleCode } from "@family/i18n/locales";
 
 export interface FaqItem {
   readonly question: string;

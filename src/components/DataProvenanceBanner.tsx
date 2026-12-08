@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
-import { localePath } from "@/lib/i18n/urls";
+import { localePath } from "@family/i18n/urls";
 
 /**
  * A compact, always-visible disclaimer that all figures are estimates,

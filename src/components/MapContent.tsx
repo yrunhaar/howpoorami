@@ -6,8 +6,8 @@ import {
   ALL_COUNTRY_MAP,
   type AllCountryCode,
 } from "@/data/countries-extended";
-import { localePath } from "@/lib/i18n/urls";
-import WorldMap from "./WorldMap";
+import { localePath } from "@family/i18n/urls";
+import WorldMap from "@family/ui/WorldMap";
 
 type Metric = "top1" | "medianWealth" | "meanWealth";
 

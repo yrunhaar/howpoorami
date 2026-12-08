@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
-import { localizedCountryName } from "@/lib/i18n/country-names";
+import { localizedCountryName } from "@family/i18n/countries";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 // ---------------------------------------------------------------------------
 // Types

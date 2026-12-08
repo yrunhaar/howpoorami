@@ -8,7 +8,7 @@ import {
 } from "@/data/countries-extended";
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
 import { interpolate } from "@/lib/i18n/dictionary";
-import { localizedCountryName } from "@/lib/i18n/country-names";
+import { localizedCountryName } from "@family/i18n/countries";
 import { formatCurrency, getCurrencySymbol } from "@/lib/format";
 import { useGeoCountry } from "@/hooks/useGeoCountry";
 import CountrySelector from "@/components/CountrySelector";

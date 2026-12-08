@@ -16,8 +16,8 @@ import { formatCurrency, getCurrencySymbol } from "@/lib/format";
 import { getPPPFactor } from "@/lib/ppp";
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
 import { interpolate, type Dictionary } from "@/lib/i18n/dictionary";
-import { localizedCountryName } from "@/lib/i18n/country-names";
-import { localePath } from "@/lib/i18n/urls";
+import { localizedCountryName } from "@family/i18n/countries";
+import { localePath } from "@family/i18n/urls";
 
 // ─── Constants ──────────────────────────────────────────────────────────────
 

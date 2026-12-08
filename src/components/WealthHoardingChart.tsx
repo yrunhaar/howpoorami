@@ -8,7 +8,7 @@ import { getDetailedShares, type DetailedWealthShares } from "@/data/billionaire
 import { formatNumber } from "@/lib/format";
 import { useDictionary } from "@/components/LanguageProvider";
 import { interpolate, type Dictionary } from "@/lib/i18n/dictionary";
-import ChartTooltip from "./ChartTooltip";
+import ChartTooltip from "@family/ui/ChartTooltip";
 
 interface WealthHoardingChartProps {
   readonly country: CountryData;

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import AnimatedCounter from "../AnimatedCounter";
+import AnimatedCounter from "@family/ui/AnimatedCounter";
 
 // ── Mocks ──────────────────────────────────────────────────────────
 

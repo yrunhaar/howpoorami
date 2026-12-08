@@ -6,7 +6,7 @@
  * `bold + description` pattern are common; `BulletedItem` covers that shape.
  */
 
-import type { LocaleCode } from "../locales";
+import type { LocaleCode } from "@family/i18n/locales";
 
 export interface BulletedItem {
   readonly bold: string;

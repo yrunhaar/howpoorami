@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { buildHreflangAlternates } from "@/lib/i18n/urls";
+import { buildHreflangAlternates } from "@family/i18n/urls";
 import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {

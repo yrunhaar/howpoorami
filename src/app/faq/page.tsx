@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/lib/i18n";
-import { buildHreflangAlternates } from "@/lib/i18n/urls";
+import { buildHreflangAlternates } from "@family/i18n/urls";
 import { getFaqContent } from "@/lib/i18n/content/faq";
 import { SITE_URL } from "@/lib/seo";
 import FaqContent from "@/components/FaqContent";

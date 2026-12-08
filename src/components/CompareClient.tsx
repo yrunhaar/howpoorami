@@ -11,12 +11,12 @@ import { formatCurrency, formatNumber } from "@/lib/format";
 import { toUSD, fromUSD } from "@/lib/currency";
 import CountrySelector from "@/components/CountrySelector";
 import CurrencySelector from "@/components/CurrencySelector";
-import FormattedNumber from "@/components/FormattedNumber";
+import FormattedNumber from "@family/ui/FormattedNumber";
 import TimeComparisons from "@/components/TimeComparisons";
 import { useGeoCountry } from "@/hooks/useGeoCountry";
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
 import { interpolate } from "@/lib/i18n/dictionary";
-import { localizedCountryName } from "@/lib/i18n/country-names";
+import { localizedCountryName } from "@family/i18n/countries";
 
 const ANNUAL_RETURN_RATE = 0.08; // 8% assumed annual return on wealth
 

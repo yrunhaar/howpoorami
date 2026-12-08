@@ -12,13 +12,13 @@ import CurrencySelector from "@/components/CurrencySelector";
 import DataProvenanceBanner from "@/components/DataProvenanceBanner";
 import WealthInput from "@/components/WealthInput";
 import SourcesSection from "@/components/SourcesSection";
-import ResponsiveChart from "@/components/ResponsiveChart";
-import ErrorBoundary from "@/components/ErrorBoundary";
+import ResponsiveChart from "@family/ui/ResponsiveChart";
+import ErrorBoundary from "@family/ui/ErrorBoundary";
 import { useGeoCountry } from "@/hooks/useGeoCountry";
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
 import { interpolate } from "@/lib/i18n/dictionary";
-import { localizedCountryName } from "@/lib/i18n/country-names";
-import { localePath } from "@/lib/i18n/urls";
+import { localizedCountryName } from "@family/i18n/countries";
+import { localePath } from "@family/i18n/urls";
 
 import WealthDistributionChart from "@/components/WealthDistributionChart";
 import WealthShareBars from "@/components/WealthShareBars";

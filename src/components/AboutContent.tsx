@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { interpolate } from "@/lib/i18n/dictionary";
 import type { AboutContent as AboutContentData } from "@/lib/i18n/content/about";
-import type { LocaleCode } from "@/lib/i18n/locales";
-import { localePath } from "@/lib/i18n/urls";
+import type { LocaleCode } from "@family/i18n/locales";
+import { localePath } from "@family/i18n/urls";
 
 interface AboutContentProps {
   readonly content: AboutContentData;
