@@ -40,7 +40,7 @@ function DigitGroups({
       {groups.map((group) => (
         <span key={group.index} className="inline-flex items-baseline">
           {group.index > 0 && (
-            <span className="text-text-muted mx-0.5">,</span>
+            <span className="text-fg-muted mx-0.5">,</span>
           )}
           <span>{group.digits}</span>
         </span>

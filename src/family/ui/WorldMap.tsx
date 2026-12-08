@@ -181,7 +181,7 @@ export default function WorldMap({
                 key={`${p.code ?? "unknown"}-${i}`}
                 d={p.d}
                 fill={fill}
-                stroke={isHighlight ? "var(--text-primary)" : "var(--bg-primary)"}
+                stroke={isHighlight ? "var(--fg)" : "var(--surface)"}
                 strokeWidth={isHighlight ? 1.4 : 0.4}
                 tabIndex={interactive ? 0 : -1}
                 style={{
@@ -205,15 +205,15 @@ export default function WorldMap({
 
         {tooltip && (
           <div
-            className="pointer-events-none absolute z-10 rounded-lg border border-border-subtle bg-bg-card px-3 py-1.5 text-xs shadow-lg"
+            className="pointer-events-none absolute z-10 rounded-lg border border-hairline bg-surface-raised px-3 py-1.5 text-xs shadow-lg"
             style={{
               left: tooltip.x + 12,
               top: tooltip.y + 12,
               transform: "translate(0, 0)",
             }}
           >
-            <div className="font-semibold text-text-primary">{tooltip.name}</div>
-            <div className="text-text-muted tabular-nums mt-0.5">
+            <div className="font-semibold text-fg">{tooltip.name}</div>
+            <div className="text-fg-muted tabular-nums mt-0.5">
               {tooltip.value != null
                 ? `${formatter(tooltip.value)} ${unit}`
                 : noDataLabel}
@@ -223,24 +223,24 @@ export default function WorldMap({
       </div>
 
       {/* Legend */}
-      <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-text-muted">
-        <span className="text-text-secondary font-medium">{belowLabel ?? "Lower"}</span>
+      <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-fg-muted">
+        <span className="text-fg/80 font-medium">{belowLabel ?? "Lower"}</span>
         <div className="flex items-center">
           {legendBins.map((bin, i) => (
             <div
               key={i}
-              className="h-3 w-10 first:rounded-l-md last:rounded-r-md border-y border-border-subtle/60"
+              className="h-3 w-10 first:rounded-l-md last:rounded-r-md border-y border-hairline/60"
               style={{ background: bin.color }}
               title={`${formatter(bin.from)} – ${formatter(bin.to)} ${unit}`}
             />
           ))}
         </div>
-        <span className="text-text-secondary font-medium">{aboveLabel ?? "Higher"}</span>
+        <span className="text-fg/80 font-medium">{aboveLabel ?? "Higher"}</span>
         <span className="ml-auto inline-flex items-center gap-1.5">
           <span
             aria-hidden="true"
-            className="inline-block w-3 h-3 rounded-sm border border-border-subtle"
-            style={{ background: "var(--bg-secondary)" }}
+            className="inline-block w-3 h-3 rounded-sm border border-hairline"
+            style={{ background: "var(--surface-sunken)" }}
           />
           {noDataLabel}
         </span>
@@ -261,8 +261,8 @@ export default function WorldMap({
                 }
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors ${
                   isHighlight
-                    ? "border-text-primary text-text-primary"
-                    : "border-border-subtle text-text-secondary hover:text-text-primary"
+                    ? "border-fg text-fg"
+                    : "border-hairline text-fg/80 hover:text-fg"
                 }`}
                 style={{ background: valueToColor(value, scale) }}
               >

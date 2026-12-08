@@ -298,20 +298,20 @@ export default function WealthHoardingChart({
           containerHeight={height}
         >
           <div className="text-xs space-y-1">
-            <p className="font-semibold text-text-primary flex items-center gap-1.5">
+            <p className="font-semibold text-fg flex items-center gap-1.5">
               <span
                 className="inline-block w-2 h-2 rounded-sm shrink-0"
                 style={{ backgroundColor: hoveredRect.color }}
               />
               {hoveredRect.label}
             </p>
-            <p className="text-text-secondary tabular-nums">
-              {t.charts.wealthShare}: <span className="font-medium text-text-primary">{hoveredRect.wealthShare.toFixed(1)}%</span>
+            <p className="text-fg/80 tabular-nums">
+              {t.charts.wealthShare}: <span className="font-medium text-fg">{hoveredRect.wealthShare.toFixed(1)}%</span>
             </p>
-            <p className="text-text-secondary">
+            <p className="text-fg/80">
               {formatPeopleCount(hoveredRect.peopleCount, t)}
             </p>
-            <p className="text-text-muted text-[10px]">
+            <p className="text-fg-muted text-[10px]">
               {(hoveredRect.populationFraction * 100).toFixed(
                 hoveredRect.populationFraction < 0.001 ? 2 : hoveredRect.populationFraction < 0.01 ? 1 : 0
               )}% of the population
@@ -329,10 +329,10 @@ export default function WealthHoardingChart({
               style={{ backgroundColor: rect.color }}
             />
             <div className="min-w-0 truncate">
-              <span className="text-text-primary text-xs sm:text-sm font-medium">
+              <span className="text-fg text-xs sm:text-sm font-medium">
                 {rect.label}
               </span>
-              <span className="text-text-secondary text-xs sm:text-sm ml-1 tabular-nums">
+              <span className="text-fg/80 text-xs sm:text-sm ml-1 tabular-nums">
                 {rect.wealthShare.toFixed(1)}%
               </span>
             </div>
@@ -342,7 +342,7 @@ export default function WealthHoardingChart({
 
       {/* Callout text */}
       <motion.p
-        className="text-center text-text-secondary text-sm mt-4 max-w-lg mx-auto leading-relaxed"
+        className="text-center text-fg/80 text-sm mt-4 max-w-lg mx-auto leading-relaxed"
         key={country.code}
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}

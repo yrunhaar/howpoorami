@@ -79,12 +79,12 @@ export default function MapContent() {
   };
 
   return (
-    <main className="bg-bg-primary text-text-primary min-h-screen pt-20 pb-16 px-4">
+    <main className="bg-surface text-fg pt-10 sm:pt-16 pb-24 px-4">
       <article className="max-w-5xl mx-auto">
-        <h1 className="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl font-bold mb-3 text-center">
+        <h1 className="font-[family-name:var(--family-display)] text-3xl sm:text-4xl font-bold mb-3 text-center">
           {t.map.title}
         </h1>
-        <p className="text-text-secondary text-lg leading-relaxed text-center mb-8 max-w-2xl mx-auto">
+        <p className="text-fg/80 text-lg leading-relaxed text-center mb-8 max-w-2xl mx-auto">
           {t.map.subtitle}
         </p>
 
@@ -99,8 +99,8 @@ export default function MapContent() {
                 aria-pressed={active}
                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
                   active
-                    ? "bg-accent-periwinkle text-white"
-                    : "border border-border-subtle text-text-secondary hover:text-text-primary"
+                    ? "bg-accent text-white"
+                    : "border border-hairline text-fg/80 hover:text-fg"
                 }`}
               >
                 {metricLabels[m]}
@@ -109,14 +109,14 @@ export default function MapContent() {
           })}
         </div>
 
-        <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-4 sm:p-6">
+        <div className="rounded-2xl border border-hairline bg-surface-raised shadow-card p-4 sm:p-6">
           <WorldMap
             dataByCountry={dataByCountry}
             scale={{
               min: cfg.scaleMin,
               max: cfg.scaleMax,
               stops: cfg.stops,
-              noData: "var(--bg-secondary)",
+              noData: "var(--surface-sunken)",
             }}
             unit={cfg.unit}
             formatValue={cfg.format}
@@ -128,7 +128,7 @@ export default function MapContent() {
           <ProvenanceBadge dataset="wid-wealth" />
         </div>
 
-        <p className="text-xs text-text-muted mt-4 text-center">{t.map.source}</p>
+        <p className="text-xs text-fg-muted mt-4 text-center">{t.map.source}</p>
       </article>
     </main>
   );

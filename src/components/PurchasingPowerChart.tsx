@@ -121,11 +121,11 @@ export default function PurchasingPowerChart({
 
   if (!data || width < 10 || height < 10) {
     return (
-      <div className="rounded-xl border border-border-subtle bg-bg-card p-8 text-center">
-        <p className="text-text-secondary text-lg">
+      <div className="rounded-xl border border-hairline bg-surface-raised p-8 text-center">
+        <p className="text-fg/80 text-lg">
           Economic trend data is not available for this country.
         </p>
-        <p className="text-text-muted mt-2 text-sm">
+        <p className="text-fg-muted mt-2 text-sm">
           Data is currently available for the US, UK, France, Germany, and the
           Netherlands.
         </p>
@@ -143,12 +143,12 @@ export default function PurchasingPowerChart({
               className="h-0.5 w-5 rounded"
               style={{ backgroundColor: line.color }}
             />
-            <span className="text-text-secondary text-xs">{line.label}</span>
+            <span className="text-fg/80 text-xs">{line.label}</span>
           </div>
         ))}
         <div className="flex items-center gap-2">
-          <div className="h-0.5 w-5 border-t border-dashed border-text-muted" />
-          <span className="text-text-secondary text-xs">Year 2000 baseline</span>
+          <div className="h-0.5 w-5 border-t border-dashed border-fg-muted" />
+          <span className="text-fg/80 text-xs">Year 2000 baseline</span>
         </div>
       </div>
 
@@ -278,7 +278,7 @@ export default function PurchasingPowerChart({
           containerWidth={width}
           containerHeight={height}
         >
-          <p className="text-text-primary text-sm font-semibold mb-1.5">
+          <p className="text-fg text-sm font-semibold mb-1.5">
             {tooltip.data.year}
           </p>
           {LINES.map((line) => {
@@ -294,15 +294,15 @@ export default function PurchasingPowerChart({
                     className="inline-block h-2 w-2 rounded-full"
                     style={{ backgroundColor: line.color }}
                   />
-                  <span className="text-text-secondary">{line.label}</span>
+                  <span className="text-fg/80">{line.label}</span>
                 </span>
-                <span className="text-text-primary font-medium tabular-nums">
+                <span className="text-fg font-medium tabular-nums">
                   {value.toFixed(1)}
                 </span>
               </div>
             );
           })}
-          <p className="text-text-muted text-[10px] mt-1.5 border-t border-border-subtle pt-1">
+          <p className="text-fg-muted text-[10px] mt-1.5 border-t border-hairline pt-1">
             100 = year 2000 level
           </p>
         </ChartTooltip>
@@ -310,13 +310,13 @@ export default function PurchasingPowerChart({
 
       {/* Sources */}
       <div className="mt-4 space-y-0.5 text-center">
-        <p className="text-text-muted text-[10px]">
+        <p className="text-fg-muted text-[10px]">
           Wages:{" "}
           <a
             href={ECONOMIC_SOURCES.wages.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-accent-periwinkle hover:underline"
+            className="text-accent-text hover:underline"
           >
             {ECONOMIC_SOURCES.wages.name}
           </a>
@@ -325,7 +325,7 @@ export default function PurchasingPowerChart({
             href={ECONOMIC_SOURCES.cpi.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-accent-periwinkle hover:underline"
+            className="text-accent-text hover:underline"
           >
             {ECONOMIC_SOURCES.cpi.name}
           </a>
@@ -334,7 +334,7 @@ export default function PurchasingPowerChart({
             href={ECONOMIC_SOURCES.housePrices.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-accent-periwinkle hover:underline"
+            className="text-accent-text hover:underline"
           >
             {ECONOMIC_SOURCES.housePrices.name}
           </a>

@@ -16,6 +16,8 @@ import { buildRobots } from "@family/seo/robots";
 import { buildLlmsFull, buildLlmsTxt } from "@family/seo/llms";
 import { buildStatus } from "@family/seo/catalog";
 import { renderOgPng } from "@family/og/render";
+import { getDictionary } from "@/lib/i18n";
+import { fmtCurrency, fmtPercent } from "@family/lib/format";
 import type { ManifestEntry } from "@family/seo/manifest";
 
 const root = process.cwd();
@@ -63,23 +65,43 @@ const items = CHANGELOG.flatMap((mo) => mo.entries).map((e) => {
 }).join("");
 write("changelog/feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(DATA_PAGES.en.changelog.h1)}</title><link>${SITE_URL}/changelog</link><description>${esc(DATA_PAGES.en.changelog.description)}</description>${items}</channel></rss>\n`);
 
-// OG images: English only (the card font has no CJK glyphs); every locale points at /og/en/.
+// OG images: one per locale (/og/{locale}/{key}.png). ja and zh-cn use the CJK subset faces in src/family/og/fonts.
+const ACCENT = "#A13C4A";
 async function renderOg(): Promise<number> {
   let n = 0;
   for (const e of entries.filter((x) => x.og === "own")) {
-    let title = e.title.replace(/\s*\|.*$/, "").replace(/\.\s*How Poor Am I\?$/i, "");
-    let subtitle = e.description;
-    if (e.kind === "country") {
-      const c = getCountryBySlug(e.key);
-      const model = c ? getIncomePage(c.iso2) : undefined;
-      title = c?.forms.en.name ?? title;
-      subtitle = model
-        ? [model.medianUsd !== null ? `Median income $${Math.round(model.medianUsd).toLocaleString("en")} per adult` : null, model.shares ? `top 10% hold ${model.shares.top10}%` : null, `${model.year}`].filter(Boolean).join(" · ")
-        : subtitle;
+    for (const locale of e.locales) {
+      const dict = getDictionary(locale);
+      const brand = dict.meta.siteName;
+      let title = e.title.replace(/\s*\|.*$/, "").replace(/\.\s*How Poor Am I\?$/i, "");
+      let sentence = e.description;
+      let number: string | undefined;
+      let strip: number | undefined;
+      let source = `WID.world \u00b7 ${site.domain}`;
+      if (e.key === "home") {
+        title = dict.meta.homeOgTitle;
+        sentence = dict.meta.homeOgDescription;
+      } else if (e.kind === "data" || e.kind === "changelog") {
+        const c = DATA_PAGES[locale][e.kind];
+        title = c.h1;
+        sentence = c.description;
+      } else if (e.kind === "country") {
+        const c = getCountryBySlug(e.key);
+        const model = c ? getIncomePage(c.iso2) : undefined;
+        if (c) title = c.forms[locale].name;
+        if (model) {
+          const p = dict.incomePage;
+          if (model.medianUsd !== null) number = fmtCurrency(locale, model.medianUsd);
+          sentence = model.shares ? `${p.statMedian}. ${p.statTop10}: ${fmtPercent(locale, model.shares.top10, 0)}` : p.statMedian;
+          strip = 50;
+          source = `${model.source === "wid-income" ? "WID.world" : "World Bank PIP"} \u00b7 ${model.year}`;
+        }
+      }
+      const max = locale === "ja" || locale === "zh-cn" ? 60 : 120;
+      if ([...sentence].length > max) sentence = `${[...sentence].slice(0, max - 1).join("").trimEnd()}\u2026`;
+      write(`og/${locale}/${e.key}.png`, await renderOgPng({ locale, brand, domain: site.domain, title, number, sentence, source, strip, accent: ACCENT }));
+      n++;
     }
-    if (subtitle.length > 120) subtitle = `${subtitle.slice(0, 117).trimEnd()}...`;
-    write(`og/en/${e.key}.png`, await renderOgPng({ brand: site.brand, domain: site.domain, title, subtitle, accent: "#EB8891" }));
-    n++;
   }
   return n;
 }

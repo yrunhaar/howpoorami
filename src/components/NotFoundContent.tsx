@@ -1,24 +1,21 @@
 import Link from "next/link";
+import { StateBlock } from "@family/ui/StateBlock";
 
+/** Global 404. The locale is unknown at this level, so the copy is English (documented in the C-R report). */
 export default function NotFoundContent() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-4 text-center">
-      <p className="text-6xl sm:text-8xl font-bold text-accent-periwinkle font-[family-name:var(--font-heading)]">
-        404
-      </p>
-      <h1 className="text-2xl sm:text-3xl text-text-primary mt-4 font-[family-name:var(--font-heading)]">
-        Page Not Found
-      </h1>
-      <p className="text-text-secondary mt-4 max-w-md">
-        This page doesn&apos;t exist. Maybe you&apos;re richer than you think — you just
-        took a wrong turn.
-      </p>
-      <Link
-        href="/"
-        className="mt-8 px-6 py-3 rounded-2xl bg-accent-periwinkle/15 text-accent-periwinkle font-medium hover:bg-accent-periwinkle/25 transition-colors"
-      >
-        Back to How Poor Am I?
-      </Link>
+    <main className="container-page flex min-h-[70vh] flex-col items-center justify-center gap-8 py-16 text-center">
+      <p className="text-hero-number text-accent-text" aria-hidden="true">404</p>
+      <StateBlock
+        kind="empty"
+        title="Page not found"
+        body="This page does not exist, or we have no trustworthy source for it yet."
+        action={
+          <Link href="/" className="inline-flex min-h-11 items-center rounded-sm bg-accent px-5 text-sm font-medium text-accent-fg hover:bg-accent-hover">
+            How poor am I?
+          </Link>
+        }
+      />
     </main>
   );
 }

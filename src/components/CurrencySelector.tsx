@@ -223,8 +223,8 @@ export default function CurrencySelector({ selected, onSelect }: CurrencySelecto
         aria-activedescendant={isOpen ? activeOptionId : undefined}
         className="
           flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium
-          bg-accent-periwinkle/10 text-accent-periwinkle border border-accent-periwinkle/20
-          hover:bg-accent-periwinkle/20 transition-colors duration-200 cursor-pointer
+          bg-accent/10 text-accent-text border border-accent/20
+          hover:bg-accent/20 transition-colors duration-200 cursor-pointer
         "
       >
         <span className="tabular-nums">{selectedCurrency.symbol}</span>
@@ -260,7 +260,7 @@ export default function CurrencySelector({ selected, onSelect }: CurrencySelecto
               }}
               className="
                 z-[9999]
-                rounded-xl border border-border-subtle bg-bg-card
+                rounded-xl border border-hairline bg-surface-raised
                 shadow-lg shadow-black/20 overflow-hidden
                 animate-dropdown-in
               "
@@ -286,13 +286,13 @@ export default function CurrencySelector({ selected, onSelect }: CurrencySelecto
                       className={`
                         flex items-center gap-3 px-3 py-2 text-sm cursor-pointer
                         transition-colors duration-100
-                        ${isActive ? "bg-accent-periwinkle/15 text-accent-periwinkle" : ""}
+                        ${isActive ? "bg-accent/15 text-accent-text" : ""}
                         ${isSelected && !isActive
-                          ? "bg-accent-periwinkle/15 text-accent-periwinkle"
+                          ? "bg-accent/15 text-accent-text"
                           : ""
                         }
                         ${!isActive && !isSelected
-                          ? "text-text-secondary hover:bg-accent-periwinkle/10 hover:text-text-primary"
+                          ? "text-fg/80 hover:bg-accent/10 hover:text-fg"
                           : ""
                         }
                       `}
@@ -307,7 +307,7 @@ export default function CurrencySelector({ selected, onSelect }: CurrencySelecto
                         {currency.symbol}
                       </span>
                       <span className="flex-1 text-left">{currency.label}</span>
-                      <span className="text-text-muted text-xs">{currency.code}</span>
+                      <span className="text-fg-muted text-xs">{currency.code}</span>
                     </li>
                   );
                 })}

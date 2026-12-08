@@ -145,7 +145,7 @@ export default function WealthDistributionChart({
     <div className="relative">
       {/* Zoom controls */}
       <div className="flex items-center justify-center gap-2 mb-6">
-        <span className="text-text-muted text-xs mr-2">Zoom:</span>
+        <span className="text-fg-muted text-xs mr-2">Zoom:</span>
         {zoomOptions.map((opt) => (
           <button
             key={opt.value}
@@ -154,8 +154,8 @@ export default function WealthDistributionChart({
               px-3 py-1 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer
               ${
                 zoom === opt.value
-                  ? "bg-accent-periwinkle/20 text-accent-periwinkle border border-accent-periwinkle/30"
-                  : "bg-bg-card text-text-secondary border border-border-subtle hover:text-text-primary"
+                  ? "bg-accent/20 text-accent-text border border-accent/30"
+                  : "bg-surface-raised text-fg/80 border border-hairline hover:text-fg"
               }
             `}
           >
@@ -187,10 +187,10 @@ export default function WealthDistributionChart({
                 className={`
                   rounded-xl border transition-all duration-200
                   ${isUserSegment
-                    ? "border-accent-periwinkle/50 bg-accent-periwinkle/5 ring-1 ring-accent-periwinkle/20"
+                    ? "border-accent/50 bg-accent/5 ring-1 ring-accent/20"
                     : isExpanded
-                      ? "border-border-subtle bg-bg-card/80 shadow-lg"
-                      : "border-border-subtle/50 bg-bg-card/40 hover:bg-bg-card/60"
+                      ? "border-hairline bg-surface-raised/80 shadow-lg"
+                      : "border-hairline/50 bg-surface-raised/40 hover:bg-surface-raised/60"
                   }
                 `}
               >
@@ -205,15 +205,15 @@ export default function WealthDistributionChart({
                   {/* Row header */}
                   <div className="flex items-baseline justify-between mb-3">
                     <div className="flex items-baseline gap-3">
-                      <span className="text-text-primary text-sm font-semibold">
+                      <span className="text-fg text-sm font-semibold">
                         {seg.label}
                       </span>
                       {isUserSegment && (
-                        <span className="text-accent-periwinkle text-[10px] font-semibold bg-accent-periwinkle/10 px-1.5 py-0.5 rounded-full">
+                        <span className="text-accent-text text-[10px] font-semibold bg-accent/10 px-1.5 py-0.5 rounded-full">
                           You are here
                         </span>
                       )}
-                      <span className="text-text-muted text-xs hidden sm:inline">
+                      <span className="text-fg-muted text-xs hidden sm:inline">
                         {formatPeopleCount(peopleCount)}
                       </span>
                     </div>
@@ -224,7 +224,7 @@ export default function WealthDistributionChart({
                       >
                         {seg.wealthShare.toFixed(1)}% of wealth
                       </span>
-                      <span className="text-text-muted text-xs tabular-nums hidden sm:inline">
+                      <span className="text-fg-muted text-xs tabular-nums hidden sm:inline">
                         {perPersonMultiple} per person
                       </span>
                       <svg
@@ -236,7 +236,7 @@ export default function WealthDistributionChart({
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className={`text-text-muted transition-transform duration-200 flex-shrink-0 ${isExpanded ? "rotate-180" : ""}`}
+                        className={`text-fg-muted transition-transform duration-200 flex-shrink-0 ${isExpanded ? "rotate-180" : ""}`}
                         aria-hidden="true"
                       >
                         <path d="m6 9 6 6 6-6" />
@@ -248,7 +248,7 @@ export default function WealthDistributionChart({
                   <div className="space-y-1.5">
                     {/* Wealth bar */}
                     <div className="flex items-center gap-3">
-                      <span className="text-text-muted text-[10px] w-12 text-right flex-shrink-0">
+                      <span className="text-fg-muted text-[10px] w-12 text-right flex-shrink-0">
                         Wealth
                       </span>
                       <div className="flex-1 h-5 rounded-full bg-white/5 overflow-hidden">
@@ -270,7 +270,7 @@ export default function WealthDistributionChart({
 
                     {/* Population bar */}
                     <div className="flex items-center gap-3">
-                      <span className="text-text-muted text-[10px] w-12 text-right flex-shrink-0">
+                      <span className="text-fg-muted text-[10px] w-12 text-right flex-shrink-0">
                         People
                       </span>
                       <div className="flex-1 h-3 rounded-full bg-white/5 overflow-hidden">
@@ -282,7 +282,7 @@ export default function WealthDistributionChart({
                           transition={{ duration: 0.6, delay: i * 0.05 + 0.1, ease: "easeOut" as const }}
                         />
                       </div>
-                      <span className="text-text-muted text-[10px] tabular-nums w-12 text-right flex-shrink-0">
+                      <span className="text-fg-muted text-[10px] tabular-nums w-12 text-right flex-shrink-0">
                         {seg.populationPercent}%
                       </span>
                     </div>
@@ -299,29 +299,29 @@ export default function WealthDistributionChart({
                       transition={{ duration: 0.25, ease: "easeInOut" as const }}
                       className="overflow-hidden"
                     >
-                      <div className="px-4 pb-4 pt-1 border-t border-border-subtle/30">
+                      <div className="px-4 pb-4 pt-1 border-t border-hairline/30">
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
                           <div>
-                            <p className="text-text-muted mb-0.5">People</p>
-                            <p className="text-text-primary font-semibold tabular-nums">
+                            <p className="text-fg-muted mb-0.5">People</p>
+                            <p className="text-fg font-semibold tabular-nums">
                               {formatPeopleCount(peopleCount)}
                             </p>
                           </div>
                           <div>
-                            <p className="text-text-muted mb-0.5">Population share</p>
-                            <p className="text-text-primary font-semibold tabular-nums">
+                            <p className="text-fg-muted mb-0.5">Population share</p>
+                            <p className="text-fg font-semibold tabular-nums">
                               {seg.populationPercent}%
                             </p>
                           </div>
                           <div>
-                            <p className="text-text-muted mb-0.5">Per-person share</p>
-                            <p className="text-text-primary font-semibold tabular-nums">
+                            <p className="text-fg-muted mb-0.5">Per-person share</p>
+                            <p className="text-fg font-semibold tabular-nums">
                               {perPersonMultiple} average
                             </p>
                           </div>
                           <div>
-                            <p className="text-text-muted mb-0.5">Concentration</p>
-                            <p className="text-text-primary font-semibold tabular-nums">
+                            <p className="text-fg-muted mb-0.5">Concentration</p>
+                            <p className="text-fg font-semibold tabular-nums">
                               {seg.populationPercent}% of people hold {seg.wealthShare.toFixed(1)}% of wealth
                             </p>
                           </div>
@@ -330,13 +330,13 @@ export default function WealthDistributionChart({
                           const threshold = getEntryThreshold(seg.label);
                           if (threshold === null) return null;
                           return (
-                            <p className="text-accent-periwinkle/80 text-xs mt-3">
+                            <p className="text-accent-text/80 text-xs mt-3">
                               Entry threshold: ~{formatCurrency(fromUSD(threshold, cc), cc, true)}
                             </p>
                           );
                         })()}
                         {seg.populationPercent <= 0.01 && (
-                          <p className="text-accent-rose/80 text-xs mt-3 italic">
+                          <p className="text-accent-text/80 text-xs mt-3 italic">
                             That&apos;s just {formatPeopleCount(peopleCount).replace("~", "")} controlling more wealth than the bottom half of the entire country.
                           </p>
                         )}
@@ -351,7 +351,7 @@ export default function WealthDistributionChart({
       </div>
 
       {/* Legend */}
-      <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-5 text-xs text-text-secondary">
+      <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-5 text-xs text-fg/80">
         <div className="flex items-center gap-2">
           <div className="w-4 h-3 rounded-sm bg-white/5 overflow-hidden">
             <div className="w-full h-full rounded-sm" style={{ backgroundColor: COLORS.bottom50 }} />
@@ -364,7 +364,7 @@ export default function WealthDistributionChart({
           </div>
           <span>Population share</span>
         </div>
-        <span className="text-text-muted">Click any group for details</span>
+        <span className="text-fg-muted">Click any group for details</span>
       </div>
     </div>
   );

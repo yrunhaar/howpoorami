@@ -31,7 +31,7 @@ export default function WealthShareBars({ country }: WealthShareBarsProps) {
     <div ref={ref} className="space-y-6">
       {/* Population bar */}
       <div>
-        <p className="text-text-secondary text-sm mb-2">Population share</p>
+        <p className="text-fg/80 text-sm mb-2">Population share</p>
         <div className="flex h-10 rounded-xl overflow-hidden">
           {SEGMENTS.map((seg, i) => (
             <motion.div
@@ -55,7 +55,7 @@ export default function WealthShareBars({ country }: WealthShareBarsProps) {
 
       {/* Wealth bar */}
       <div>
-        <p className="text-text-secondary text-sm mb-2">Wealth share</p>
+        <p className="text-fg/80 text-sm mb-2">Wealth share</p>
         <div className="flex h-10 rounded-xl overflow-hidden">
           {SEGMENTS.map((seg, i) => (
             <motion.div
@@ -66,7 +66,7 @@ export default function WealthShareBars({ country }: WealthShareBarsProps) {
               className="flex items-center justify-center text-xs font-medium"
               style={{ backgroundColor: seg.color }}
             >
-              <span className="text-bg-primary truncate px-1 font-semibold">
+              <span className="text-surface truncate px-1 font-semibold">
                 {shares[i] >= 5 ? `${shares[i].toFixed(1)}%` : ""}
               </span>
             </motion.div>
@@ -75,7 +75,7 @@ export default function WealthShareBars({ country }: WealthShareBarsProps) {
       </div>
 
       {/* Legend for small segments */}
-      <div className="flex flex-wrap gap-x-6 gap-y-2 justify-center text-xs text-text-secondary mt-2">
+      <div className="flex flex-wrap gap-x-6 gap-y-2 justify-center text-xs text-fg/80 mt-2">
         {SEGMENTS.map((seg, i) => (
           <div key={seg.key} className="flex items-center gap-2">
             <div
@@ -83,7 +83,7 @@ export default function WealthShareBars({ country }: WealthShareBarsProps) {
               style={{ backgroundColor: seg.color }}
             />
             <span>
-              {seg.label}: <span className="text-text-primary tabular-nums">{shares[i].toFixed(1)}%</span> of wealth
+              {seg.label}: <span className="text-fg tabular-nums">{shares[i].toFixed(1)}%</span> of wealth
             </span>
           </div>
         ))}

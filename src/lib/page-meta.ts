@@ -7,7 +7,7 @@ import { getDictionary, interpolate, type Dictionary } from "@/lib/i18n";
 import { getCountryBySlug } from "@family/i18n/countries";
 import type { LocaleCode } from "@family/i18n/locales";
 import { buildMetadata } from "@family/seo/metadata";
-import { SITE_OG_IMAGE, SITE_URL } from "@/site.config";
+import { SITE_URL } from "@/site.config";
 import { resolveCountryCode } from "@/lib/seo";
 import { getIncomePage } from "@/lib/income-page";
 import { DATA_PAGES } from "@family/i18n/data-pages";
@@ -25,7 +25,7 @@ const SECTION_KEYS: Readonly<Record<string, readonly [keyof Meta, keyof Meta]>> 
 
 function base(locale: LocaleCode, defaultPath: string) {
   const meta = getDictionary(locale).meta;
-  return { meta, common: { siteUrl: SITE_URL, brand: meta.siteName, locale, defaultPath, ogImage: SITE_OG_IMAGE } };
+  return { meta, common: { siteUrl: SITE_URL, brand: meta.siteName, locale, defaultPath, ogImage: `/og/${locale}/home.png` } };
 }
 
 export function homeMetadata(locale: LocaleCode): Metadata {
@@ -43,7 +43,7 @@ export function sectionMetadata(locale: LocaleCode, section: string): Metadata {
   const { meta, common } = base(locale, `/${section}`);
   if (section === "data" || section === "changelog") {
     const c = DATA_PAGES[locale][section];
-    return buildMetadata({ ...common, title: c.title, description: c.description, ogImage: section === "data" ? "/og/en/data.png" : common.ogImage });
+    return buildMetadata({ ...common, title: c.title, description: c.description, ogImage: `/og/${locale}/${section === "data" ? "data" : "home"}.png` });
   }
   const keys = SECTION_KEYS[section];
   if (!keys) return {};
@@ -60,7 +60,7 @@ export function countryMetadata(locale: LocaleCode, countrySlug: string): Metada
   const neutral = country.grammar === "neutral" || getIncomePage(country.iso2)?.wealth !== true;
   return buildMetadata({
     ...common,
-    ogImage: `/og/en/${countrySlug}.png`,
+    ogImage: `/og/${locale}/${countrySlug}.png`,
     title: interpolate(neutral ? meta.countryNeutralTitleTemplate : meta.countryTitleTemplate, vars),
     description: interpolate(neutral ? meta.countryNeutralDescriptionTemplate : meta.countryDescriptionTemplate, vars),
     ogTitle: interpolate(neutral ? meta.countryNeutralOgTitleTemplate : meta.countryOgTitleTemplate, vars),

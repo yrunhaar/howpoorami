@@ -7,11 +7,11 @@ import { interpolate } from "@/lib/i18n/dictionary";
 export default function SourcesSection() {
   const t = useDictionary();
   return (
-    <section className="border-t border-border-subtle pt-16">
-      <h3 className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl text-center mb-4 text-text-primary">
+    <section className="border-t border-hairline pt-16">
+      <h3 className="font-[family-name:var(--family-display)] text-2xl sm:text-3xl text-center mb-4 text-fg">
         {t.sources.title}
       </h3>
-      <p className="text-text-secondary text-center text-sm max-w-2xl mx-auto mb-12">
+      <p className="text-fg/80 text-center text-sm max-w-2xl mx-auto mb-12">
         {t.sources.intro}
       </p>
 
@@ -19,26 +19,26 @@ export default function SourcesSection() {
         {DATA_SOURCES.map((source) => (
           <div
             key={source.name}
-            className="bg-bg-card border border-border-subtle rounded-xl p-5"
+            className="bg-surface-raised border border-hairline rounded-xl p-5"
           >
             <a
               href={source.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent-periwinkle hover:text-accent-lavender transition-colors font-medium text-sm"
+              className="text-accent-text hover:text-cat-6 transition-colors font-medium text-sm"
             >
               {source.name} ↗
             </a>
-            <p className="text-text-secondary text-xs mt-2 leading-relaxed">
+            <p className="text-fg/80 text-xs mt-2 leading-relaxed">
               {source.description}
             </p>
             {"citation" in source && source.citation && (
-              <p className="text-text-muted text-xs mt-2 italic">
+              <p className="text-fg-muted text-xs mt-2 italic">
                 {source.citation}
               </p>
             )}
             {"accessed" in source && source.accessed && (
-              <p className="text-text-muted text-xs mt-1">
+              <p className="text-fg-muted text-xs mt-1">
                 {interpolate(t.sources.accessedTemplate, {
                   date: source.accessed,
                 })}
@@ -49,10 +49,10 @@ export default function SourcesSection() {
       </div>
 
       <div className="mt-16 text-center">
-        <p className="text-text-muted text-xs max-w-xl mx-auto leading-relaxed">
+        <p className="text-fg-muted text-xs max-w-xl mx-auto leading-relaxed">
           {t.sources.disclaimer}
         </p>
-        <p className="text-text-muted text-xs mt-6">{t.sources.closingLine}</p>
+        <p className="text-fg-muted text-xs mt-6">{t.sources.closingLine}</p>
       </div>
     </section>
   );

@@ -1,23 +1,39 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import ProvenanceBadge from "@/components/ProvenanceBadge";
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
 import { interpolate } from "@/lib/i18n/dictionary";
 import { getCountryByIso2 } from "@family/i18n/countries";
 import { localePath } from "@family/i18n/urls";
+import { UI_COPY } from "@family/i18n/ui-copy";
+import { fmtCurrency, fmtNumber, fmtPercent } from "@family/lib/format";
 import { getIncomePage, neighbourCodes, percentileOf } from "@/lib/income-page";
+import { BigNumber } from "@family/ui/BigNumber";
+import { RankStrip } from "@family/ui/RankStrip";
+import { CompareBars, type CompareRow } from "@family/ui/CompareBars";
+import { CountryCard, CountryGrid } from "@family/ui/CountryCard";
+import { CalculatorShell } from "@family/ui/CalculatorShell";
+import { ShareSheet } from "@family/ui/ShareSheet";
+import { StateBlock } from "@family/ui/StateBlock";
+import { SITE_URL } from "@/site.config";
 
-const CARD = "bg-bg-card border border-border-subtle rounded-2xl p-5 sm:p-6";
-const usd = (n: number): string => Math.round(n).toLocaleString("en-US");
+const SECTION_H2 = "font-display text-2xl sm:text-3xl font-semibold text-fg";
 
-function Stat({ label, value }: { readonly label: string; readonly value: string }) {
+/** Two significant digits, so the shared URL never carries the exact figure. */
+const bucket = (n: number): number => {
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  const mag = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1);
+  return Math.round(n / mag) * mag;
+};
+
+function Section({ n, title, children }: { readonly n: string; readonly title: string; readonly children: React.ReactNode }) {
   return (
-    <div className={`${CARD} text-center`}>
-      <p className="text-text-muted text-xs uppercase tracking-wide">{label}</p>
-      <p className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl text-text-primary mt-2">{value}</p>
-    </div>
+    <section className="border-t border-hairline pt-10">
+      <p className="text-label mb-2 text-fg-muted">{n}</p>
+      <h2 className={`${SECTION_H2} mb-6`}>{title}</h2>
+      {children}
+    </section>
   );
 }
 
@@ -25,130 +41,176 @@ function Stat({ label, value }: { readonly label: string; readonly value: string
 export default function IncomeCountryPage({ code }: { readonly code: string }) {
   const t = useDictionary();
   const { locale } = useLanguage();
+  const ui = UI_COPY[locale];
   const [raw, setRaw] = useState("");
   const model = getIncomePage(code);
   const country = getCountryByIso2(code);
-  if (!model || !country) return null;
+
+  // Shareable state: ?income=<bucketed amount>. Read once on mount, written on change.
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get("income");
+    if (v && Number(v) > 0) setRaw(String(Number(v)));
+  }, []);
+  const amount = Number(raw.replace(/[ , ]/g, ""));
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (amount > 0) url.searchParams.set("income", String(bucket(amount)));
+    else url.searchParams.delete("income");
+    window.history.replaceState(null, "", url);
+  }, [amount]);
+
+  const rank = useMemo(() => (model && model.source === "wid-income" ? percentileOf(model, amount) : null), [model, amount]);
+  if (!model || !country) {
+    return (
+      <main className="container-page pt-16 pb-24">
+        <StateBlock kind="empty" title={ui.emptyTitle} body={ui.emptyBody} />
+      </main>
+    );
+  }
 
   const p = t.incomePage;
   const name = country.forms[locale].name;
-  const amount = Number(raw.replace(/[ ,]/g, ""));
-  const rank = model.source === "wid-income" ? percentileOf(model, amount) : null;
-  const concept =
-    model.source === "wid-income" ? p.conceptWid : model.concept === "income" ? p.conceptIncome : p.conceptConsumption;
-  const pct = (n: number) => `${n}%`;
+  const concept = model.source === "wid-income" ? p.conceptWid : model.concept === "income" ? p.conceptIncome : p.conceptConsumption;
+  const hasInput = rank !== null || model.thresholds.length > 0;
+  const pctValue = rank
+    ? rank.kind === "pct" ? fmtPercent(locale, Number(rank.pct), 0) : rank.kind === "bottom" ? "< 10%" : `${ui.topPercent} ${fmtPercent(locale, 1, 0)}`
+    : null;
+  const sentence = rank
+    ? interpolate(rank.kind === "bottom" ? p.resultBottom : rank.kind === "top1" ? p.resultTop1 : p.resultAbove, {
+        country: name, amount: fmtNumber(locale, amount), pct: rank.kind === "pct" ? fmtNumber(locale, Number(rank.pct)) : "",
+      })
+    : interpolate(p.subtitle, { country: name });
+  const shareUrl = `${SITE_URL}${localePath(locale, `/${country.slug}`)}${amount > 0 ? `?income=${bucket(amount)}` : ""}`;
+  const density = model.thresholds.length > 0 ? model.thresholds.map((r) => Math.log10(1 + r.usd)) : model.deciles ? [...model.deciles] : undefined;
+  const youPoint = rank ? (rank.kind === "pct" ? Number(rank.pct) : rank.kind === "bottom" ? 5 : 99.5) : 50;
+
+  const shareRows: CompareRow[] = model.shares
+    ? [
+        { label: p.statTop1, value: model.shares.top1, display: fmtPercent(locale, model.shares.top1, 0), role: "you" },
+        { label: p.statTop10, value: model.shares.top10, display: fmtPercent(locale, model.shares.top10, 0), role: "ref" },
+        { label: p.statBottom50, value: model.shares.bottom50, display: fmtPercent(locale, model.shares.bottom50, 0), role: "other" },
+      ]
+    : [];
+  const decileRows: CompareRow[] = (model.deciles ?? []).map((share, i) => ({
+    label: `${p.colDecile} ${fmtNumber(locale, i + 1)}`, value: share, display: fmtPercent(locale, share, 1), role: i === 4 ? "ref" : "other",
+  }));
 
   return (
-    <main className="min-h-screen pt-20 pb-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <header className="text-center space-y-3">
-          <h1 className="font-[family-name:var(--font-heading)] text-4xl sm:text-5xl font-bold text-text-primary">
-            {interpolate(p.h1, { country: name })}
-          </h1>
-          <p className="text-text-secondary text-lg">{interpolate(p.subtitle, { country: name })}</p>
-          <p className="text-text-muted text-sm">{concept}</p>
-          <div className="flex justify-center">
-            <ProvenanceBadge dataset={model.source} />
+    <main className="container-page pb-24 pt-8 sm:pt-12">
+      <header className="mb-12 max-w-3xl">
+        <div className="mb-5 flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static SVG flag */}
+          <img src={`/family/flags/${code.toLowerCase()}.svg`} alt="" width={32} height={32} className="size-8 rounded-full" />
+          <p className="text-label text-fg-muted">{concept}</p>
+        </div>
+        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-fg text-balance">{interpolate(p.h1, { country: name })}</h1>
+        <p className="text-lead mt-4">{interpolate(p.subtitle, { country: name })}</p>
+        <div className="mt-5"><ProvenanceBadge dataset={model.source} /></div>
+      </header>
+
+      <div className="grid items-start gap-8 lg:grid-cols-12">
+        {hasInput ? (
+          <div className="lg:col-span-6">
+            <CalculatorShell eyebrow={p.inputLabel} privacy={ui.privacy}>
+              <label htmlFor="income-input" className="sr-only">{p.inputLabel}</label>
+              <input
+                id="income-input"
+                inputMode="numeric"
+                autoComplete="off"
+                value={raw}
+                onChange={(e) => setRaw(e.target.value)}
+                className="num h-12 w-full rounded-sm border border-hairline-strong bg-surface px-4 text-lg text-fg hover:border-fg-subtle"
+              />
+            </CalculatorShell>
           </div>
-        </header>
-
-        {rank !== null || model.thresholds.length > 0 ? (
-          <section className={CARD}>
-            <label htmlFor="income-input" className="block text-text-secondary text-sm mb-2">
-              {p.inputLabel}
-            </label>
-            <input
-              id="income-input"
-              inputMode="numeric"
-              value={raw}
-              onChange={(e) => setRaw(e.target.value)}
-              className="w-full bg-bg-primary border border-border-subtle rounded-xl px-4 py-3 text-text-primary text-lg"
-            />
-            {rank && (
-              <p className="mt-4 text-text-primary text-lg" aria-live="polite">
-                {interpolate(
-                  rank.kind === "bottom" ? p.resultBottom : rank.kind === "top1" ? p.resultTop1 : p.resultAbove,
-                  { country: name, amount: usd(amount), pct: rank.kind === "pct" ? rank.pct : "" },
-                )}
-              </p>
-            )}
-          </section>
         ) : null}
+        <div className={`rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8 ${hasInput ? "lg:col-span-6" : "lg:col-span-12"}`} aria-live="polite">
+          <BigNumber
+            size="card"
+            eyebrow={rank ? ui.you : p.statMedian}
+            value={pctValue ?? (model.medianUsd !== null ? fmtCurrency(locale, model.medianUsd) : "-")}
+            sentence={sentence}
+            source={<span className="text-label text-fg-muted">{model.source === "wid-income" ? "WID.world" : "World Bank PIP"} · {model.year}</span>}
+            actions={rank ? <ShareSheet url={shareUrl} title={interpolate(p.h1, { country: name })} text={`${ui.shareText}: ${sentence}`} imageUrl={`/og/${locale}/${country.slug}.png`} copy={ui} variant="primary" /> : null}
+          />
+        </div>
+      </div>
 
-        <section className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {model.medianUsd !== null && <Stat label={p.statMedian} value={`$${usd(model.medianUsd)}`} />}
-          {model.meanUsd !== null && <Stat label={p.statMean} value={`$${usd(model.meanUsd)}`} />}
-          {model.gini !== null && <Stat label={p.statGini} value={model.gini.toFixed(2)} />}
-          {model.shares && <Stat label={p.statTop1} value={pct(model.shares.top1)} />}
-          {model.shares && <Stat label={p.statTop10} value={pct(model.shares.top10)} />}
-          {model.shares && <Stat label={p.statBottom50} value={pct(model.shares.bottom50)} />}
-        </section>
-
-        {model.thresholds.length > 0 && (
-          <section className={CARD}>
-            <h2 className="font-[family-name:var(--font-heading)] text-xl text-text-primary mb-3">{p.thresholdsTitle}</h2>
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-text-muted text-left">
-                  <th className="py-1">{p.colPercentile}</th>
-                  <th className="py-1 text-right">{p.colIncome}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {model.thresholds.map((r) => (
-                  <tr key={r.p} className="border-t border-border-subtle text-text-primary">
-                    <td className="py-1.5">{r.p}</td>
-                    <td className="py-1.5 text-right font-[family-name:var(--font-mono)]">${usd(r.usd)}</td>
+      <div className="mt-16 space-y-16">
+        {(density || model.thresholds.length > 0) && (
+          <Section n="01" title={p.thresholdsTitle}>
+            <RankStrip
+              label={ui.percentileAxis}
+              you={{ p: youPoint, label: rank ? `${ui.you} · ${pctValue}` : ui.median }}
+              markers={[{ p: 10, label: "P10" }, { p: 90, label: "P90" }, { p: 99, label: "P99" }]}
+              density={density}
+            />
+            {model.thresholds.length > 0 && (
+              <table className="num mt-8 w-full text-sm">
+                <thead>
+                  <tr className="text-label text-fg-muted">
+                    <th scope="col" className="py-2 text-left font-medium">{p.colPercentile}</th>
+                    <th scope="col" className="py-2 text-right font-medium">{p.colIncome}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
+                </thead>
+                <tbody>
+                  {model.thresholds.map((r) => (
+                    <tr key={r.p} className="border-t border-hairline text-fg">
+                      <td className="py-2.5">{fmtNumber(locale, r.p)}</td>
+                      <td className="py-2.5 text-right">{fmtCurrency(locale, r.usd)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </Section>
         )}
 
-        {model.deciles && (
-          <section className={CARD}>
-            <h2 className="font-[family-name:var(--font-heading)] text-xl text-text-primary mb-3">{p.decilesTitle}</h2>
-            <ul className="space-y-2">
-              {model.deciles.map((share, i) => (
-                <li key={i} className="flex items-center gap-3 text-sm">
-                  <span className="w-20 text-text-muted">{p.colDecile} {i + 1}</span>
-                  <span className="flex-1 h-2.5 bg-bg-primary rounded-full overflow-hidden">
-                    <span className="block h-full bg-accent-periwinkle" style={{ width: `${Math.min(100, share * 3)}%` }} />
-                  </span>
-                  <span className="w-14 text-right font-[family-name:var(--font-mono)] text-text-primary">{pct(share)}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="text-text-muted text-xs mt-4">{p.surveyNote}</p>
-          </section>
+        {(shareRows.length > 0 || decileRows.length > 0) && (
+          <Section n="02" title={decileRows.length > 0 ? p.decilesTitle : p.statTop10}>
+            <CompareBars rows={shareRows.length > 0 ? shareRows : decileRows} />
+            {model.deciles && <p className="mt-4 text-xs text-fg-muted">{p.surveyNote}</p>}
+          </Section>
         )}
 
-        {!model.wealth && (
-          <p className="text-text-muted text-sm text-center">{interpolate(p.noWealth, { country: name })}</p>
-        )}
-        <p className="text-text-muted text-xs text-center">
-          {p.sourceLabel}: {model.source === "wid-income" ? "WID.world" : "World Bank PIP"} - {model.year}. {p.usdNote}
-        </p>
+        <Section n="03" title={p.statMedian}>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+            {([
+              [p.statMedian, model.medianUsd !== null ? fmtCurrency(locale, model.medianUsd) : null],
+              [p.statMean, model.meanUsd !== null ? fmtCurrency(locale, model.meanUsd) : null],
+              [p.statGini, model.gini !== null ? fmtNumber(locale, model.gini, 2) : null],
+            ] as const).filter(([, v]) => v !== null).map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-label text-fg-muted">{k}</dt>
+                <dd className="mt-1 font-display text-3xl num text-fg">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          {!model.wealth && <p className="mt-6 text-sm text-fg-muted">{interpolate(p.noWealth, { country: name })}</p>}
+          <p className="mt-6 text-xs text-fg-muted">{p.sourceLabel}: {model.source === "wid-income" ? "WID.world" : "World Bank PIP"} · {model.year}. {p.usdNote}</p>
+        </Section>
 
-        <nav aria-label={p.otherCountries}>
-          <h2 className="text-text-secondary text-sm mb-2">{p.otherCountries}</h2>
-          <ul className="flex flex-wrap gap-2">
-            {neighbourCodes(code).map((c) => {
+        <section className="border-t border-hairline pt-10" aria-label={p.otherCountries}>
+          <h2 className={`${SECTION_H2} mb-6`}>{p.otherCountries}</h2>
+          <CountryGrid label={p.otherCountries}>
+            {neighbourCodes(code, 6).map((c) => {
               const other = getCountryByIso2(c);
-              return other ? (
-                <li key={c}>
-                  <Link
-                    href={localePath(locale, `/${other.slug}`)}
-                    className="text-sm text-text-secondary hover:text-text-primary border border-border-subtle rounded-full px-3 py-1"
-                  >
-                    {other.forms[locale].name}
-                  </Link>
-                </li>
-              ) : null;
+              const m = getIncomePage(c);
+              if (!other) return null;
+              return (
+                <CountryCard
+                  key={c}
+                  iso2={c}
+                  name={other.forms[locale].name}
+                  href={localePath(locale, `/${other.slug}`)}
+                  stat={m?.medianUsd != null ? fmtCurrency(locale, m.medianUsd) : "-"}
+                  context={m ? `${p.statMedian} · ${m.year}` : undefined}
+                  cta={ui.viewCountry}
+                />
+              );
             })}
-          </ul>
-        </nav>
+          </CountryGrid>
+        </section>
       </div>
     </main>
   );

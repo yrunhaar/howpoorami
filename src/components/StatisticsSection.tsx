@@ -22,22 +22,22 @@ interface StatCardProps {
 }
 
 const accentColors = {
-  rose: "text-accent-rose",
-  amber: "text-accent-amber",
-  sage: "text-accent-sage",
-  periwinkle: "text-accent-periwinkle",
-  lavender: "text-accent-lavender",
+  rose: "text-accent-text",
+  amber: "text-warning",
+  sage: "text-cat-2",
+  periwinkle: "text-accent-text",
+  lavender: "text-cat-6",
 };
 
 function StatCard({ label, children, sublabel, accent = "periwinkle" }: StatCardProps) {
   return (
-    <div className="bg-bg-card border border-border-subtle rounded-2xl p-6 sm:p-8 text-center">
-      <p className="text-text-secondary text-sm sm:text-base mb-3">{label}</p>
+    <div className="bg-surface-raised border border-hairline rounded-2xl p-6 sm:p-8 text-center">
+      <p className="text-fg/80 text-sm sm:text-base mb-3">{label}</p>
       <p className={`text-3xl sm:text-4xl lg:text-5xl font-bold ${accentColors[accent]}`}>
         {children}
       </p>
       {sublabel && (
-        <p className="text-text-muted text-xs sm:text-sm mt-3">{sublabel}</p>
+        <p className="text-fg-muted text-xs sm:text-sm mt-3">{sublabel}</p>
       )}
     </div>
   );
@@ -90,7 +90,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
     <div className="space-y-16">
       <div>
         <div className="flex flex-col items-center gap-3 mb-10">
-          <h3 className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl text-center text-text-primary">
+          <h3 className="font-[family-name:var(--family-display)] text-2xl sm:text-3xl text-center text-fg">
             {t.stats.title}
           </h3>
           {hasPPP && (
@@ -99,8 +99,8 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
               onClick={() => setShowPPP((v) => !v)}
               className={`text-xs px-3 py-1 rounded-full font-medium transition-all cursor-pointer ${
                 showPPP
-                  ? "bg-accent-amber/20 text-accent-amber border border-accent-amber/30"
-                  : "bg-bg-card text-text-secondary border border-border-subtle hover:text-text-primary"
+                  ? "bg-warning/20 text-warning border border-warning/30"
+                  : "bg-surface-raised text-fg/80 border border-hairline hover:text-fg"
               }`}
             >
               {showPPP ? t.stats.togglePppOn : t.stats.togglePppOff}
@@ -156,10 +156,10 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
 
       {/* Entry thresholds */}
       <div>
-        <h3 className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl text-center mb-4 text-text-primary">
+        <h3 className="font-[family-name:var(--family-display)] text-2xl sm:text-3xl text-center mb-4 text-fg">
           {t.stats.thresholdsTitle}
         </h3>
-        <p className="text-text-muted text-sm text-center mb-8 max-w-lg mx-auto">
+        <p className="text-fg-muted text-sm text-center mb-8 max-w-lg mx-auto">
           {interpolate(t.stats.thresholdsLeadTemplate, { country: country.name })}
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
@@ -168,23 +168,23 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
           <ThresholdCard label={t.stats.thresholdTop1} amount={fromUSD(thresholds.p99, cc)} currency={cc} />
           <ThresholdCard label={t.stats.thresholdTop01} amount={fromUSD(thresholds.p999, cc)} currency={cc} />
         </div>
-        <p className="text-text-muted text-xs text-center mt-4">
+        <p className="text-fg-muted text-xs text-center mt-4">
           {t.stats.thresholdsNote}
         </p>
       </div>
 
       {/* Big impact statement */}
-      <div className="bg-gradient-to-br from-accent-periwinkle/8 to-accent-lavender/8 border border-accent-periwinkle/15 rounded-3xl p-8 sm:p-12 text-center">
-        <p className="text-text-secondary text-lg sm:text-xl mb-4">
+      <div className="bg-gradient-to-br from-accent/8 to-cat-6/8 border border-accent/15 rounded-3xl p-8 sm:p-12 text-center">
+        <p className="text-fg/80 text-lg sm:text-xl mb-4">
           {interpolate(t.stats.impactLeadTemplate, { country: country.name })}
         </p>
-        <p className="text-5xl sm:text-6xl lg:text-7xl font-bold text-accent-amber font-[family-name:var(--font-heading)]">
+        <p className="text-5xl sm:text-6xl lg:text-7xl font-bold text-warning font-[family-name:var(--family-display)]">
           <AnimatedCounter end={yearsToEarnTop1} duration={2.5} /> {t.stats.impactYears}
         </p>
-        <p className="text-text-secondary text-lg sm:text-xl mt-4">
+        <p className="text-fg/80 text-lg sm:text-xl mt-4">
           {t.stats.impactTrailing}
         </p>
-        <p className="text-text-muted text-sm mt-6">
+        <p className="text-fg-muted text-sm mt-6">
           {interpolate(t.stats.impactNoteTemplate, {
             income: formatCurrency(medianIncomeLocal, cc),
             wealth: formatCurrency(avgTop1Local, cc, true),
@@ -194,35 +194,35 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
 
       {/* Income vs Wealth comparison */}
       <div>
-        <h3 className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl text-center mb-10 text-text-primary">
+        <h3 className="font-[family-name:var(--family-display)] text-2xl sm:text-3xl text-center mb-10 text-fg">
           {t.stats.doubleGapTitle}
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div className="bg-bg-card border border-border-subtle rounded-2xl p-6 sm:p-8">
-            <h4 className="text-accent-periwinkle font-semibold text-lg mb-6">{t.stats.incomeDistributionTitle}</h4>
+          <div className="bg-surface-raised border border-hairline rounded-2xl p-6 sm:p-8">
+            <h4 className="text-accent-text font-semibold text-lg mb-6">{t.stats.incomeDistributionTitle}</h4>
             <div className="space-y-4">
               <BarRow label={t.stats.barLabelTop1} value={country.incomeShares.top1} color="#CC6677" />
               <BarRow label={t.stats.barLabelTop10} value={country.incomeShares.top10} color="#DDCC77" />
               <BarRow label={t.stats.barLabelMiddle40} value={country.incomeShares.middle40} color="#88CCEE" />
               <BarRow label={t.stats.barLabelBottom50} value={country.incomeShares.bottom50} color="#44AA99" />
             </div>
-            <p className="text-text-muted text-xs mt-4">
+            <p className="text-fg-muted text-xs mt-4">
               {interpolate(t.stats.giniIncomeLineTemplate, {
                 value: country.giniIncome.toFixed(2),
               })}
             </p>
           </div>
 
-          <div className="bg-bg-card border border-border-subtle rounded-2xl p-6 sm:p-8">
-            <h4 className="text-accent-amber font-semibold text-lg mb-6">{t.stats.wealthDistributionTitle}</h4>
+          <div className="bg-surface-raised border border-hairline rounded-2xl p-6 sm:p-8">
+            <h4 className="text-warning font-semibold text-lg mb-6">{t.stats.wealthDistributionTitle}</h4>
             <div className="space-y-4">
               <BarRow label={t.stats.barLabelTop1} value={country.wealthShares.top1} color="#CC6677" />
               <BarRow label={t.stats.barLabelTop10} value={country.wealthShares.top10} color="#DDCC77" />
               <BarRow label={t.stats.barLabelMiddle40} value={country.wealthShares.middle40} color="#88CCEE" />
               <BarRow label={t.stats.barLabelBottom50} value={country.wealthShares.bottom50} color="#44AA99" />
             </div>
-            <p className="text-text-muted text-xs mt-4">
+            <p className="text-fg-muted text-xs mt-4">
               {interpolate(t.stats.giniWealthLineTemplate, {
                 value: country.giniWealth.toFixed(2),
               })}
@@ -233,7 +233,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
 
       {/* Global context */}
       <div className="text-center">
-        <h3 className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl mb-8 text-text-primary">
+        <h3 className="font-[family-name:var(--family-display)] text-2xl sm:text-3xl mb-8 text-fg">
           {t.stats.globalPictureTitle}
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -247,7 +247,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
             <AnimatedCounter end={GLOBAL_STATS.globalGiniWealth} decimals={2} />
           </StatCard>
         </div>
-        <p className="text-text-muted text-sm mt-6">
+        <p className="text-fg-muted text-sm mt-6">
           {interpolate(t.stats.sourceTemplate, { source: GLOBAL_STATS.source })}
         </p>
       </div>
@@ -255,7 +255,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
       {/* Regional context */}
       {countryRegion && (
         <div>
-          <h3 className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl text-center mb-8 text-text-primary">
+          <h3 className="font-[family-name:var(--family-display)] text-2xl sm:text-3xl text-center mb-8 text-fg">
             {interpolate(t.stats.regionalContextTitleTemplate, {
               country: country.name,
             })}
@@ -266,33 +266,33 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
               return (
                 <div
                   key={r.code}
-                  className={`bg-bg-card border rounded-xl p-4 text-center ${
+                  className={`bg-surface-raised border rounded-xl p-4 text-center ${
                     isCurrent
-                      ? "border-accent-periwinkle/40 ring-1 ring-accent-periwinkle/20"
-                      : "border-border-subtle"
+                      ? "border-accent/40 ring-1 ring-accent/20"
+                      : "border-hairline"
                   }`}
                 >
-                  <p className="text-text-secondary text-xs mb-1">{r.name}</p>
-                  <p className="text-text-primary font-bold text-lg tabular-nums">
+                  <p className="text-fg/80 text-xs mb-1">{r.name}</p>
+                  <p className="text-fg font-bold text-lg tabular-nums">
                     {formatCurrency(r.weightedMedianWealth, "USD", true)}
                   </p>
-                  <p className="text-text-muted text-[10px] mt-1">
+                  <p className="text-fg-muted text-[10px] mt-1">
                     {t.stats.medianWealthUsdLabel}
                   </p>
                   <div className="flex justify-center gap-3 mt-2 text-[10px]">
-                    <span className="text-accent-rose">
+                    <span className="text-accent-text">
                       {interpolate(t.stats.regionTop1Template, {
                         value: r.weightedTop1Share,
                       })}
                     </span>
-                    <span className="text-accent-sage">
+                    <span className="text-cat-2">
                       {interpolate(t.stats.regionBottom50Template, {
                         value: r.weightedBottom50Share,
                       })}
                     </span>
                   </div>
                   {isCurrent && (
-                    <p className="text-accent-periwinkle text-[10px] font-medium mt-1">
+                    <p className="text-accent-text text-[10px] font-medium mt-1">
                       {interpolate(t.stats.thisCountryRegion, {
                         country: country.name,
                       })}
@@ -302,7 +302,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
               );
             })}
           </div>
-          <p className="text-text-muted text-xs text-center mt-4">
+          <p className="text-fg-muted text-xs text-center mt-4">
             {t.stats.regionalAggregatesNote}
           </p>
         </div>
@@ -313,9 +313,9 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
 
 function ThresholdCard({ label, amount, currency }: { readonly label: string; readonly amount: number; readonly currency: string }) {
   return (
-    <div className="bg-bg-card border border-border-subtle rounded-xl p-4 text-center">
-      <p className="text-text-muted text-xs mb-1">{label}</p>
-      <p className="text-text-primary font-bold text-lg sm:text-xl tabular-nums">
+    <div className="bg-surface-raised border border-hairline rounded-xl p-4 text-center">
+      <p className="text-fg-muted text-xs mb-1">{label}</p>
+      <p className="text-fg font-bold text-lg sm:text-xl tabular-nums">
         {formatCurrency(amount, currency, true)}
       </p>
     </div>
@@ -326,10 +326,10 @@ function BarRow({ label, value, color }: { readonly label: string; readonly valu
   return (
     <div>
       <div className="flex justify-between text-sm mb-1">
-        <span className="text-text-secondary">{label}</span>
-        <span className="text-text-primary font-medium tabular-nums">{value.toFixed(1)}%</span>
+        <span className="text-fg/80">{label}</span>
+        <span className="text-fg font-medium tabular-nums">{value.toFixed(1)}%</span>
       </div>
-      <div className="h-2.5 bg-bg-primary rounded-full overflow-hidden">
+      <div className="h-2.5 bg-surface rounded-full overflow-hidden">
         <div
           className="h-full rounded-full"
           style={{ backgroundColor: color, width: `${Math.max(0, value)}%` }}

@@ -102,7 +102,7 @@ export default function ReportContent() {
   }, []);
 
   return (
-    <main className="min-h-screen pt-14">
+    <main className="pt-6 sm:pt-10">
       <section className="px-4 sm:px-6 lg:px-8 py-12">
         <div className="max-w-4xl mx-auto w-full">
           {stage === "landing" && (
@@ -152,10 +152,10 @@ function Landing({ onStart }: { readonly onStart: () => void }) {
     <>
       {/* Header — matches the typographic scale of CompareClient/CrossCountryCompare. */}
       <div className="text-center mb-10">
-        <h1 className="font-[family-name:var(--font-heading)] text-4xl sm:text-5xl lg:text-6xl text-text-primary leading-tight">
+        <h1 className="font-[family-name:var(--family-display)] text-4xl sm:text-5xl lg:text-6xl text-fg leading-tight">
           {t.report.landingTitle}
         </h1>
-        <span className="inline-block mt-6 text-xs font-semibold text-accent-amber bg-accent-amber/15 border border-accent-amber/30 rounded-full px-3 py-1.5">
+        <span className="inline-block mt-6 text-xs font-semibold text-warning bg-warning/15 border border-warning/30 rounded-full px-3 py-1.5">
           ☕ {t.report.landingFreeBadge}
         </span>
       </div>
@@ -164,18 +164,18 @@ function Landing({ onStart }: { readonly onStart: () => void }) {
         <button
           type="button"
           onClick={onStart}
-          className="inline-flex items-center gap-2 rounded-full bg-accent-periwinkle text-white hover:opacity-90 transition-opacity px-7 py-3 text-base font-semibold cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full bg-accent text-white hover:opacity-90 transition-opacity px-7 py-3 text-base font-semibold cursor-pointer"
         >
           {t.report.landingCta}
           <span aria-hidden="true">→</span>
         </button>
       </div>
 
-      <section className="bg-bg-card border border-border-subtle rounded-2xl p-6 sm:p-8 mb-8">
-        <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-3 text-text-primary">
+      <section className="bg-surface-raised border border-hairline rounded-2xl p-6 sm:p-8 mb-8">
+        <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-3 text-fg">
           {t.report.landingLeadHeading}
         </h2>
-        <p className="text-text-secondary leading-relaxed">
+        <p className="text-fg/80 leading-relaxed">
           {t.report.landingLeadBody}
         </p>
       </section>
@@ -198,16 +198,16 @@ function Landing({ onStart }: { readonly onStart: () => void }) {
         />
       </div>
 
-      <section className="bg-bg-secondary/50 border border-border-subtle rounded-2xl p-6 sm:p-8 mb-10">
-        <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-3 text-text-primary">
+      <section className="bg-surface-sunken/50 border border-hairline rounded-2xl p-6 sm:p-8 mb-10">
+        <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-3 text-fg">
           {t.report.landingExampleTitle}
         </h2>
-        <p className="text-text-secondary leading-relaxed">
+        <p className="text-fg/80 leading-relaxed">
           {t.report.landingExampleBody}
         </p>
       </section>
 
-      <p className="text-text-muted text-xs text-center max-w-xl mx-auto">
+      <p className="text-fg-muted text-xs text-center max-w-xl mx-auto">
         {t.report.landingPrivacyNote}
       </p>
     </>
@@ -222,16 +222,16 @@ interface FeatureCardProps {
 function FeatureCard({ accent, title, body }: FeatureCardProps) {
   const accentClasses = {
     periwinkle:
-      "border-accent-periwinkle/30 bg-accent-periwinkle/5 text-accent-periwinkle",
-    amber: "border-accent-amber/30 bg-accent-amber/5 text-accent-amber",
-    sage: "border-accent-sage/30 bg-accent-sage/5 text-accent-sage",
+      "border-accent/30 bg-accent/5 text-accent-text",
+    amber: "border-warning/30 bg-warning/5 text-warning",
+    sage: "border-cat-2/30 bg-cat-2/5 text-cat-2",
   } as const;
   return (
     <div className={`border rounded-2xl p-5 ${accentClasses[accent]}`}>
-      <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold mb-2">
+      <h3 className="font-[family-name:var(--family-display)] text-lg font-bold mb-2">
         {title}
       </h3>
-      <p className="text-text-secondary text-sm leading-relaxed">{body}</p>
+      <p className="text-fg/80 text-sm leading-relaxed">{body}</p>
     </div>
   );
 }
@@ -266,17 +266,17 @@ function Wizard(props: WizardProps) {
   return (
     <>
       <div className="text-center mb-10">
-        <h1 className="font-[family-name:var(--font-heading)] text-4xl sm:text-5xl lg:text-6xl text-text-primary leading-tight">
+        <h1 className="font-[family-name:var(--family-display)] text-4xl sm:text-5xl lg:text-6xl text-fg leading-tight">
           {t.report.wizardTitle}
         </h1>
-        <p className="text-text-secondary text-lg sm:text-xl mt-4 max-w-2xl mx-auto">
+        <p className="text-fg/80 text-lg sm:text-xl mt-4 max-w-2xl mx-auto">
           {t.report.wizardSubtitle}
         </p>
       </div>
 
       {/* Country */}
       <div className="mb-6 text-center">
-        <p className="text-sm text-text-secondary mb-3">
+        <p className="text-sm text-fg/80 mb-3">
           {t.report.wizardCountryLabel}
         </p>
         <CountrySelector
@@ -304,7 +304,7 @@ function Wizard(props: WizardProps) {
         <div className="max-w-md mx-auto mb-6">
           <label
             htmlFor="known-input"
-            className="block text-sm text-text-secondary mb-2 text-center"
+            className="block text-sm text-fg/80 mb-2 text-center"
           >
             {t.report.wizardKnownLabel} ({props.currency})
           </label>
@@ -317,9 +317,9 @@ function Wizard(props: WizardProps) {
               props.setKnownInput(e.target.value.replace(/[^0-9.-]/g, ""))
             }
             placeholder={`${props.currencySymbol}${t.report.wizardKnownPlaceholder}`}
-            className="w-full px-6 py-4 rounded-2xl text-center text-2xl font-medium tabular-nums bg-bg-card border border-border-subtle text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-periwinkle/50 focus:ring-2 focus:ring-accent-periwinkle/20 transition-all duration-300"
+            className="w-full px-6 py-4 rounded-2xl text-center text-2xl font-medium tabular-nums bg-surface-raised border border-hairline text-fg placeholder:text-fg-muted focus:outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/20 transition-all duration-300"
           />
-          <p className="text-text-muted text-xs text-center mt-2">
+          <p className="text-fg-muted text-xs text-center mt-2">
             {t.report.wizardKnownHint}
           </p>
         </div>
@@ -328,7 +328,7 @@ function Wizard(props: WizardProps) {
       {/* Estimate mode */}
       {props.mode === "estimate" && (
         <div className="max-w-2xl mx-auto mb-6">
-          <p className="text-sm text-text-muted text-center mb-4">
+          <p className="text-sm text-fg-muted text-center mb-4">
             {t.report.wizardEstimateIntro}
           </p>
 
@@ -426,11 +426,11 @@ function Wizard(props: WizardProps) {
           </FieldGroup>
 
           {/* Live total */}
-          <div className="mt-2 px-4 py-3 rounded-2xl bg-accent-periwinkle/10 border border-accent-periwinkle/30 flex items-center justify-between">
-            <span className="text-sm text-text-secondary">
+          <div className="mt-2 px-4 py-3 rounded-2xl bg-accent/10 border border-accent/30 flex items-center justify-between">
+            <span className="text-sm text-fg/80">
               {t.report.wizardEstimateTotalLabel}
             </span>
-            <span className="text-xl font-bold text-text-primary tabular-nums">
+            <span className="text-xl font-bold text-fg tabular-nums">
               {formatCurrency(props.estimatedTotal, props.currency, true)}
             </span>
           </div>
@@ -439,7 +439,7 @@ function Wizard(props: WizardProps) {
 
       {/* Optional age */}
       <div className="max-w-md mx-auto mb-8 flex items-center justify-center gap-3">
-        <label htmlFor="age-input" className="text-text-muted text-sm">
+        <label htmlFor="age-input" className="text-fg-muted text-sm">
           {t.report.wizardAgeLabel}
         </label>
         <input
@@ -451,7 +451,7 @@ function Wizard(props: WizardProps) {
             props.setAge(e.target.value.replace(/[^0-9]/g, "").slice(0, 3))
           }
           placeholder={t.report.wizardAgePlaceholder}
-          className="w-20 px-3 py-2 rounded-lg text-center text-sm tabular-nums bg-bg-card border border-border-subtle text-text-primary focus:outline-none focus:border-accent-periwinkle/50 transition-colors"
+          className="w-20 px-3 py-2 rounded-lg text-center text-sm tabular-nums bg-surface-raised border border-hairline text-fg focus:outline-none focus:border-accent/50 transition-colors"
         />
       </div>
 
@@ -461,14 +461,14 @@ function Wizard(props: WizardProps) {
           type="button"
           onClick={props.onGenerate}
           disabled={!props.canGenerate || props.generating}
-          className="inline-flex items-center gap-2 rounded-full bg-accent-periwinkle text-white hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity px-7 py-3 text-base font-semibold cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full bg-accent text-white hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity px-7 py-3 text-base font-semibold cursor-pointer"
         >
           {props.generating ? t.report.wizardGenerating : t.report.wizardGenerateCta}
         </button>
         {props.error && (
-          <p className="text-accent-rose text-sm mt-3">{props.error}</p>
+          <p className="text-accent-text text-sm mt-3">{props.error}</p>
         )}
-        <p className="text-text-muted text-xs mt-4 max-w-md mx-auto">
+        <p className="text-fg-muted text-xs mt-4 max-w-md mx-auto">
           {interpolate(t.report.wizardCurrencyHint, { currency: props.currency })}
         </p>
       </div>
@@ -493,8 +493,8 @@ function ModeButton({
       onClick={onClick}
       className={`px-4 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${
         active
-          ? "bg-accent-periwinkle/15 text-accent-periwinkle border border-accent-periwinkle/30"
-          : "bg-bg-card text-text-muted border border-border-subtle hover:text-text-primary"
+          ? "bg-accent/15 text-accent-text border border-accent/30"
+          : "bg-surface-raised text-fg-muted border border-hairline hover:text-fg"
       }`}
     >
       {label}
@@ -511,7 +511,7 @@ function FieldGroup({
 }) {
   return (
     <fieldset className="mb-4">
-      <legend className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider mb-2">
+      <legend className="text-[11px] font-semibold text-fg/80 uppercase tracking-wider mb-2">
         {label}
       </legend>
       <div className="space-y-2">{children}</div>
@@ -538,13 +538,13 @@ function FieldRow({
     <div className="flex items-center gap-3">
       <label
         htmlFor={id}
-        className={`text-sm flex-1 ${negative ? "text-accent-rose" : "text-text-secondary"}`}
+        className={`text-sm flex-1 ${negative ? "text-accent-text" : "text-fg/80"}`}
       >
         {negative && <span aria-hidden="true">− </span>}
         {label}
       </label>
       <div className="relative w-44">
-        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-sm pointer-events-none">
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted text-sm pointer-events-none">
           {symbol}
         </span>
         <input
@@ -553,7 +553,7 @@ function FieldRow({
           inputMode="decimal"
           value={value}
           onChange={(e) => onChange(e.target.value.replace(/[^0-9.]/g, ""))}
-          className="w-full pl-7 pr-3 py-2 rounded-lg text-right text-sm tabular-nums bg-bg-card border border-border-subtle text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-periwinkle/40 transition-colors"
+          className="w-full pl-7 pr-3 py-2 rounded-lg text-right text-sm tabular-nums bg-surface-raised border border-hairline text-fg placeholder:text-fg-muted focus:outline-none focus:border-accent/40 transition-colors"
           placeholder="0"
         />
       </div>
@@ -573,13 +573,13 @@ function ThankYou({
   const t = useDictionary();
   return (
     <div className="max-w-xl mx-auto text-center">
-      <div className="mb-8 inline-flex items-center justify-center w-20 h-20 rounded-full bg-accent-sage/15 border border-accent-sage/30 text-accent-sage text-3xl">
+      <div className="mb-8 inline-flex items-center justify-center w-20 h-20 rounded-full bg-cat-2/15 border border-cat-2/30 text-cat-2 text-3xl">
         ✓
       </div>
-      <h1 className="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl text-text-primary leading-tight mb-4">
+      <h1 className="font-[family-name:var(--family-display)] text-3xl sm:text-4xl text-fg leading-tight mb-4">
         {t.report.thankYouTitle}
       </h1>
-      <p className="text-text-secondary text-base sm:text-lg leading-relaxed mb-8">
+      <p className="text-fg/80 text-base sm:text-lg leading-relaxed mb-8">
         {t.report.thankYouBody}
       </p>
 
@@ -587,7 +587,7 @@ function ThankYou({
         href={KOFI_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 rounded-full bg-accent-amber/20 hover:bg-accent-amber/30 text-accent-amber border border-accent-amber/40 px-6 py-3 text-base font-semibold transition-colors cursor-pointer mb-4"
+        className="inline-flex items-center gap-2 rounded-full bg-warning/20 hover:bg-warning/30 text-warning border border-warning/40 px-6 py-3 text-base font-semibold transition-colors cursor-pointer mb-4"
       >
         <span aria-hidden="true">☕</span>
         <span>{t.report.thankYouTipCta}</span>
@@ -597,7 +597,7 @@ function ThankYou({
         <button
           type="button"
           onClick={onRegenerate}
-          className="text-sm text-accent-periwinkle hover:underline cursor-pointer"
+          className="text-sm text-accent-text hover:underline cursor-pointer"
         >
           {t.report.thankYouRegenerate}
         </button>

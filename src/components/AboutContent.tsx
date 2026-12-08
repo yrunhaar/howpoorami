@@ -16,14 +16,14 @@ interface AboutContentProps {
  */
 export default function AboutContent({ content, locale }: AboutContentProps) {
   const license = (
-    <strong className="text-text-primary">{content.openSource.licenseLabel}</strong>
+    <strong className="text-fg">{content.openSource.licenseLabel}</strong>
   );
   const github = (
     <a
       href="https://github.com/yrunhaar/howpoorami"
       target="_blank"
       rel="noopener noreferrer"
-      className="text-accent-periwinkle hover:underline"
+      className="text-accent-text hover:underline"
     >
       {content.openSource.githubLabel}
     </a>
@@ -37,27 +37,27 @@ export default function AboutContent({ content, locale }: AboutContentProps) {
   });
 
   return (
-    <main className="bg-bg-primary text-text-primary min-h-screen pt-20 pb-16 px-4">
+    <main className="bg-surface text-fg pt-10 sm:pt-16 pb-24 px-4">
       <article className="max-w-3xl mx-auto">
-        <h1 className="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl font-bold mb-8">
+        <h1 className="font-[family-name:var(--family-display)] text-3xl sm:text-4xl font-bold mb-8">
           {content.h1}
         </h1>
 
-        <p className="text-text-secondary text-lg leading-relaxed mb-10">
+        <p className="text-fg/80 text-lg leading-relaxed mb-10">
           {content.intro}
         </p>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
+          <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-4">
             {content.howItWorks.heading}
           </h2>
-          <p className="text-text-secondary leading-relaxed mb-4">
+          <p className="text-fg/80 leading-relaxed mb-4">
             {content.howItWorks.intro}
           </p>
-          <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
+          <ul className="list-disc list-inside text-fg/80 leading-relaxed space-y-2 ml-2">
             {content.howItWorks.modes.map((mode) => (
               <li key={mode.title}>
-                <strong className="text-text-primary">{mode.title}</strong> —{" "}
+                <strong className="text-fg">{mode.title}</strong> —{" "}
                 {mode.description}
               </li>
             ))}
@@ -65,20 +65,20 @@ export default function AboutContent({ content, locale }: AboutContentProps) {
         </section>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
+          <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-4">
             {content.dataSources.heading}
           </h2>
-          <p className="text-text-secondary leading-relaxed mb-4">
+          <p className="text-fg/80 leading-relaxed mb-4">
             {content.dataSources.intro}
           </p>
-          <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
+          <ul className="list-disc list-inside text-fg/80 leading-relaxed space-y-2 ml-2">
             {content.dataSources.items.map((item) => (
               <li key={item.label}>
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-accent-periwinkle hover:underline"
+                  className="text-accent-text hover:underline"
                 >
                   {item.label}
                 </a>{" "}
@@ -89,10 +89,10 @@ export default function AboutContent({ content, locale }: AboutContentProps) {
         </section>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
+          <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-4">
             {content.openSource.heading}
           </h2>
-          <p className="text-text-secondary leading-relaxed">
+          <p className="text-fg/80 leading-relaxed">
             {openSourceParts.map((part, i) =>
               typeof part === "string" ? (
                 <span key={i}>{part}</span>
@@ -104,10 +104,10 @@ export default function AboutContent({ content, locale }: AboutContentProps) {
         </section>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
+          <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-4">
             {content.privacy.heading}
           </h2>
-          <p className="text-text-secondary leading-relaxed">
+          <p className="text-fg/80 leading-relaxed">
             {content.privacy.body}
           </p>
         </section>
@@ -123,13 +123,13 @@ export default function AboutContent({ content, locale }: AboutContentProps) {
         <nav className="flex gap-6 text-sm" aria-label="Related pages">
           <Link
             href={localePath(locale, "/")}
-            className="text-accent-periwinkle hover:underline"
+            className="text-accent-text hover:underline"
           >
             {content.relatedNav.backToCalculator}
           </Link>
           <Link
             href={localePath(locale, "/methodology")}
-            className="text-accent-periwinkle hover:underline"
+            className="text-accent-text hover:underline"
           >
             {content.relatedNav.methodology}
           </Link>

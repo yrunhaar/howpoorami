@@ -81,7 +81,7 @@ describe("WealthInput", () => {
     renderWealthInput();
     // The Net Wealth button should have the active styling class
     const wealthButton = screen.getByRole("button", { name: /net wealth/i });
-    expect(wealthButton.className).toContain("bg-accent-periwinkle");
+    expect(wealthButton.className).toContain("bg-accent");
 
     // Label should reference net wealth
     expect(screen.getByLabelText(/enter your net wealth/i)).toBeInTheDocument();

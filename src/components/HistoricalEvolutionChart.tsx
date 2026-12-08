@@ -213,7 +213,7 @@ export default function HistoricalEvolutionChart({
 
   if (stackedData.length === 0) {
     return (
-      <div className="flex items-center justify-center text-text-muted text-sm py-12">
+      <div className="flex items-center justify-center text-fg-muted text-sm py-12">
         Historical data not available for {country.name}.
       </div>
     );
@@ -236,7 +236,7 @@ export default function HistoricalEvolutionChart({
               key={`grid-y-${tick}`}
               from={{ x: 0, y: yScale(tick) }}
               to={{ x: innerWidth, y: yScale(tick) }}
-              stroke="var(--border-subtle)"
+              stroke="var(--hairline)"
               strokeWidth={1}
               strokeDasharray="4,4"
               opacity={0.4}
@@ -296,14 +296,14 @@ export default function HistoricalEvolutionChart({
                   y={0}
                   width={6}
                   height={innerHeight}
-                  fill="var(--text-muted)"
+                  fill="var(--fg-muted)"
                   opacity={0.05}
                 />
                 {/* Dashed vertical line */}
                 <Line
                   from={{ x: xPos, y: 0 }}
                   to={{ x: xPos, y: innerHeight }}
-                  stroke="var(--text-muted)"
+                  stroke="var(--fg-muted)"
                   strokeWidth={1}
                   strokeDasharray="3,4"
                   opacity={0.5}
@@ -313,9 +313,9 @@ export default function HistoricalEvolutionChart({
                   x={xPos}
                   y={-10}
                   transform={`rotate(-45, ${xPos}, -10)`}
-                  fill="var(--text-secondary)"
+                  fill="color-mix(in oklab, var(--fg) 80%, transparent)"
                   fontSize={10}
-                  fontFamily="var(--font-body)"
+                  fontFamily="var(--family-text)"
                   textAnchor="start"
                 >
                   {evt.label}
@@ -342,7 +342,7 @@ export default function HistoricalEvolutionChart({
             <Line
               from={{ x: xScale(tooltip.data.year), y: 0 }}
               to={{ x: xScale(tooltip.data.year), y: innerHeight }}
-              stroke="var(--text-muted)"
+              stroke="var(--fg-muted)"
               strokeWidth={1}
               strokeDasharray="3,3"
               opacity={0.6}
@@ -355,34 +355,34 @@ export default function HistoricalEvolutionChart({
             scale={xScale}
             numTicks={6}
             tickFormat={(v) => String(v)}
-            stroke="var(--border-subtle)"
-            tickStroke="var(--border-subtle)"
+            stroke="var(--hairline)"
+            tickStroke="var(--hairline)"
             tickLabelProps={{
-              fill: "var(--text-secondary)",
+              fill: "color-mix(in oklab, var(--fg) 80%, transparent)",
               fontSize: 12,
               textAnchor: "middle",
-              fontFamily: "var(--font-body)",
+              fontFamily: "var(--family-text)",
             }}
           />
           <AxisLeft
             scale={yScale}
             tickValues={[0, 20, 40, 60, 80, 100]}
             tickFormat={(v) => `${v}%`}
-            stroke="var(--border-subtle)"
-            tickStroke="var(--border-subtle)"
+            stroke="var(--hairline)"
+            tickStroke="var(--hairline)"
             tickLabelProps={{
-              fill: "var(--text-secondary)",
+              fill: "color-mix(in oklab, var(--fg) 80%, transparent)",
               fontSize: 12,
               textAnchor: "end",
-              fontFamily: "var(--font-body)",
+              fontFamily: "var(--family-text)",
             }}
             label="Share of total wealth"
             labelOffset={45}
             labelProps={{
-              fill: "var(--text-secondary)",
+              fill: "color-mix(in oklab, var(--fg) 80%, transparent)",
               fontSize: 13,
               textAnchor: "middle",
-              fontFamily: "var(--font-body)",
+              fontFamily: "var(--family-text)",
             }}
           />
         </Group>
@@ -395,7 +395,7 @@ export default function HistoricalEvolutionChart({
             className="w-3.5 h-3.5 rounded-full flex-shrink-0"
             style={{ backgroundColor: COLORS.bottom50.fill }}
           />
-          <span className="text-text-secondary text-sm">
+          <span className="text-fg/80 text-sm">
             {COLORS.bottom50.label}
           </span>
         </div>
@@ -404,7 +404,7 @@ export default function HistoricalEvolutionChart({
             className="w-3.5 h-3.5 rounded-full flex-shrink-0"
             style={{ backgroundColor: COLORS.middle40.fill }}
           />
-          <span className="text-text-secondary text-sm">
+          <span className="text-fg/80 text-sm">
             {COLORS.middle40.label}
           </span>
         </div>
@@ -413,7 +413,7 @@ export default function HistoricalEvolutionChart({
             className="w-3.5 h-3.5 rounded-full flex-shrink-0"
             style={{ backgroundColor: COLORS.top10.fill }}
           />
-          <span className="text-text-secondary text-sm">
+          <span className="text-fg/80 text-sm">
             {COLORS.top10.label}
           </span>
         </div>
@@ -422,7 +422,7 @@ export default function HistoricalEvolutionChart({
             className="w-5 h-0.5 rounded flex-shrink-0"
             style={{ backgroundColor: COLORS.top1Line.stroke }}
           />
-          <span className="text-text-secondary text-sm">
+          <span className="text-fg/80 text-sm">
             {COLORS.top1Line.label}
           </span>
         </div>
@@ -436,7 +436,7 @@ export default function HistoricalEvolutionChart({
           containerWidth={width}
           containerHeight={height}
         >
-          <p className="text-text-primary font-semibold tabular-nums text-sm">
+          <p className="text-fg font-semibold tabular-nums text-sm">
             {tooltip.data.year}
           </p>
           <div className="mt-1.5 space-y-1">
@@ -445,8 +445,8 @@ export default function HistoricalEvolutionChart({
                 className="inline-block w-2 h-2 rounded-full mr-1.5"
                 style={{ backgroundColor: COLORS.top10.fill }}
               />
-              <span className="text-text-secondary">Top 10%: </span>
-              <span className="text-text-primary font-medium tabular-nums">
+              <span className="text-fg/80">Top 10%: </span>
+              <span className="text-fg font-medium tabular-nums">
                 {tooltip.data.top10.toFixed(1)}%
               </span>
             </p>
@@ -455,8 +455,8 @@ export default function HistoricalEvolutionChart({
                 className="inline-block w-2 h-2 rounded-full mr-1.5"
                 style={{ backgroundColor: COLORS.top1Line.stroke }}
               />
-              <span className="text-text-secondary">Top 1%: </span>
-              <span className="text-text-primary font-medium tabular-nums">
+              <span className="text-fg/80">Top 1%: </span>
+              <span className="text-fg font-medium tabular-nums">
                 {tooltip.data.top1.toFixed(1)}%
               </span>
             </p>
@@ -465,8 +465,8 @@ export default function HistoricalEvolutionChart({
                 className="inline-block w-2 h-2 rounded-full mr-1.5"
                 style={{ backgroundColor: COLORS.middle40.fill }}
               />
-              <span className="text-text-secondary">Middle 40%: </span>
-              <span className="text-text-primary font-medium tabular-nums">
+              <span className="text-fg/80">Middle 40%: </span>
+              <span className="text-fg font-medium tabular-nums">
                 {tooltip.data.middle40.toFixed(1)}%
               </span>
             </p>
@@ -475,8 +475,8 @@ export default function HistoricalEvolutionChart({
                 className="inline-block w-2 h-2 rounded-full mr-1.5"
                 style={{ backgroundColor: COLORS.bottom50.fill }}
               />
-              <span className="text-text-secondary">Bottom 50%: </span>
-              <span className="text-text-primary font-medium tabular-nums">
+              <span className="text-fg/80">Bottom 50%: </span>
+              <span className="text-fg font-medium tabular-nums">
                 {tooltip.data.bottom50.toFixed(1)}%
               </span>
             </p>

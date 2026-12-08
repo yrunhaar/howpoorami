@@ -1,5 +1,6 @@
 "use client";
 
+import { fmtNumber } from "@family/lib/format";
 import {
   useState,
   useCallback,
@@ -290,7 +291,7 @@ export default function WealthInput({
 
       <label
         htmlFor="wealth-input"
-        className="block text-sm text-text-secondary mb-2 text-center"
+        className="block text-sm text-fg/80 mb-2 text-center"
       >
         {mode === "income"
           ? interpolate(t.input.incomeLabelTemplate, {
@@ -300,7 +301,7 @@ export default function WealthInput({
               currency: country.currency,
             })}
       </label>
-      <p className="text-text-muted text-[11px] text-center mb-2">
+      <p className="text-fg-muted text-[11px] text-center mb-2">
         {mode === "income" ? t.input.incomeHint : t.input.wealthHint}
       </p>
 
@@ -314,9 +315,9 @@ export default function WealthInput({
           placeholder={`${getCurrencySymbol(country.currency)}0`}
           className="
             w-full px-6 py-4 rounded-2xl text-center text-2xl font-medium tabular-nums
-            bg-bg-card border border-border-subtle
-            text-text-primary placeholder:text-text-muted
-            focus:outline-none focus:border-accent-periwinkle/50 focus:ring-2 focus:ring-accent-periwinkle/20
+            bg-surface-raised border border-hairline
+            text-fg placeholder:text-fg-muted
+            focus:outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/20
             transition-all duration-300
           "
         />
@@ -329,7 +330,7 @@ export default function WealthInput({
             <button
               type="button"
               onClick={() => setRefinePanelOpen(true)}
-              className="w-full text-center text-xs text-accent-periwinkle hover:text-accent-periwinkle/80 mt-2 mb-1 cursor-pointer transition-colors"
+              className="w-full text-center text-xs text-accent-text hover:text-accent-text/80 mt-2 mb-1 cursor-pointer transition-colors"
             >
               {t.input.knowYourAssets}
             </button>
@@ -346,13 +347,13 @@ export default function WealthInput({
 
       {/* Estimated wealth range */}
       {wealthRange !== null && (
-        <p className="text-text-muted text-[11px] text-center mt-2 tabular-nums">
+        <p className="text-fg-muted text-[11px] text-center mt-2 tabular-nums">
           {t.input.estimatedNetWealth}{" "}
-          <span className="text-text-secondary font-medium">
+          <span className="text-fg/80 font-medium">
             {formatCurrency(wealthRange.low, country.currency)}
           </span>
           <span className="mx-1">–</span>
-          <span className="text-text-secondary font-medium">
+          <span className="text-fg/80 font-medium">
             {formatCurrency(wealthRange.high, country.currency)}
           </span>
         </p>
@@ -360,7 +361,7 @@ export default function WealthInput({
 
       {/* Zero income message */}
       {zeroIncomeMessage && (
-        <p className="text-text-muted text-sm text-center mt-4 animate-fade-in">
+        <p className="text-fg-muted text-sm text-center mt-4 animate-fade-in">
           {zeroIncomeMessage}
         </p>
       )}
@@ -368,7 +369,7 @@ export default function WealthInput({
       {/* Result */}
       {percentile !== null && (
         <div className="mt-4 text-center animate-fade-in">
-          <p className="text-text-secondary text-sm">
+          <p className="text-fg/80 text-sm">
             {mode === "income"
               ? interpolate(t.input.resultIncomeTemplate, {
                   country: country.name,
@@ -388,14 +389,14 @@ export default function WealthInput({
           )}
 
           {comedic && (
-            <p className="text-text-muted text-sm mt-3 italic max-w-sm mx-auto">
+            <p className="text-fg-muted text-sm mt-3 italic max-w-sm mx-auto">
               {comedic}
             </p>
           )}
 
           {/* Negative wealth context */}
           {mode === "wealth" && inputValue.startsWith("-") && (
-            <p className="text-text-muted text-xs mt-2 max-w-sm mx-auto">
+            <p className="text-fg-muted text-xs mt-2 max-w-sm mx-auto">
               Negative net wealth (debt exceeding assets) is common.
               In many countries, 10-20% of adults have negative net wealth.
               WID.world data includes these individuals in the bottom percentiles.
@@ -403,7 +404,7 @@ export default function WealthInput({
           )}
 
           {percentile < 50 && !(mode === "wealth" && inputValue.startsWith("-")) && (
-            <p className="text-text-muted text-xs mt-2">
+            <p className="text-fg-muted text-xs mt-2">
               {interpolate(t.input.belowTheMedian, {
                 amount: formatCurrency(
                   fromUSD(country.medianWealthPerAdult, country.currency),
@@ -413,7 +414,7 @@ export default function WealthInput({
             </p>
           )}
           {percentile >= 99 && (
-            <p className="text-accent-amber/80 text-xs mt-2">
+            <p className="text-warning/80 text-xs mt-2">
               {t.input.inTheTop1}
             </p>
           )}
@@ -429,7 +430,7 @@ export default function WealthInput({
         </div>
       )}
 
-      <p className="text-text-muted text-xs text-center mt-3">
+      <p className="text-fg-muted text-xs text-center mt-3">
         {t.input.privacyNote}
         {mode === "income" && (
           <span className="block mt-1">{t.input.incomeConvertedNote}</span>
@@ -456,8 +457,8 @@ function ModeButton({
       onClick={onClick}
       className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer ${
         active
-          ? "bg-accent-periwinkle/20 text-accent-periwinkle border border-accent-periwinkle/30"
-          : "bg-bg-card text-text-secondary border border-border-subtle hover:text-text-primary"
+          ? "bg-accent/20 text-accent-text border border-accent/30"
+          : "bg-surface-raised text-fg/80 border border-hairline hover:text-fg"
       }`}
     >
       {label}
@@ -466,9 +467,9 @@ function ModeButton({
 }
 
 function percentileColor(p: number): string {
-  if (p >= 90) return "text-accent-amber";
-  if (p >= 50) return "text-accent-sage";
-  return "text-accent-rose";
+  if (p >= 90) return "text-warning";
+  if (p >= 50) return "text-cat-2";
+  return "text-accent-text";
 }
 
 function PercentileRangeDisplay({
@@ -478,23 +479,24 @@ function PercentileRangeDisplay({
   readonly range: PercentileRange;
   readonly refinePanelOpen: boolean;
 }) {
+  const { locale } = useLanguage();
   const t = useDictionary();
   return (
     <>
       <p className="text-4xl sm:text-5xl font-bold mt-1 tabular-nums">
         <span className={percentileColor(range.low)}>
-          {range.low.toFixed(1)}%
+          {fmtNumber(locale, range.low, 1)}%
         </span>
-        <span className="text-text-muted text-lg sm:text-xl mx-1 font-normal">
+        <span className="text-fg-muted text-lg sm:text-xl mx-1 font-normal">
           –
         </span>
         <span className={percentileColor(range.high)}>
-          {range.high.toFixed(1)}%
+          {fmtNumber(locale, range.high, 1)}%
         </span>
       </p>
-      <p className="text-text-secondary text-sm mt-1">{t.input.ofThePopulation}</p>
+      <p className="text-fg/80 text-sm mt-1">{t.input.ofThePopulation}</p>
       {!refinePanelOpen && (
-        <p className="text-text-muted text-[11px] mt-1 sr-only" aria-hidden>
+        <p className="text-fg-muted text-[11px] mt-1 sr-only" aria-hidden>
           {/* range narrowing hint left in legend below to avoid translation churn */}
         </p>
       )}
@@ -507,15 +509,16 @@ function PercentilePreciseDisplay({
 }: {
   readonly percentile: number;
 }) {
+  const { locale } = useLanguage();
   const t = useDictionary();
   return (
     <>
       <p className="text-5xl font-bold mt-1 tabular-nums">
         <span className={percentileColor(percentile)}>
-          {percentile.toFixed(1)}%
+          {fmtNumber(locale, percentile, 1)}%
         </span>
       </p>
-      <p className="text-text-secondary text-sm mt-1">{t.input.ofThePopulation}</p>
+      <p className="text-fg/80 text-sm mt-1">{t.input.ofThePopulation}</p>
     </>
   );
 }
@@ -533,6 +536,7 @@ function ShareButtons({
   readonly countryCode: string;
   readonly shareUrl: string;
 }) {
+  const { locale } = useLanguage();
   const [copyStatus, setCopyStatus] = useState<
     "idle" | "copied" | "failed"
   >("idle");
@@ -542,8 +546,8 @@ function ShareButtons({
   const t = useDictionary();
 
   const pText = percentileRange
-    ? `${percentileRange.low.toFixed(1)}–${percentileRange.high.toFixed(1)}%`
-    : `${percentile.toFixed(1)}%`;
+    ? `${fmtNumber(locale, percentileRange.low, 1)}–${fmtNumber(locale, percentileRange.high, 1)}%`
+    : `${fmtNumber(locale, percentile, 1)}%`;
   const shareText = interpolate(t.share.shareTextTemplate, {
     percentile: pText,
     country: countryName,
@@ -597,11 +601,11 @@ function ShareButtons({
         : t.share.copyLink;
 
   const btnClass =
-    "px-2.5 py-1 rounded-lg text-[11px] font-medium min-h-[44px] min-w-[44px] bg-bg-card border border-border-subtle text-text-secondary hover:text-text-primary hover:border-accent-periwinkle/30 transition-all cursor-pointer";
+    "px-2.5 py-1 rounded-lg text-[11px] font-medium min-h-[44px] min-w-[44px] bg-surface-raised border border-hairline text-fg/80 hover:text-fg hover:border-accent/30 transition-all cursor-pointer";
 
   return (
     <div className="flex items-center justify-center gap-2 mt-4 flex-wrap">
-      <span className="text-text-muted text-xs">{t.share.label}</span>
+      <span className="text-fg-muted text-xs">{t.share.label}</span>
       {canNativeShare && (
         <button
           type="button"
@@ -646,9 +650,9 @@ function ShareButtons({
         onClick={handleCopy}
         className={`${btnClass} ${
           copyStatus === "copied"
-            ? "!text-accent-sage !border-accent-sage/30"
+            ? "!text-cat-2 !border-cat-2/30"
             : copyStatus === "failed"
-              ? "!text-accent-rose !border-accent-rose/30"
+              ? "!text-accent-text !border-accent/30"
               : ""
         }`}
         aria-label={t.share.copyLink}

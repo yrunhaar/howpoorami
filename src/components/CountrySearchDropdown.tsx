@@ -339,9 +339,9 @@ export default function CountrySearchDropdown({
         aria-controls={listboxId}
         className={`
           flex items-center gap-2 w-full rounded-xl border
-          bg-bg-card border-border-subtle
+          bg-surface-raised border-hairline
           transition-colors duration-200
-          ${isOpen ? "ring-2 ring-accent-periwinkle/40" : ""}
+          ${isOpen ? "ring-2 ring-accent/40" : ""}
         `}
       >
         {isOpen ? (
@@ -361,7 +361,7 @@ export default function CountrySearchDropdown({
             onKeyDown={handleKeyDown}
             className="
               w-full bg-transparent px-4 py-2.5 text-sm
-              text-text-primary placeholder:text-text-muted
+              text-fg placeholder:text-fg-muted
               outline-none
             "
           />
@@ -372,8 +372,8 @@ export default function CountrySearchDropdown({
             onKeyDown={handleKeyDown}
             className="
               flex items-center gap-2 w-full px-4 py-2.5
-              text-sm text-text-primary cursor-pointer
-              outline-none focus-visible:ring-2 focus-visible:ring-accent-periwinkle/40
+              text-sm text-fg cursor-pointer
+              outline-none focus-visible:ring-2 focus-visible:ring-accent/40
               rounded-xl
             "
           >
@@ -389,7 +389,7 @@ export default function CountrySearchDropdown({
                 </span>
               </>
             ) : (
-              <span className="text-text-muted">{t.dropdown.selectCountry}</span>
+              <span className="text-fg-muted">{t.dropdown.selectCountry}</span>
             )}
             <ChevronDown className="ml-auto" />
           </button>
@@ -409,7 +409,7 @@ export default function CountrySearchDropdown({
               }}
               className="
                 z-[9999]
-                rounded-xl border border-border-subtle bg-bg-card
+                rounded-xl border border-hairline bg-surface-raised
                 shadow-lg shadow-black/20
                 overflow-hidden
                 animate-dropdown-in
@@ -423,7 +423,7 @@ export default function CountrySearchDropdown({
                 className="max-h-64 overflow-y-auto py-1"
               >
                 {grouped.length === 0 && (
-                  <li className="px-4 py-3 text-sm text-text-muted text-center">
+                  <li className="px-4 py-3 text-sm text-fg-muted text-center">
                     {t.compareCountries.noCountriesFound}
                   </li>
                 )}
@@ -434,7 +434,7 @@ export default function CountrySearchDropdown({
                     <span
                       className="
                         block px-4 pt-3 pb-1 text-xs font-semibold uppercase
-                        tracking-wider text-text-muted select-none
+                        tracking-wider text-fg-muted select-none
                       "
                       role="presentation"
                     >
@@ -456,9 +456,9 @@ export default function CountrySearchDropdown({
                             className={`
                               flex items-center gap-3 px-4 py-2 text-sm cursor-pointer
                               transition-colors duration-100
-                              ${isActive ? "bg-accent-periwinkle/15 text-accent-periwinkle" : ""}
-                              ${isSelected && !isActive ? "text-accent-periwinkle" : ""}
-                              ${!isActive && !isSelected ? "text-text-secondary hover:bg-accent-periwinkle/10 hover:text-text-primary" : ""}
+                              ${isActive ? "bg-accent/15 text-accent-text" : ""}
+                              ${isSelected && !isActive ? "text-accent-text" : ""}
+                              ${!isActive && !isSelected ? "text-fg/80 hover:bg-accent/10 hover:text-fg" : ""}
                             `}
                             onMouseEnter={() => setActiveIndex(idx)}
                             onMouseDown={(e) => {

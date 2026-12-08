@@ -35,7 +35,7 @@ export default function ChartTooltip({
 
   return (
     <div
-      className="absolute z-10 bg-bg-card border border-border-subtle rounded-lg shadow-lg px-3 py-2"
+      className="absolute z-10 bg-surface-raised border border-hairline rounded-lg shadow-lg px-3 py-2"
       style={{
         left: Math.max(4, x),
         top: Math.max(4, y),

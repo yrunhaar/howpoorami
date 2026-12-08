@@ -22,16 +22,16 @@ export default function SupportRail() {
 
   return (
     <section
-      className="border-t border-border-subtle bg-bg-secondary/30 px-4 sm:px-6 lg:px-8 py-12"
+      className="border-t border-hairline bg-surface-sunken/30 px-4 sm:px-6 lg:px-8 py-12"
       aria-label="Support and further reading"
     >
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Ko-fi support card */}
-        <div className="rounded-2xl border border-accent-amber/30 bg-accent-amber/8 p-6 sm:p-7 flex flex-col">
-          <h2 className="font-[family-name:var(--font-heading)] text-xl sm:text-2xl font-bold mb-3 text-text-primary">
+        <div className="rounded-2xl border border-warning/30 bg-warning/8 p-6 sm:p-7 flex flex-col">
+          <h2 className="font-[family-name:var(--family-display)] text-xl sm:text-2xl font-bold mb-3 text-fg">
             {t.cta.support.heading}
           </h2>
-          <p className="text-text-secondary leading-relaxed text-sm sm:text-base mb-5 flex-1">
+          <p className="text-fg/80 leading-relaxed text-sm sm:text-base mb-5 flex-1">
             {t.cta.support.body}
           </p>
           <div>
@@ -39,7 +39,7 @@ export default function SupportRail() {
               href={KOFI_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-accent-amber/20 hover:bg-accent-amber/30 text-accent-amber border border-accent-amber/40 px-5 py-2.5 text-sm font-semibold transition-colors duration-200"
+              className="inline-flex items-center gap-2 rounded-full bg-warning/20 hover:bg-warning/30 text-warning border border-warning/40 px-5 py-2.5 text-sm font-semibold transition-colors duration-200"
             >
               <span aria-hidden="true">☕</span>
               <span>{t.cta.support.ctaLabel}</span>
@@ -48,11 +48,11 @@ export default function SupportRail() {
         </div>
 
         {/* Bookshop.org reading list */}
-        <div className="rounded-2xl border border-accent-sage/30 bg-accent-sage/8 p-6 sm:p-7 flex flex-col">
-          <h2 className="font-[family-name:var(--font-heading)] text-xl sm:text-2xl font-bold mb-3 text-text-primary">
+        <div className="rounded-2xl border border-cat-2/30 bg-cat-2/8 p-6 sm:p-7 flex flex-col">
+          <h2 className="font-[family-name:var(--family-display)] text-xl sm:text-2xl font-bold mb-3 text-fg">
             {t.cta.furtherReading.heading}
           </h2>
-          <p className="text-text-secondary leading-relaxed text-sm sm:text-base mb-5 flex-1">
+          <p className="text-fg/80 leading-relaxed text-sm sm:text-base mb-5 flex-1">
             {t.cta.furtherReading.body}
           </p>
           <div>
@@ -60,12 +60,12 @@ export default function SupportRail() {
               href={BOOKSHOP_LIST_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-accent-sage/20 hover:bg-accent-sage/30 text-accent-sage border border-accent-sage/40 px-5 py-2.5 text-sm font-semibold transition-colors duration-200"
+              className="inline-flex items-center gap-2 rounded-full bg-cat-2/20 hover:bg-cat-2/30 text-cat-2 border border-cat-2/40 px-5 py-2.5 text-sm font-semibold transition-colors duration-200"
             >
               <span aria-hidden="true">📚</span>
               <span>{t.cta.furtherReading.ctaLabel}</span>
             </a>
-            <p className="text-xs text-text-muted/80 mt-3 italic">
+            <p className="text-xs text-fg-muted/80 mt-3 italic">
               {t.cta.furtherReading.disclosure}
             </p>
           </div>

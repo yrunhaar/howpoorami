@@ -24,78 +24,78 @@ export default function MethodologyContent({
       href="https://wid.world"
       target="_blank"
       rel="noopener noreferrer"
-      className="text-accent-periwinkle hover:underline"
+      className="text-accent-text hover:underline"
     >
       {content.wealthData.widLinkLabel}
     </a>
   );
 
   const fetchScript = (
-    <code className="text-text-primary text-sm bg-bg-card px-1.5 py-0.5 rounded">
+    <code className="text-fg text-sm bg-surface-raised px-1.5 py-0.5 rounded">
       {content.dataFreshness.fetchScriptLabel}
     </code>
   );
 
   return (
-    <main className="bg-bg-primary text-text-primary min-h-screen pt-20 pb-16 px-4">
+    <main className="bg-surface text-fg pt-10 sm:pt-16 pb-24 px-4">
       <article className="max-w-3xl mx-auto">
-        <h1 className="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl font-bold mb-8">
+        <h1 className="font-[family-name:var(--family-display)] text-3xl sm:text-4xl font-bold mb-8">
           {content.h1}
         </h1>
 
-        <p className="text-text-secondary text-lg leading-relaxed mb-10">
+        <p className="text-fg/80 text-lg leading-relaxed mb-10">
           {content.intro}
         </p>
 
         {/* Wealth Distribution Data */}
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
+          <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-4">
             {content.wealthData.heading}
           </h2>
-          <p className="text-text-secondary leading-relaxed mb-4">
+          <p className="text-fg/80 leading-relaxed mb-4">
             {renderTemplate(content.wealthData.bodyTemplate, { widLink })}
           </p>
-          <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
+          <ul className="list-disc list-inside text-fg/80 leading-relaxed space-y-2 ml-2">
             {content.wealthData.groups.map((group) => (
               <li key={group.bold}>
-                <strong className="text-text-primary">{group.bold}</strong>{" "}
+                <strong className="text-fg">{group.bold}</strong>{" "}
                 — {group.description}
               </li>
             ))}
           </ul>
-          <p className="text-text-secondary leading-relaxed mt-4">
+          <p className="text-fg/80 leading-relaxed mt-4">
             {content.wealthData.outro}
           </p>
         </section>
 
         {/* Income-to-Wealth Estimation */}
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
+          <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-4">
             {content.incomeEstimation.heading}
           </h2>
-          <p className="text-text-secondary leading-relaxed mb-4">
+          <p className="text-fg/80 leading-relaxed mb-4">
             {renderTemplate(content.incomeEstimation.bodyTemplate, {
               modelEmphasis: (
-                <strong className="text-text-primary">
+                <strong className="text-fg">
                   {content.incomeEstimation.modelEmphasis}
                 </strong>
               ),
             })}
           </p>
-          <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-1 ml-2">
+          <ul className="list-disc list-inside text-fg/80 leading-relaxed space-y-1 ml-2">
             {content.incomeEstimation.factors.map((factor) => (
               <li key={factor}>{factor}</li>
             ))}
           </ul>
-          <p className="text-text-secondary leading-relaxed mt-4">
+          <p className="text-fg/80 leading-relaxed mt-4">
             {renderTemplate(content.incomeEstimation.outroTemplate, {
               spreadHigh: (
-                <strong className="text-text-primary">
+                <strong className="text-fg">
                   {content.incomeEstimation.spreadHigh}
                 </strong>
               ),
               spreadLow: (
-                <strong className="text-text-primary">
+                <strong className="text-fg">
                   {content.incomeEstimation.spreadLow}
                 </strong>
               ),
@@ -105,13 +105,13 @@ export default function MethodologyContent({
 
         {/* Percentile Calculation */}
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
+          <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-4">
             {content.percentileCalc.heading}
           </h2>
-          <p className="text-text-secondary leading-relaxed">
+          <p className="text-fg/80 leading-relaxed">
             {renderTemplate(content.percentileCalc.bodyTemplate, {
               interpEmphasis: (
-                <strong className="text-text-primary">
+                <strong className="text-fg">
                   {content.percentileCalc.interpEmphasis}
                 </strong>
               ),
@@ -121,13 +121,13 @@ export default function MethodologyContent({
 
         {/* Limitations */}
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
+          <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-4">
             {content.limitations.heading}
           </h2>
-          <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
+          <ul className="list-disc list-inside text-fg/80 leading-relaxed space-y-2 ml-2">
             {content.limitations.items.map((item) => (
               <li key={item.bold}>
-                <strong className="text-text-primary">{item.bold}</strong>{" "}
+                <strong className="text-fg">{item.bold}</strong>{" "}
                 — {item.description}
               </li>
             ))}
@@ -136,21 +136,21 @@ export default function MethodologyContent({
 
         {/* Data Freshness */}
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
+          <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-4">
             {content.dataFreshness.heading}
           </h2>
-          <p className="text-text-secondary leading-relaxed mb-4">
+          <p className="text-fg/80 leading-relaxed mb-4">
             {renderTemplate(content.dataFreshness.bodyTemplate, { fetchScript })}
           </p>
-          <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-1 ml-2 mb-4">
+          <ul className="list-disc list-inside text-fg/80 leading-relaxed space-y-1 ml-2 mb-4">
             {content.dataFreshness.sources.map((src) => (
               <li key={src.bold}>
-                <strong className="text-text-primary">{src.bold}</strong>{" "}
+                <strong className="text-fg">{src.bold}</strong>{" "}
                 — {src.description}
               </li>
             ))}
           </ul>
-          <p className="text-text-secondary leading-relaxed">
+          <p className="text-fg/80 leading-relaxed">
             {content.dataFreshness.outro}
           </p>
         </section>
@@ -164,13 +164,13 @@ export default function MethodologyContent({
         <nav className="flex gap-6 text-sm" aria-label="Related pages">
           <Link
             href={localePath(locale, "/")}
-            className="text-accent-periwinkle hover:underline"
+            className="text-accent-text hover:underline"
           >
             {content.relatedNav.backToCalculator}
           </Link>
           <Link
             href={localePath(locale, "/about")}
-            className="text-accent-periwinkle hover:underline"
+            className="text-accent-text hover:underline"
           >
             {content.relatedNav.about}
           </Link>

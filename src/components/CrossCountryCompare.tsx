@@ -1,5 +1,6 @@
 "use client";
 
+import { fmtNumber } from "@family/lib/format";
 import ProvenanceBadge from "@/components/ProvenanceBadge";
 import { useState, useMemo, useCallback } from "react";
 import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
@@ -61,10 +62,10 @@ function getSegmentLabel(percentile: number, t: Dictionary): string {
 }
 
 function getSegmentColor(percentile: number): string {
-  if (percentile >= 99) return "text-accent-rose";
-  if (percentile >= 90) return "text-accent-amber";
-  if (percentile >= 50) return "text-accent-periwinkle";
-  return "text-accent-sage";
+  if (percentile >= 99) return "text-accent-text";
+  if (percentile >= 90) return "text-warning";
+  if (percentile >= 50) return "text-accent-text";
+  return "text-cat-2";
 }
 
 function getNextThreshold(
@@ -186,7 +187,7 @@ export default function CrossCountryCompare() {
 
   return (
     <LazyMotion features={domAnimation}>
-      <main className="min-h-screen pt-14">
+      <main className="pt-6 sm:pt-10">
         <section className="px-4 sm:px-6 lg:px-8 py-12">
           <div className="max-w-4xl mx-auto w-full">
             {/* Header — matches CompareClient (How Long?) for visual parity
@@ -197,10 +198,10 @@ export default function CrossCountryCompare() {
               transition={{ duration: 0.8 }}
               className="text-center mb-10"
             >
-              <h1 className="font-[family-name:var(--font-heading)] text-4xl sm:text-5xl lg:text-6xl text-text-primary leading-tight">
+              <h1 className="font-[family-name:var(--family-display)] text-4xl sm:text-5xl lg:text-6xl text-fg leading-tight">
                 {t.compareCountries.h1}
               </h1>
-              <p className="text-text-secondary text-lg sm:text-xl mt-4 max-w-2xl mx-auto">
+              <p className="text-fg/80 text-lg sm:text-xl mt-4 max-w-2xl mx-auto">
                 {t.compareCountries.subtitle}
               </p>
             </m.div>
@@ -210,14 +211,14 @@ export default function CrossCountryCompare() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="bg-bg-card border border-border-subtle rounded-2xl p-6 sm:p-8 mb-8"
+            className="bg-surface-raised border border-hairline rounded-2xl p-6 sm:p-8 mb-8"
           >
-            <label className="block text-text-secondary text-sm mb-2">
+            <label className="block text-fg/80 text-sm mb-2">
               {t.compareCountries.enterNetWealthLabel}
             </label>
             <div className="flex gap-3">
               <div className="relative flex-1">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-lg pointer-events-none">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted text-lg pointer-events-none">
                   {sym}
                 </span>
                 <input
@@ -226,20 +227,20 @@ export default function CrossCountryCompare() {
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   placeholder={t.compareCountries.amountPlaceholder}
-                  className="w-full bg-bg-primary border border-border-subtle rounded-xl pl-10 pr-4 py-3 text-text-primary text-lg tabular-nums placeholder:text-text-muted/40 focus:outline-none focus:border-accent-periwinkle/50 focus:ring-1 focus:ring-accent-periwinkle/30 transition-colors"
+                  className="w-full bg-surface border border-hairline rounded-xl pl-10 pr-4 py-3 text-fg text-lg tabular-nums placeholder:text-fg-muted/40 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-colors"
                 />
               </div>
               <select
                 value={inputCurrency}
                 onChange={(e) => setInputCurrency(e.target.value)}
-                className="bg-bg-primary border border-border-subtle rounded-xl px-3 py-3 text-text-primary text-sm focus:outline-none focus:border-accent-periwinkle/50 cursor-pointer"
+                className="bg-surface border border-hairline rounded-xl px-3 py-3 text-fg text-sm focus:outline-none focus:border-accent/50 cursor-pointer"
               >
                 {availableCurrencies.map((cc) => (
                   <option key={cc} value={cc}>{cc}</option>
                 ))}
               </select>
             </div>
-            <p className="text-text-muted text-xs mt-2">
+            <p className="text-fg-muted text-xs mt-2">
               {t.compareCountries.inputHint}
             </p>
           </m.div>
@@ -252,7 +253,7 @@ export default function CrossCountryCompare() {
             className="mb-8"
           >
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-text-primary font-semibold text-sm">
+              <h2 className="text-fg font-semibold text-sm">
                 {interpolate(t.compareCountries.countriesCountTemplate, {
                   n: selectedCodes.length,
                   max: MAX_COUNTRIES,
@@ -260,7 +261,7 @@ export default function CrossCountryCompare() {
               </h2>
               <button
                 onClick={() => { setShowPicker(!showPicker); setSearchQuery(""); }}
-                className="text-accent-periwinkle text-xs font-medium hover:underline cursor-pointer"
+                className="text-accent-text text-xs font-medium hover:underline cursor-pointer"
               >
                 {showPicker
                   ? t.compareCountries.doneButton
@@ -276,14 +277,14 @@ export default function CrossCountryCompare() {
                 return (
                   <span
                     key={code}
-                    className="inline-flex items-center gap-1.5 bg-bg-card border border-border-subtle rounded-full px-3 py-1 text-sm text-text-primary"
+                    className="inline-flex items-center gap-1.5 bg-surface-raised border border-hairline rounded-full px-3 py-1 text-sm text-fg"
                   >
                     <span>{c.flag}</span>
                     <span>{displayName}</span>
                     {selectedCodes.length > MIN_COUNTRIES && (
                       <button
                         onClick={() => handleRemoveCountry(code)}
-                        className="text-text-muted hover:text-accent-rose ml-0.5 cursor-pointer"
+                        className="text-fg-muted hover:text-accent-text ml-0.5 cursor-pointer"
                         aria-label={interpolate(
                           t.compareCountries.removeAriaTemplate,
                           {
@@ -316,13 +317,13 @@ export default function CrossCountryCompare() {
                   transition={{ duration: 0.25 }}
                   className="overflow-hidden"
                 >
-                  <div className="bg-bg-card border border-border-subtle rounded-xl p-4">
+                  <div className="bg-surface-raised border border-hairline rounded-xl p-4">
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder={t.compareCountries.searchPlaceholder}
-                      className="w-full bg-bg-primary border border-border-subtle rounded-lg px-3 py-2 text-text-primary text-sm placeholder:text-text-muted/40 focus:outline-none focus:border-accent-periwinkle/50 mb-3"
+                      className="w-full bg-surface border border-hairline rounded-lg px-3 py-2 text-fg text-sm placeholder:text-fg-muted/40 focus:outline-none focus:border-accent/50 mb-3"
                     />
                     <div className="max-h-48 overflow-y-auto space-y-1">
                       {filteredCountries.map((c) => (
@@ -330,14 +331,14 @@ export default function CrossCountryCompare() {
                           key={c.code}
                           onClick={() => handleToggleCountry(c.code)}
                           disabled={selectedCodes.length >= MAX_COUNTRIES}
-                          className="w-full text-left px-3 py-1.5 rounded-lg text-sm text-text-secondary hover:bg-bg-primary hover:text-text-primary transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                          className="w-full text-left px-3 py-1.5 rounded-lg text-sm text-fg/80 hover:bg-surface hover:text-fg transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                         >
                           {c.flag} {localizedCountryName(c.code, locale, c.name)}
-                          <span className="text-text-muted text-xs ml-2">({c.currency})</span>
+                          <span className="text-fg-muted text-xs ml-2">({c.currency})</span>
                         </button>
                       ))}
                       {filteredCountries.length === 0 && (
-                        <p className="text-text-muted text-xs text-center py-2">
+                        <p className="text-fg-muted text-xs text-center py-2">
                           {t.compareCountries.noCountriesFound}
                         </p>
                       )}
@@ -359,7 +360,7 @@ export default function CrossCountryCompare() {
                 transition={{ duration: 0.4 }}
                 className="space-y-3"
               >
-                <h2 className="text-text-primary font-semibold text-sm mb-4">
+                <h2 className="text-fg font-semibold text-sm mb-4">
                   {t.compareCountries.yourRankingTitle}
                 </h2>
                 {results.map((r, i) => (
@@ -369,25 +370,25 @@ export default function CrossCountryCompare() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: i * 0.05 }}
-                    className="bg-bg-card border border-border-subtle rounded-xl p-4 sm:p-5"
+                    className="bg-surface-raised border border-hairline rounded-xl p-4 sm:p-5"
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-2">
                           <span className="text-lg">{r.country.flag}</span>
-                          <span className="text-text-primary font-semibold text-sm sm:text-base truncate">
+                          <span className="text-fg font-semibold text-sm sm:text-base truncate">
                             {r.country.name}
                           </span>
-                          <span className={`text-xs font-medium px-2 py-0.5 rounded-full bg-bg-primary ${getSegmentColor(r.percentile)}`}>
+                          <span className={`text-xs font-medium px-2 py-0.5 rounded-full bg-surface ${getSegmentColor(r.percentile)}`}>
                             {r.segment}
                           </span>
                         </div>
 
                         {/* Percentile bar */}
                         <div className="mb-3">
-                          <div className="h-2 bg-bg-primary rounded-full overflow-hidden">
+                          <div className="h-2 bg-surface rounded-full overflow-hidden">
                             <m.div
-                              className="h-full rounded-full bg-accent-periwinkle"
+                              className="h-full rounded-full bg-accent"
                               initial={{ width: 0 }}
                               animate={{ width: `${Math.max(r.percentile, 1)}%` }}
                               transition={{ duration: 0.8, delay: i * 0.05, ease: "easeOut" }}
@@ -396,21 +397,21 @@ export default function CrossCountryCompare() {
                         </div>
 
                         <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs">
-                          <span className="text-text-muted">
+                          <span className="text-fg-muted">
                             {t.compareCountries.localValueLabel}{" "}
-                            <span className="text-text-secondary font-medium tabular-nums">
+                            <span className="text-fg/80 font-medium tabular-nums">
                               {formatCurrency(r.localAmount, r.country.currency, true)}
                             </span>
                           </span>
                           {r.pppEquivalent !== null && r.country.code !== "US" && (
-                            <span className="text-text-muted">
+                            <span className="text-fg-muted">
                               {interpolate(t.compareCountries.buyingPowerTemplate, {
                                 amount: formatCurrency(r.pppEquivalent, "USD", true),
                               })}
                             </span>
                           )}
                           {r.thresholdToNext !== null && r.thresholdToNextLabel !== null && (
-                            <span className="text-text-muted">
+                            <span className="text-fg-muted">
                               {interpolate(t.compareCountries.needTemplate, {
                                 amount: formatCurrency(
                                   r.thresholdToNext,
@@ -426,15 +427,15 @@ export default function CrossCountryCompare() {
 
                       {/* Percentile number */}
                       <div className="text-right flex-shrink-0">
-                        <p className="text-2xl sm:text-3xl font-bold text-accent-periwinkle tabular-nums">
-                          {r.percentile.toFixed(1)}
-                          <span className="text-sm font-normal text-text-muted">
+                        <p className="text-2xl sm:text-3xl font-bold text-accent-text tabular-nums">
+                          {fmtNumber(locale, r.percentile, 1)}
+                          <span className="text-sm font-normal text-fg-muted">
                             {t.compareCountries.percentileSuffix}
                           </span>
                         </p>
-                        <p className="text-text-muted text-[10px] mt-0.5">
+                        <p className="text-fg-muted text-[10px] mt-0.5">
                           {interpolate(t.compareCountries.richerThanTemplate, {
-                            pct: r.percentile.toFixed(1),
+                            pct: fmtNumber(locale, r.percentile, 1),
                           })}
                         </p>
                       </div>
@@ -457,9 +458,9 @@ export default function CrossCountryCompare() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.5 }}
-                      className="bg-gradient-to-br from-accent-periwinkle/8 to-accent-lavender/8 border border-accent-periwinkle/15 rounded-xl p-5 text-center mt-6"
+                      className="bg-gradient-to-br from-accent/8 to-cat-6/8 border border-accent/15 rounded-xl p-5 text-center mt-6"
                     >
-                      <p className="text-text-secondary text-sm">{insight}</p>
+                      <p className="text-fg/80 text-sm">{insight}</p>
                     </m.div>
                   );
                 })()}
@@ -469,7 +470,7 @@ export default function CrossCountryCompare() {
                 key="invalid"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="text-center text-text-muted text-sm"
+                className="text-center text-fg-muted text-sm"
               >
                 {t.compareCountries.invalidNumber}
               </m.p>
@@ -481,10 +482,10 @@ export default function CrossCountryCompare() {
                 transition={{ delay: 0.4 }}
                 className="text-center py-12"
               >
-                <p className="text-text-muted text-sm mb-2">
+                <p className="text-fg-muted text-sm mb-2">
                   {t.compareCountries.enterToCompare}
                 </p>
-                <p className="text-text-muted text-xs">
+                <p className="text-fg-muted text-xs">
                   {(() => {
                     const tpl = t.compareCountries.tipTemplate;
                     const placeholder = "{calculatorLink}";
@@ -497,7 +498,7 @@ export default function CrossCountryCompare() {
                         {before}
                         <Link
                           href={localePath(locale, "/")}
-                          className="text-accent-periwinkle hover:underline"
+                          className="text-accent-text hover:underline"
                         >
                           {t.compareCountries.tipCalculatorLinkLabel}
                         </Link>
@@ -512,13 +513,13 @@ export default function CrossCountryCompare() {
 
           {/* Methodology note */}
           <div className="mt-12 text-center">
-            <p className="text-text-muted text-xs">
+            <p className="text-fg-muted text-xs">
               {t.compareCountries.methodologyNote}
             </p>
-            <p className="text-text-muted text-xs mt-1">
+            <p className="text-fg-muted text-xs mt-1">
               <Link
                 href={localePath(locale, "/methodology")}
-                className="text-accent-periwinkle hover:underline"
+                className="text-accent-text hover:underline"
               >
                 {t.compareCountries.readMethodology}
               </Link>

@@ -68,20 +68,20 @@ function ConfidenceBar({
               : t.refine.precisionVeryPrecise;
   const color =
     pct <= 20
-      ? "bg-accent-rose/60"
+      ? "bg-accent/60"
       : pct <= 40
-        ? "bg-accent-amber/60"
-        : "bg-accent-sage/60";
+        ? "bg-warning/60"
+        : "bg-cat-2/60";
 
   return (
     <div className="flex items-center gap-2">
-      <div className="flex-1 h-1.5 rounded-full bg-border-subtle overflow-hidden">
+      <div className="flex-1 h-1.5 rounded-full bg-hairline overflow-hidden">
         <div
           className={`h-full rounded-full transition-all duration-500 ${color}`}
           style={{ width: `${Math.max(5, pct)}%` }}
         />
       </div>
-      <span className="text-xs text-text-muted whitespace-nowrap tabular-nums">
+      <span className="text-xs text-fg-muted whitespace-nowrap tabular-nums">
         {label} ({filled}/{MAX_FACTORS})
       </span>
     </div>
@@ -100,10 +100,10 @@ function ToggleChip({
   readonly variant?: "positive" | "negative" | "neutral";
 }) {
   const activeStyles = {
-    positive: "bg-accent-sage/20 text-accent-sage border-accent-sage/30",
-    negative: "bg-accent-rose/20 text-accent-rose border-accent-rose/30",
+    positive: "bg-cat-2/20 text-cat-2 border-cat-2/30",
+    negative: "bg-accent/20 text-accent-text border-accent/30",
     neutral:
-      "bg-accent-periwinkle/20 text-accent-periwinkle border-accent-periwinkle/30",
+      "bg-accent/20 text-accent-text border-accent/30",
   };
 
   return (
@@ -113,7 +113,7 @@ function ToggleChip({
       className={`px-3 py-1.5 rounded-full text-[11px] font-medium border transition-all cursor-pointer ${
         active
           ? activeStyles[variant]
-          : "bg-bg-primary text-text-muted border-border-subtle hover:text-text-secondary hover:border-text-muted/30"
+          : "bg-surface text-fg-muted border-hairline hover:text-fg/80 hover:border-fg-muted/30"
       }`}
     >
       {label}
@@ -134,8 +134,8 @@ function SegmentedButtons({
 }) {
   const activeClass =
     variant === "negative"
-      ? "bg-accent-rose/15 text-accent-rose border-accent-rose/30"
-      : "bg-accent-periwinkle/15 text-accent-periwinkle border-accent-periwinkle/30";
+      ? "bg-accent/15 text-accent-text border-accent/30"
+      : "bg-accent/15 text-accent-text border-accent/30";
 
   return (
     <div className="flex flex-wrap gap-1">
@@ -147,7 +147,7 @@ function SegmentedButtons({
           className={`px-2 py-1 rounded-md text-xs font-medium border transition-all cursor-pointer ${
             value === val
               ? activeClass
-              : "bg-bg-primary text-text-muted border-border-subtle hover:text-text-secondary"
+              : "bg-surface text-fg-muted border-hairline hover:text-fg/80"
           }`}
         >
           {label}
@@ -174,7 +174,7 @@ function SmallInput({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-xs text-text-muted mb-0.5">
+      <label htmlFor={id} className="block text-xs text-fg-muted mb-0.5">
         {label}
       </label>
       <input
@@ -187,7 +187,7 @@ function SmallInput({
           onChange(cleaned);
         }}
         placeholder={placeholder}
-        className="w-full px-2.5 py-1.5 rounded-lg text-sm bg-bg-primary border border-border-subtle text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-periwinkle/40 transition-colors tabular-nums"
+        className="w-full px-2.5 py-1.5 rounded-lg text-sm bg-surface border border-hairline text-fg placeholder:text-fg-muted focus:outline-none focus:border-accent/40 transition-colors tabular-nums"
       />
     </div>
   );
@@ -195,7 +195,7 @@ function SmallInput({
 
 function SectionLegend({ children }: { readonly children: string }) {
   return (
-    <legend className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider mb-2">
+    <legend className="text-[11px] font-semibold text-fg/80 uppercase tracking-wider mb-2">
       {children}
     </legend>
   );
@@ -214,18 +214,18 @@ function FactorImpactSummary({
   const downFactors = impacts.filter((i) => i.direction === "down");
 
   return (
-    <div className="pt-3 border-t border-border-subtle space-y-2">
-      <p className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">
+    <div className="pt-3 border-t border-hairline space-y-2">
+      <p className="text-[11px] font-semibold text-fg/80 uppercase tracking-wider">
         {t.refine.factorImpactTitle}
       </p>
       {upFactors.length > 0 && (
         <div className="space-y-1">
           {upFactors.map((f) => (
             <div key={f.key} className="flex items-start gap-2 text-xs">
-              <span className="text-accent-sage mt-0.5 flex-shrink-0" aria-hidden="true">↑</span>
+              <span className="text-cat-2 mt-0.5 flex-shrink-0" aria-hidden="true">↑</span>
               <div>
-                <span className="font-medium text-accent-sage">{f.label}</span>
-                <span className="text-text-muted ml-1">— {f.reason}</span>
+                <span className="font-medium text-cat-2">{f.label}</span>
+                <span className="text-fg-muted ml-1">— {f.reason}</span>
               </div>
             </div>
           ))}
@@ -235,10 +235,10 @@ function FactorImpactSummary({
         <div className="space-y-1">
           {downFactors.map((f) => (
             <div key={f.key} className="flex items-start gap-2 text-xs">
-              <span className="text-accent-rose mt-0.5 flex-shrink-0" aria-hidden="true">↓</span>
+              <span className="text-accent-text mt-0.5 flex-shrink-0" aria-hidden="true">↓</span>
               <div>
-                <span className="font-medium text-accent-rose">{f.label}</span>
-                <span className="text-text-muted ml-1">— {f.reason}</span>
+                <span className="font-medium text-accent-text">{f.label}</span>
+                <span className="text-fg-muted ml-1">— {f.reason}</span>
               </div>
             </div>
           ))}
@@ -272,25 +272,25 @@ export default function IncomeRefinementPanel({
   );
 
   return (
-    <div className="mt-3 rounded-xl border border-border-subtle overflow-hidden transition-all duration-300">
+    <div className="mt-3 rounded-xl border border-hairline overflow-hidden transition-all duration-300">
       {/* Header / toggle */}
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="w-full flex items-center justify-between px-4 py-3 bg-bg-card hover:bg-bg-secondary/60 transition-colors cursor-pointer"
+        className="w-full flex items-center justify-between px-4 py-3 bg-surface-raised hover:bg-surface-sunken/60 transition-colors cursor-pointer"
       >
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-text-secondary">
+          <span className="text-xs font-medium text-fg/80">
             {t.refine.panelToggle}
           </span>
           {filled > 0 && (
-            <span className="text-xs tabular-nums text-accent-periwinkle bg-accent-periwinkle/10 px-1.5 py-0.5 rounded-full">
+            <span className="text-xs tabular-nums text-accent-text bg-accent/10 px-1.5 py-0.5 rounded-full">
               ±{spreadPct}%
             </span>
           )}
         </div>
-        <div className="flex items-center gap-2 text-text-muted">
+        <div className="flex items-center gap-2 text-fg-muted">
           {filled > 0 && !isOpen && (
             <span className="text-xs tabular-nums">
               {interpolate(t.refine.factorsCountTemplate, { count: filled })}
@@ -307,7 +307,7 @@ export default function IncomeRefinementPanel({
         }`}
       >
         <div className="overflow-hidden">
-          <div className="px-4 pb-4 pt-2 space-y-4 bg-bg-card border-t border-border-subtle">
+          <div className="px-4 pb-4 pt-2 space-y-4 bg-surface-raised border-t border-hairline">
             <ConfidenceBar filled={filled} t={t} />
 
             {/* ── Demographics ── */}
@@ -339,7 +339,7 @@ export default function IncomeRefinementPanel({
 
               {/* Education */}
               <div className="mb-2">
-                <span className="block text-xs text-text-muted mb-1">
+                <span className="block text-xs text-fg-muted mb-1">
                   {t.refine.fieldEducation}
                 </span>
                 <SegmentedButtons
@@ -357,7 +357,7 @@ export default function IncomeRefinementPanel({
 
               {/* Employment type */}
               <div className="mb-2">
-                <span className="block text-xs text-text-muted mb-1">
+                <span className="block text-xs text-fg-muted mb-1">
                   {t.refine.fieldEmployment}
                 </span>
                 <SegmentedButtons
@@ -376,7 +376,7 @@ export default function IncomeRefinementPanel({
 
               {/* Marital status */}
               <div>
-                <span className="block text-xs text-text-muted mb-1">
+                <span className="block text-xs text-fg-muted mb-1">
                   {t.refine.fieldMaritalStatus}
                 </span>
                 <SegmentedButtons
@@ -398,7 +398,7 @@ export default function IncomeRefinementPanel({
               <SectionLegend>{t.refine.legendFinancialProfile}</SectionLegend>
 
               <div className="mb-2">
-                <span className="block text-xs text-text-muted mb-1">
+                <span className="block text-xs text-fg-muted mb-1">
                   {t.refine.fieldSavingsHabit}
                 </span>
                 <SegmentedButtons
@@ -538,7 +538,7 @@ export default function IncomeRefinementPanel({
                 />
                 {factors.hasDebts && (
                   <div className="ml-1">
-                    <span className="block text-xs text-text-muted mb-1">
+                    <span className="block text-xs text-fg-muted mb-1">
                       {t.refine.debtLevelLabel}
                     </span>
                     <SegmentedButtons
@@ -561,7 +561,7 @@ export default function IncomeRefinementPanel({
             <FactorImpactSummary impacts={impacts} t={t} />
 
             {/* Methodology note */}
-            <p className="text-xs text-text-muted/70 leading-relaxed pt-2 border-t border-border-subtle">
+            <p className="text-xs text-fg-muted/70 leading-relaxed pt-2 border-t border-hairline">
               {interpolate(t.refine.methodologyNoteTemplate, {
                 spreadPct,
               })}

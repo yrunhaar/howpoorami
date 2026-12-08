@@ -38,13 +38,13 @@ export default function FaqContent({ content, locale }: FaqContentProps) {
         dangerouslySetInnerHTML={{ __html: buildFaqJsonLd(content.items) }}
       />
 
-      <main className="bg-bg-primary text-text-primary min-h-screen pt-20 pb-16 px-4">
+      <main className="bg-surface text-fg pt-10 sm:pt-16 pb-24 px-4">
         <article className="max-w-3xl mx-auto">
-          <h1 className="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl font-bold mb-4">
+          <h1 className="font-[family-name:var(--family-display)] text-3xl sm:text-4xl font-bold mb-4">
             {content.h1}
           </h1>
 
-          <p className="text-text-secondary text-lg leading-relaxed mb-10">
+          <p className="text-fg/80 text-lg leading-relaxed mb-10">
             {content.intro}
           </p>
 
@@ -52,18 +52,18 @@ export default function FaqContent({ content, locale }: FaqContentProps) {
             {content.items.map((item) => (
               <details
                 key={item.question}
-                className="group border border-text-secondary/20 rounded-lg"
+                className="group border border-fg/20 rounded-lg"
               >
-                <summary className="cursor-pointer select-none px-5 py-4 font-[family-name:var(--font-heading)] text-lg font-bold list-none flex items-center justify-between gap-4">
+                <summary className="cursor-pointer select-none px-5 py-4 font-[family-name:var(--family-display)] text-lg font-bold list-none flex items-center justify-between gap-4">
                   <span>{item.question}</span>
                   <span
-                    className="shrink-0 text-text-secondary transition-transform duration-200 group-open:rotate-45"
+                    className="shrink-0 text-fg/80 transition-transform duration-200 group-open:rotate-45"
                     aria-hidden="true"
                   >
                     +
                   </span>
                 </summary>
-                <div className="px-5 pb-5 text-text-secondary leading-relaxed">
+                <div className="px-5 pb-5 text-fg/80 leading-relaxed">
                   {item.answer}
                 </div>
               </details>
@@ -73,19 +73,19 @@ export default function FaqContent({ content, locale }: FaqContentProps) {
           <nav className="flex gap-6 text-sm mt-12" aria-label="Related pages">
             <Link
               href={localePath(locale, "/")}
-              className="text-accent-periwinkle hover:underline"
+              className="text-accent-text hover:underline"
             >
               {content.relatedNav.backToCalculator}
             </Link>
             <Link
               href={localePath(locale, "/about")}
-              className="text-accent-periwinkle hover:underline"
+              className="text-accent-text hover:underline"
             >
               {content.relatedNav.about}
             </Link>
             <Link
               href={localePath(locale, "/methodology")}
-              className="text-accent-periwinkle hover:underline"
+              className="text-accent-text hover:underline"
             >
               {content.relatedNav.methodology}
             </Link>

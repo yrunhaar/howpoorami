@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "../family/styles/tokens.css";
 @import "../site/accent.css";
-@import "../site/legacy-aliases.css";
 
 /* ==========================================================================
  * Theme model
@@ -21,15 +20,6 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
-/* Animation safety: ensure content is visible even if Framer Motion stalls.
- * TODO(design phase 3): remove with framer-motion; never SSR opacity: 0. */
-@keyframes ensure-visible {
-  to { opacity: 1; transform: none; }
-}
-main [style*="opacity"] {
-  animation: ensure-visible 0s 2s forwards;
-}
-
 @keyframes dropdown-in {
   from { opacity: 0; transform: scaleY(0.95) translateY(-4px); }
   to { opacity: 1; transform: scaleY(1) translateY(0); }
@@ -44,11 +34,6 @@ main [style*="opacity"] {
   box-shadow: var(--elev-1);
 }
 
-.stat-callout {
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
 .section-divider {
   border: none;
   height: 1px;
@@ -61,4 +46,26 @@ main [style*="opacity"] {
   );
   margin: 3rem auto;
   max-width: 12rem;
+}
+
+/* ==========================================================================
+ * Result motion (design spec section 5). Reduced motion renders the final state:
+ * tokens.css zeroes animation and transition durations under prefers-reduced-motion.
+ * ========================================================================== */
+@keyframes you-drop {
+  from { transform: translate(-50%, -12px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+.you-pin { animation: you-drop var(--dur-slow) var(--ease-pop) 200ms both; }
+
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bar-fill { transform-origin: left center; animation: bar-grow 480ms var(--ease-out) both; }
+
+@keyframes skeleton-shimmer { 0% { opacity: 1; } 50% { opacity: 0.55; } 100% { opacity: 1; } }
+.skeleton { animation: skeleton-shimmer 1.4s var(--ease-in-out) infinite; }
+
+/* Keyboard users: visible focus on every interactive element. */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }

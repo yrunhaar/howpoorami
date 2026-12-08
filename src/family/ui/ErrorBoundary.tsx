@@ -31,13 +31,13 @@ export default class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         this.props.fallback ?? (
-          <div className="rounded-xl border border-border-subtle bg-bg-card p-8 text-center">
-            <p className="text-text-secondary text-lg">
+          <div className="rounded-xl border border-hairline bg-surface-raised p-8 text-center">
+            <p className="text-fg/80 text-lg">
               Something went wrong loading this section.
             </p>
             <button
               onClick={() => this.setState({ hasError: false })}
-              className="mt-4 px-4 py-2 rounded-lg bg-accent-periwinkle/20 text-accent-periwinkle text-sm font-medium hover:bg-accent-periwinkle/30 transition-colors cursor-pointer"
+              className="mt-4 px-4 py-2 rounded-lg bg-accent/20 text-accent-text text-sm font-medium hover:bg-accent/30 transition-colors cursor-pointer"
             >
               Try again
             </button>
