@@ -5,7 +5,7 @@
 import type { Router } from "../i18n/routes";
 import type { LocaleCode } from "../i18n/locales";
 
-export type PageKind = "core" | "country" | "data" | "changelog" | "guide" | "guides-hub";
+export type PageKind = "core" | "country" | "data" | "changelog" | "guide" | "guides-hub" | "insight" | "insights-hub" | "landing";
 
 export interface ManifestEntry {
   readonly key: string;

@@ -15,6 +15,8 @@ const SECTIONS: readonly { readonly title: string; readonly pick: (e: ManifestEn
   { title: "Data", pick: (e) => e.kind === "data" || e.kind === "changelog" },
   { title: "Methodology", pick: (e) => e.key === "methodology" },
   { title: "Guides", pick: (e) => e.kind === "guide" || e.kind === "guides-hub" },
+  { title: "Insights", pick: (e) => e.kind === "insight" || e.kind === "insights-hub" },
+  { title: "Calculators", pick: (e) => e.kind === "landing" },
 ];
 
 export function buildLlmsTxt(input: LlmsInput): string {

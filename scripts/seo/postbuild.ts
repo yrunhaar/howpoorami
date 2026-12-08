@@ -71,7 +71,7 @@ async function renderOg(): Promise<number> {
   let n = 0;
   for (const e of entries.filter((x) => x.og === "own")) {
     // Guide cards stay English (translated guides point at /og/en/ and the title text is English).
-    const ogLocales = e.kind === "guide" || e.kind === "guides-hub" ? e.locales.filter((l) => l === "en") : e.locales;
+    const ogLocales = e.kind === "guide" || e.kind === "guides-hub" || e.kind === "insight" || e.kind === "insights-hub" || e.kind === "landing" ? e.locales.filter((l) => l === "en") : e.locales;
     for (const locale of ogLocales) {
       const dict = getDictionary(locale);
       const brand = dict.meta.siteName;

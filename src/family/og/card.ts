@@ -43,15 +43,29 @@ export function fontStack(locale: string): { readonly text: string; readonly dis
   return { text: cjk ? `${cjk}, Inter` : "Inter", display: cjk ? `Fraunces, ${cjk}` : "Fraunces" };
 }
 
+/** Width in Latin-glyph units: CJK and full-width glyphs are about twice as wide as Latin ones. */
+export function visualLength(text: string): number {
+  let n = 0;
+  for (const ch of text) n += /[\u1100-\u11ff\u2e80-\ua4cf\uac00-\ud7af\uf900-\ufaff\ufe30-\ufe6f\uff00-\uffef]/u.test(ch) ? 2 : 1;
+  return n;
+}
+
+/** Sentence size under the title: long or CJK sentences step down so two lines always fit in the box. */
+export function sentenceFontSize(sentence: string, hasNumber: boolean): number {
+  const base = hasNumber ? 40 : 34;
+  const n = visualLength(sentence);
+  return n <= 70 ? base : n <= 110 ? Math.round(base * 0.85) : Math.round(base * 0.72);
+}
+
 /** Shrink long titles so they stay inside the card. */
 export function titleFontSize(title: string): number {
-  const n = [...title].length;
+  const n = Math.ceil(visualLength(title));
   return n <= 28 ? 88 : n <= 48 ? 72 : n <= 80 ? 58 : 46;
 }
 
 /** Number size: long figures ("$123,456") step down so they never overflow the 1072px frame. */
 export function numberFontSize(n: string): number {
-  const len = [...n].length;
+  const len = Math.ceil(visualLength(n));
   return len <= 5 ? 200 : len <= 8 ? 168 : 128;
 }
 
@@ -67,7 +81,7 @@ export function ogCard(i: OgCardInput): OgNode {
     el("div", { display: "flex", flexDirection: "column" }, [
       el("div", { display: "flex", fontSize: hasNumber ? 36 : titleFontSize(i.title), fontFamily: hasNumber ? f.text : f.display, fontWeight: hasNumber ? 500 : 600, color: hasNumber ? MUTED : INK, lineHeight: 1.05 }, i.title),
       ...(hasNumber ? [el("div", { display: "flex", fontFamily: f.display, fontWeight: 600, fontSize: numberFontSize(i.number ?? ""), lineHeight: 1, letterSpacing: -4, color: i.accent }, i.number)] : []),
-      el("div", { display: "flex", marginTop: 20, fontSize: hasNumber ? 40 : 34, fontWeight: 500, lineHeight: 1.25, maxHeight: 100, overflow: "hidden", color: hasNumber ? INK : MUTED }, i.sentence),
+      el("div", { display: "flex", marginTop: 20, fontSize: sentenceFontSize(i.sentence, hasNumber), fontWeight: 500, lineHeight: 1.3, maxHeight: 130, overflow: "hidden", color: hasNumber ? INK : MUTED }, i.sentence),
     ]),
     ...(strip === null ? [] : [
       el("div", { display: "flex", position: "relative", width: 1072, height: 28, alignItems: "center" }, [

@@ -142,6 +142,36 @@ export function article(input: ArticleInput): JsonLdBlock {
   };
 }
 
+export function webApplication(input: { name: string; url: string; description: string; category: "FinanceApplication" | "EducationalApplication"; inLanguage: string }): JsonLdBlock {
+  return {
+    "@context": CTX, "@type": "WebApplication", "@id": `${input.url}#app`, name: input.name, url: input.url, description: input.description,
+    applicationCategory: input.category, operatingSystem: "Any", browserRequirements: "Requires JavaScript", inLanguage: input.inLanguage,
+    isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  };
+}
+
+export function aboutPage(input: { name: string; url: string; description: string; inLanguage: string; organization: JsonLdBlock }): JsonLdBlock {
+  const { "@context": _ctx, ...org } = input.organization;
+  return {
+    "@context": CTX, "@type": "AboutPage", "@id": `${input.url}#about`, name: input.name, url: input.url, description: input.description,
+    inLanguage: input.inLanguage, mainEntity: org,
+  };
+}
+
+export interface BlogPostingInput extends ArticleInput { readonly about?: string }
+
+export function blogPosting(input: BlogPostingInput): JsonLdBlock {
+  const { "@type": _t, "@id": _i, ...rest } = article(input);
+  return { ...rest, "@type": "BlogPosting", "@id": `${input.url}#post`, ...(input.about ? { about: input.about } : {}) } as JsonLdBlock;
+}
+
+export function blog(input: { name: string; url: string; description: string; inLanguage: string; posts: readonly { readonly title: string; readonly url: string }[] }): JsonLdBlock {
+  return {
+    "@context": CTX, "@type": "Blog", "@id": `${input.url}#blog`, name: input.name, url: input.url, description: input.description, inLanguage: input.inLanguage,
+    blogPost: input.posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: p.url })),
+  };
+}
+
 /** Build only from the FAQ that is visible on the page. */
 export function faqPage(qa: readonly { readonly q: string; readonly a: string }[]): JsonLdBlock {
   return {
