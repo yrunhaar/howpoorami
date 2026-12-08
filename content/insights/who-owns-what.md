@@ -43,7 +43,7 @@ The figures below are for 2024, the latest year WID publishes for wealth.
 | **World** | **42.3%** | **0.8%** | **81.9%** |
 
 *Source: WID.world, wealth shares of net personal wealth, adults, 2024. Full table for all 36 countries on
-the [rankings page](/rankings/top-1-share).*
+the [top 1% page](/top-1-percent).*
 
 Three things stand out.
 

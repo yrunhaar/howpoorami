@@ -7,8 +7,9 @@ import { LOCALE_CODES } from "@family/i18n/locales";
 import { loadInsights } from "@family/insights/loader";
 
 describe("intent landings (thin-page gate)", () => {
-  it("has 5 pages with unique slugs, FAQ >= 5, a data table and >= 300 words", () => {
+  it("has at least 12 pages with unique slugs, FAQ >= 5, a data table and >= 300 words", () => {
     expect(new Set(LANDINGS.map((l) => l.slug)).size).toBe(LANDINGS.length);
+    expect(LANDINGS.length).toBeGreaterThanOrEqual(12);
     for (const l of LANDINGS) {
       expect(l.faq.length, l.slug).toBeGreaterThanOrEqual(5);
       expect(l.sections.some((s) => s.table && s.table.rows.length >= 3), l.slug).toBe(true);
@@ -51,5 +52,24 @@ describe("insights content", () => {
     const posts = loadInsights(process.cwd());
     expect(posts.length).toBeGreaterThanOrEqual(2);
     for (const p of posts) { expect(p.sources.length).toBeGreaterThan(0); expect(p.faq.length).toBeGreaterThanOrEqual(2); }
+  });
+});
+
+describe("localized landings and About", () => {
+  it("covers every landing in the 7 non-English locales with complete copy", async () => {
+    const { landingCopy, NON_EN_LOCALES, LANDING_SLUGS } = await import("@/lib/landing-locale");
+    const { ABOUT_COPY } = await import("@/lib/about-locale-copy");
+    expect(NON_EN_LOCALES).toHaveLength(7);
+    expect(new Set(LANDING_SLUGS)).toEqual(new Set(LANDINGS.map((l) => l.slug)));
+    for (const loc of NON_EN_LOCALES) {
+      for (const slug of LANDING_SLUGS) {
+        const c = landingCopy(loc, slug);
+        expect(c.every((s) => s.trim().length > 5), `${loc}/${slug}`).toBe(true);
+        expect(c[1].length, `${loc}/${slug} description`).toBeLessThanOrEqual(200);
+      }
+      const a = ABOUT_COPY[loc];
+      expect(a.standards).toHaveLength(5);
+      expect(JSON.stringify(a)).not.toMatch(/\{\{|undefined/);
+    }
   });
 });

@@ -16,7 +16,7 @@ export default function LandingPage({ slug }: { readonly slug: string }) {
   return (
     <IntentLanding
       locale="en" siteUrl={SITE_URL} path={`/${l.slug}`} brand="How Poor Am I?" homeLabel="Home" title={l.title} description={l.description} category={l.category}
-      answer={l.answer} calculator={<LandingCalculator mode={l.mode} />} sections={l.sections} faqHeading="Frequently asked questions" faq={l.faq}
+      answer={l.answer} calculator={<LandingCalculator mode={l.mode} preset={l.preset} />} sections={l.sections} faqHeading="Frequently asked questions" faq={l.faq}
       relatedHeading="Keep exploring" related={l.related}
       footer={<PullQuote {...QUOTES.wir2022} sourceLabel="Source" />}
     />

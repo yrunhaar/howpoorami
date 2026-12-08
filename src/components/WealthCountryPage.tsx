@@ -5,6 +5,7 @@ import { ALL_COUNTRY_MAP, type AllCountryCode } from "@/data/countries-extended"
 import ProvenanceBadge from "@/components/ProvenanceBadge";
 import WealthInput from "@/components/WealthInput";
 import WealthSections from "@/components/WealthSections";
+import CountryCallouts from "@/components/CountryCallouts";
 import { MedianCard } from "@/components/MedianCard";
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
 import { interpolate } from "@/lib/i18n/dictionary";
@@ -72,6 +73,7 @@ export default function WealthCountryPage({ code, slug }: { readonly code: AllCo
       </div>
 
       <div className="mt-16">
+        <CountryCallouts country={country} name={name} />
         <WealthSections country={country} selectedCountry={code} userPercentile={percentile} />
       </div>
     </main>

@@ -27,6 +27,11 @@ export const LINK_LABELS: Readonly<Record<string, string>> = {
   "/how-rich-am-i": "How rich am I?", "/top-1-percent": "How much to be in the top 1%?", "/net-worth-percentile": "Net worth percentile calculator",
   "/united-states": "United States", "/netherlands": "Netherlands", "/south-africa": "South Africa", "/guides/income-vs-wealth": "Guide: income vs wealth",
   "/income-percentile-calculator": "Income percentile calculator", "/am-i-middle-class": "Am I middle class?",
+  "/how-much-am-i-worth": "How much am I worth?", "/median-net-worth": "Median net worth by country", "/top-10-percent": "Am I in the top 10%?",
+  "/compare-countries": "Compare countries", "/guides/ppp-explained": "Guide: PPP explained", "/guides/median-vs-mean-income": "Guide: median vs mean income",
+  "/india": "India", "/germany": "Germany", "/denmark": "Denmark", "/ireland": "Ireland", "/sweden": "Sweden", "/switzerland": "Switzerland", "/united-kingdom": "United Kingdom",
+  "/insights/average-vs-typical-wealth": "Why the average is richer than most", "/insights/who-owns-what": "Who owns what?", "/changelog": "Data changelog",
+  "/about#sources": "About: sources", "/about#corrections": "About: corrections",
   "howgreenami.org/insights/emissions-and-income": "howgreenami.org: emissions and income",
 };
 

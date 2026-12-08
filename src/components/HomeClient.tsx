@@ -32,10 +32,12 @@ interface HomeClientProps {
   readonly initialLocale?: string;
   /** Server-rendered "explore by topic" cards. */
   readonly topics?: ReactNode;
+  /** Server-rendered "other ways to ask" row linking the intent landings. */
+  readonly otherWays?: ReactNode;
 }
 
 /** Home: editorial hero with the calculator as the hero object, then countries, topics and FAQ. */
-export default function HomeClient({ topics }: HomeClientProps) {
+export default function HomeClient({ topics, otherWays }: HomeClientProps) {
   const [selectedCountry, setSelectedCountry] = useState<AllCountryCode>("US");
   const [globalCurrency, setGlobalCurrency] = useState("USD");
   const geoCountry = useGeoCountry();
@@ -109,6 +111,7 @@ export default function HomeClient({ topics }: HomeClientProps) {
         </div>
       </section>
 
+      {otherWays}
       <PurposeBlock heading={copy.purposeHeading} paragraphs={copy.purpose} learnHeading={copy.learnHeading} learn={copy.learn} />
       <PullQuote {...QUOTES.udhr} sourceLabel={copy.sourceLabel} />
 

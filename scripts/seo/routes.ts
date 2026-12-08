@@ -99,7 +99,7 @@ if (insightPosts.length > 0) {
 }
 for (const l of LANDINGS) {
   entries.push({
-    key: l.slug, kind: "landing", path: `/${l.slug}`, locales: ["en"], indexable: true, lastmod: l.updated, og: "own",
+    key: l.slug, kind: "landing", path: `/${l.slug}`, locales: LOCALE_CODES, indexable: true, lastmod: l.updated, og: "own",
     title: l.title, description: l.description, datasets: [], facts: 3, words: l.words, links: l.related.length,
   });
 }

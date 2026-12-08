@@ -30,3 +30,38 @@ export function medianMean(codes: readonly string[]) {
 export const money = (n: number, currency: string) => new Intl.NumberFormat("en", { style: "currency", currency, maximumFractionDigits: 0 }).format(n);
 export const countOf = () => rows().length;
 export const topOneRows = () => [...rows()].sort((a, b) => b.wealth.top1 - a.wealth.top1);
+
+// --- thresholds (added for the extended landing set) ---
+import { ALL_COUNTRY_MAP } from "@/data/countries-extended";
+import { GLOBAL_STATS, getWealthThresholds } from "@/data/wealth-data";
+import { getIncomePage } from "@/lib/income-page";
+
+/** Wealth thresholds (USD) per adult for the given countries: median, top 10%, top 1%, top 0.1%. */
+export function wealthThresholdRows(codes: readonly string[]) {
+  return codes.flatMap((iso2) => {
+    const country = ALL_COUNTRY_MAP[iso2]; const c = getCountryByIso2(iso2);
+    if (!country || !c) return [];
+    const t = getWealthThresholds(country);
+    return [{ name: c.forms.en.name, p50: t.p50, p90: t.p90, p99: t.p99, p999: t.p999 }];
+  });
+}
+
+/** Income thresholds (USD, pre-tax per adult): median and the 90th and 99th percentiles. */
+export function incomeThresholdRows(codes: readonly string[]) {
+  return codes.flatMap((iso2) => {
+    const m = getIncomePage(iso2); const c = getCountryByIso2(iso2);
+    const at = (p: number) => m?.thresholds.find((t) => t.p === p)?.usd;
+    return m && c && m.medianUsd && at(90) && at(99) ? [{ name: c.forms.en.name, p50: m.medianUsd, p90: at(90) as number, p99: at(99) as number, bottom50: m.shares?.bottom50 ?? 0 }] : [];
+  });
+}
+
+export const usd = (n: number) => money(n, "USD");
+export const giniRows = (codes: readonly string[]) =>
+  codes.flatMap((iso2) => {
+    const country = ALL_COUNTRY_MAP[iso2]; const c = getCountryByIso2(iso2);
+    return country && c ? [{ name: c.forms.en.name, gini: country.giniWealth, top1: country.wealthShares.top1, bottom50: country.wealthShares.bottom50 }] : [];
+  });
+export const giniRanked = (n: number) =>
+  giniRows(Object.keys(ALL_COUNTRY_MAP).filter((k) => k !== "GLOBAL")).sort((a, b) => b.gini - a.gini).slice(0, n);
+export const worldThresholds = () => getWealthThresholds(ALL_COUNTRY_MAP["GLOBAL"]);
+export { GLOBAL_STATS };

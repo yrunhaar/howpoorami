@@ -10,6 +10,7 @@ import { REGIONS } from "@/data/regions";
 import { useDictionary } from "@/components/LanguageProvider";
 import { interpolate } from "@/lib/i18n/dictionary";
 import { useLanguage } from "@/components/LanguageProvider";
+import IncomeBasisNote from "@/components/IncomeBasisNote";
 import { fmtNumber, fmtPercent } from "@family/lib/format";
 
 interface StatisticsSectionProps {
@@ -193,6 +194,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
             wealth: formatCurrency(avgTop1Local, cc, true),
           })}
         </p>
+        <IncomeBasisNote code={country.code} />
       </div>
 
       {/* Income vs Wealth comparison */}
