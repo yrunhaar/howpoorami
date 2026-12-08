@@ -1,14 +1,14 @@
 /**
- * Public surface for locale-aware comedic lines.
+ * Public surface for locale-aware context lines (data-bound, no jokes).
  *
  * Use `getPercentileLineFor(locale, percentile, country)` and
- * `getYearsToMatchLineFor(locale, years, name, formattedYears)` from any
+ * from any
  * client component that has access to the active locale via
  * `useLanguage()` from `@/components/LanguageProvider`.
  */
 
 import type { LocaleCode } from "@family/i18n/locales";
-import type { ComedicLines, PercentileTier, YearsTier } from "./types";
+import type { ComedicLines, PercentileTier } from "./types";
 import { en } from "./en";
 import { es } from "./es";
 import { de } from "./de";
@@ -33,7 +33,7 @@ function getLines(locale: LocaleCode): ComedicLines {
   return LINES[locale] ?? LINES.en;
 }
 
-function pickTier<T extends PercentileTier | YearsTier>(
+function pickTier<T extends PercentileTier>(
   tiers: readonly T[],
   value: number,
 ): T {
@@ -56,22 +56,9 @@ export function getPercentileLineFor(
   const { percentileTiers } = getLines(locale);
   const tier = pickTier(percentileTiers, percentile);
   const index = Math.abs(Math.floor((percentile * 7.3) % tier.lines.length));
-  return tier.lines[index].replace(/\{country\}/g, countryName);
-}
-
-/**
- * Locale-aware years-to-match line.
- */
-export function getYearsToMatchLineFor(
-  locale: LocaleCode,
-  years: number,
-  billionaireName: string,
-  formattedYears: string,
-): string {
-  const { yearsTiers } = getLines(locale);
-  const tier = pickTier(yearsTiers, years);
-  const index = Math.floor((years * 3.7) % tier.lines.length);
+  const below = Math.max(0, Math.min(100, Math.round(percentile)));
   return tier.lines[index]
-    .replace(/\{name\}/g, billionaireName)
-    .replace(/\{years\}/g, formattedYears);
+    .replace(/\{country\}/g, countryName)
+    .replace(/\{below\}/g, String(below))
+    .replace(/\{above\}/g, String(100 - below));
 }

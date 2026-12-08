@@ -19,6 +19,10 @@ import { UI_COPY } from "@family/i18n/ui-copy";
 import { fmtCurrency } from "@family/lib/format";
 import { getIncomePage } from "@/lib/income-page";
 import { getFaqContent } from "@/lib/i18n/content/faq";
+import { HOME_COPY } from "@/lib/i18n/content/home-copy";
+import { PullQuote } from "@family/ui/PullQuote";
+import { PurposeBlock } from "@family/ui/PurposeBlock";
+import { QUOTES } from "@/lib/quotes";
 
 const EXPLORE = ["US", "DE", "FR", "GB", "JP", "CN", "IN", "BR", "ZA", "NG", "MX", "ES"] as const;
 const H2 = "font-display text-3xl font-semibold text-fg sm:text-4xl";
@@ -37,6 +41,7 @@ export default function HomeClient({ topics }: HomeClientProps) {
   const geoCountry = useGeoCountry();
   const t = useDictionary();
   const { locale } = useLanguage();
+  const copy = HOME_COPY[locale];
   const ui = UI_COPY[locale];
   const faq = getFaqContent(locale);
 
@@ -59,21 +64,26 @@ export default function HomeClient({ topics }: HomeClientProps) {
       <section className="container-page pb-16 pt-10 sm:pb-24 sm:pt-16">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <header className="lg:col-span-6">
-            <p className="text-label mb-5 text-fg-muted">WID.world · World Bank PIP</p>
+            <p className="text-label mb-5 text-fg-muted">{copy.eyebrow} · WID.world · World Bank PIP</p>
             <h1
               className="font-display font-semibold leading-[1.02] tracking-tight text-fg text-balance text-[clamp(2.75rem,5.5vw+1rem,6rem)]"
               style={{ fontVariationSettings: '"SOFT" 60, "opsz" 144' }}
             >
               {t.home.h1}
             </h1>
-            <p className="mt-6 max-w-[36ch] text-xl leading-snug text-fg sm:text-2xl">{ui.heroValue}</p>
+            <p className="mt-6 max-w-[36ch] text-xl leading-snug text-fg sm:text-2xl">{copy.heroValue}</p>
+            <p className="mt-4 max-w-[52ch] leading-relaxed text-fg/80">{copy.heroSub}</p>
+            <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
+              <a href="#calculator" className="inline-flex min-h-11 items-center rounded-full bg-[color:var(--accent)] px-5 text-white hover:opacity-90">{copy.cta}</a>
+              <a href="#what-we-mean-by-poor" className="text-accent-text underline underline-offset-2">{copy.ctaSecondary}</a>
+            </p>
             <dl data-global-median className="mt-8 inline-flex flex-col gap-1 border-l-2 border-accent pl-4">
               <dt className="text-label text-fg-muted">{ui.globalMedian}</dt>
               <dd className="num font-display text-4xl font-semibold text-accent-text sm:text-5xl">{fmtCurrency(locale, globalMedian)}</dd>
             </dl>
             <ProvenanceBadge dataset="wid-wealth" />
           </header>
-          <div className="lg:col-span-6">
+          <div id="calculator" className="scroll-mt-24 lg:col-span-6">
             <CalculatorShell eyebrow={`1 · ${ui.stepCountry}  /  2 · ${ui.stepAmount}`} privacy={ui.privacy}>
               <div className="mb-6 flex flex-col items-start gap-3">
                 <CountrySelector selected={selectedCountry} onSelect={handleCountrySelect} />
@@ -98,6 +108,9 @@ export default function HomeClient({ topics }: HomeClientProps) {
           </div>
         </div>
       </section>
+
+      <PurposeBlock heading={copy.purposeHeading} paragraphs={copy.purpose} learnHeading={copy.learnHeading} learn={copy.learn} />
+      <PullQuote {...QUOTES.udhr} sourceLabel={copy.sourceLabel} />
 
       <section className="container-page border-t border-hairline py-16 sm:py-20">
         <h2 className={`${H2} mb-8`}>{ui.exploreCountries}</h2>
@@ -124,6 +137,10 @@ export default function HomeClient({ topics }: HomeClientProps) {
           <ChevronRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
         </Link>
       </section>
+
+      <PullQuote {...QUOTES.wir2022} sourceLabel={copy.sourceLabel} />
+      <PurposeBlock id="what-we-mean-by-poor" heading={copy.poorHeading} paragraphs={copy.poor} footer={<Link href={localePath(locale, "/about#what-we-believe")} className="text-accent-text underline underline-offset-2">{copy.beliefLink}</Link>} />
+      <PullQuote {...QUOTES.mandela} sourceLabel={copy.sourceLabel} />
 
       {topics ? (
         <section className="container-page border-t border-hairline py-16 sm:py-20">

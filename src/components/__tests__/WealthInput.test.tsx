@@ -16,7 +16,6 @@ vi.mock("@/lib/format", () => ({
 
 vi.mock("@/lib/i18n/content/comedic", () => ({
   getPercentileLineFor: vi.fn(() => "Not bad at all!"),
-  getYearsToMatchLineFor: vi.fn(() => "Take a long time."),
 }));
 
 vi.mock("@/lib/wealth-estimate", () => ({

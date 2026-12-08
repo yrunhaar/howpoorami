@@ -14,6 +14,8 @@ import { CATALOG } from "@/lib/catalog";
 import { countryMetadata, sectionMetadata } from "@/lib/page-meta";
 import { loadGuides } from "@family/guides/loader";
 import { GUIDES_HUB } from "@/lib/guides-hub";
+import { loadInsights, insightReviewed } from "@family/insights/loader";
+import { LANDINGS } from "@/lib/landings";
 import { lastmodOf } from "@family/seo/sitemap";
 import { assess } from "@family/seo/quality";
 import { countryQuality } from "@family/seo/page-model";
@@ -79,6 +81,27 @@ if (english.length > 0) {
       title: g.title, description: g.description, datasets: [], facts: 0, words: 0, links: g.related.length,
     });
   }
+}
+
+const insightPosts = loadInsights(process.cwd());
+if (insightPosts.length > 0) {
+  entries.push({
+    key: "insights", kind: "insights-hub", path: "/insights", locales: ["en"], indexable: true,
+    lastmod: insightPosts.map(insightReviewed).sort().at(-1) ?? TEMPLATE_VERSION, og: "own", title: "Insights", description: "Data-driven reads on how income and wealth are shared, built on open research data.",
+    datasets: [], facts: 0, words: 0, links: insightPosts.length,
+  });
+  for (const p of insightPosts) {
+    entries.push({
+      key: `insights-${p.slug}`, kind: "insight", path: `/insights/${p.slug}`, locales: ["en"], indexable: true, lastmod: insightReviewed(p), og: "own",
+      title: p.title, description: p.description, datasets: [], facts: 3, words: p.body.split(/\s+/).length, links: p.links.length,
+    });
+  }
+}
+for (const l of LANDINGS) {
+  entries.push({
+    key: l.slug, kind: "landing", path: `/${l.slug}`, locales: ["en"], indexable: true, lastmod: l.updated, og: "own",
+    title: l.title, description: l.description, datasets: [], facts: 3, words: l.words, links: l.related.length,
+  });
 }
 
 writeFileSync(join(process.cwd(), "src/generated/routes.json"), JSON.stringify(entries));

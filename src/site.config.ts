@@ -8,6 +8,10 @@ import { COUNTRIES, type Country } from "@family/i18n/countries";
 import { createRouter } from "@family/i18n/routes";
 
 export const SITE_URL = "https://howpoorami.org";
+/** Publisher text shown on About and in citations. The single place to change it; no placeholder may ship. */
+export const publisher = "an independent, non-commercial project";
+export const REPO_URL = "https://github.com/yrunhaar/howpoorami";
+
 export const SITE_OG_IMAGE = "/og/en/home.png";
 
 /** Top-level static pages (each has an English and a localized version). */
