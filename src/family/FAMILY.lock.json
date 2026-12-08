@@ -1,12 +1,12 @@
 {
   "version": "0.1.0",
-  "source_commit": "0e69bc65ca4ca6a135b6d3b9dca92cddba1d7cc9",
+  "source_commit": "b9e4cef43975cfb2d1686846f38466ad6cf12ad6",
   "files": {
     "scripts/family-sync.mjs": "c5c12ab25c72285ecca482e6832fa812f1efb4579995044a18fc62a3780f8c92",
     "src/family/brand/FamilyBar.tsx": "03644b37308a9054204f740224bcf1f2dab731b81c4c2fa0b4700af6ed8b96a3",
     "src/family/brand/Glyph.tsx": "00a162eeb3e875f5b41a7dc1ce2aabcf062b7865092f4777465747d2e77e1656",
     "src/family/brand/Wordmark.tsx": "51f5cb524e2591b0680a51a07be208c02e4705ecf082b61d59684891d9bd063d",
-    "src/family/fonts.ts": "2ad33a7cfc75bcdce643a5d9bc156fd9c7fe3c2573ebc15b4b7707430895d4b4",
+    "src/family/fonts.ts": "6d3c3501884cc7ff611ef20c7fe002910fe972810f7fa953e69ea8fa419b1713",
     "src/family/i18n/chrome.ts": "39e7e7c542c88f7e23d8e14b832af2301b3314b0710cfe358e63e8a8d7a88da7",
     "src/family/i18n/countries.test.ts": "810828f0f387c3bdc963a8ab4e35d0711aeebdbba5ae06dec374fa363c2d7a28",
     "src/family/i18n/countries.ts": "b5980ce0367d1b7685ae6736a28f21d798443ed75f8f0219185fe73c78259580",
