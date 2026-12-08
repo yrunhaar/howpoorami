@@ -11,6 +11,7 @@ import { SITE_URL } from "@/site.config";
 import { resolveCountryCode } from "@/lib/seo";
 import { getIncomePage } from "@/lib/income-page";
 import { DATA_PAGES } from "@family/i18n/data-pages";
+import { BILLIONAIRE_COPY } from "@/features/billionaires/copy";
 
 type Meta = Dictionary["meta"];
 
@@ -44,6 +45,10 @@ export function sectionMetadata(locale: LocaleCode, section: string): Metadata {
   if (section === "data" || section === "changelog") {
     const c = DATA_PAGES[locale][section];
     return buildMetadata({ ...common, title: c.title, description: c.description, ogImage: `/og/${locale}/${section === "data" ? "data" : "home"}.png` });
+  }
+  if (section === "how-long") {
+    const c = BILLIONAIRE_COPY[locale];
+    return buildMetadata({ ...common, title: c.metaTitle, description: c.metaDescription });
   }
   const keys = SECTION_KEYS[section];
   if (!keys) return {};

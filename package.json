@@ -15,7 +15,7 @@
     "test:watch": "vitest",
     "data:refresh": "tsx --tsconfig tsconfig.json scripts/data/refresh.ts",
     "data:verify": "tsx --tsconfig tsconfig.json scripts/data/verify.ts",
-    "data:generate": "tsx --tsconfig tsconfig.json scripts/data/generate.ts && tsx --tsconfig tsconfig.json scripts/data/catalog.ts && tsx --tsconfig tsconfig.json scripts/seo/routes.ts",
+    "data:generate": "tsx --tsconfig tsconfig.json scripts/data/generate.ts && tsx --tsconfig tsconfig.json scripts/data/catalog.ts && tsx --tsconfig tsconfig.json scripts/data/billionaires.ts && tsx --tsconfig tsconfig.json scripts/seo/routes.ts",
     "predev": "pnpm data:generate",
     "pretest": "pnpm data:generate",
     "seo:routes": "tsx --tsconfig tsconfig.json scripts/seo/routes.ts",

@@ -1,0 +1,17 @@
+{
+  "dataset": "forbes-rtb",
+  "source_id": "forbes-rtb",
+  "source_url": "https://github.com/komed3/rtb-api",
+  "licence": "MIT (komed3/rtb-api); underlying estimates by Forbes",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-12-08",
+  "sha256": "6020fd023fc99763e02fa1ae27593275b6f3a918f6dcb5ed05daeabb1d599b7b",
+  "snapshot_sha256": "d7113471804317cb1c4e8aef8d1ac736b940a5031c80161aec8be7de94b83b96",
+  "rows": 79,
+  "countries": 79,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

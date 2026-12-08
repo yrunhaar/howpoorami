@@ -76,8 +76,8 @@ describe("legacy redirect map", () => {
     expect(lines).toContain("/en/de /germany 301");
     expect(lines).toContain("/us /united-states 301");
     expect(lines).toContain("/fr/us /fr/united-states 301");
-    expect(lines).toContain("/how-long/us /compare-countries 301");
-    expect(lines).toContain("/de/how-long /de/compare-countries 301");
+    expect(lines).toContain("/how-long/us /how-long 301");
+    expect(lines).toContain("/de/how-long/at /de/how-long 301");
     expect(lines).toContain("/de/de /de/germany 301");
   });
 

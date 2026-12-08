@@ -17,6 +17,7 @@ export const SITE_OG_IMAGE = "/og/en/home.png";
 /** Top-level static pages (each has an English and a localized version). */
 export const SECTIONS = [
   "compare-countries",
+  "how-long",
   "report",
   "map",
   "about",
@@ -29,8 +30,8 @@ export const SECTIONS = [
 /** Sections that also have a `/{section}/{country}` page. */
 export const NESTED_COUNTRY_SECTIONS = [] as const;
 
-/** Removed features: legacy section -> nearest relevant page (301). The billionaire comparison has no open source. */
-export const REMOVED_SECTIONS: Readonly<Record<string, string>> = { "how-long": "/compare-countries" };
+/** Legacy per-country sections that now fold into one page: `/how-long/{country}` -> `/how-long` (301). The billionaire comparison is sourced from Forbes RTB via komed3/rtb-api. */
+export const REMOVED_SECTIONS: Readonly<Record<string, string>> = { "how-long": "/how-long" };
 
 /**
  * Which countries get pages: those with sourced wealth data (WID, quality > 0,

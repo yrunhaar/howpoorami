@@ -7,3 +7,4 @@
 {"date":"2026-12-08","dataset":"wb-cpi","source_id":"wb-cpi","vintage_from":null,"vintage_to":"y2025","kind":"added","changes":0,"rows":192}
 {"date":"2026-12-08","dataset":"wb-pop","source_id":"wb-pop","vintage_from":null,"vintage_to":"y2025","kind":"added","changes":0,"rows":217}
 {"date":"2026-12-08","dataset":"wb-ppp","source_id":"wb-ppp","vintage_from":null,"vintage_to":"y2025","kind":"added","changes":0,"rows":208}
+{"date":"2026-12-08","dataset":"forbes-rtb","source_id":"forbes-rtb","vintage_from":null,"vintage_to":"2026-12-08","kind":"added","changes":0,"rows":79}
