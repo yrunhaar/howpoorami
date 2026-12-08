@@ -6,9 +6,10 @@
  *   - every external markdown link in the body matches a declared source URL.
  */
 import type { GuideSource } from "./schema";
+import { HTTP_URL_SRC } from "../urlPattern";
 
 export const CITE_RE = /\[\[(\d+)\]\]/g;
-const LINK_RE = /\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/g;
+const LINK_RE = new RegExp(`\\[[^\\]]*\\]\\((${HTTP_URL_SRC})\\)`, "g");
 
 const norm = (u: string) => u.replace(/\/+$/, "");
 

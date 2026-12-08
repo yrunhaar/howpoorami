@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { slugify } from "../guides/loader";
+import { MD_LINK_SRC } from "../urlPattern";
 
 /** Minimal, safe markdown renderer for insights: H2/H3, paragraphs, lists, tables, bold, italic, code, links. No raw HTML, no MDX. */
 function inline(text: string, key: string): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+  const re = new RegExp(`(\\*\\*[^*]+\\*\\*|\\*[^*]+\\*|\`[^\`]+\`|${MD_LINK_SRC})`, "g");
   let last = 0; let i = 0;
   for (const m of text.matchAll(re)) {
     if (m.index > last) out.push(text.slice(last, m.index));
@@ -13,7 +14,7 @@ function inline(text: string, key: string): ReactNode[] {
     if (t.startsWith("**")) out.push(<strong key={k} className="font-semibold text-fg">{t.slice(2, -2)}</strong>);
     else if (t.startsWith("`")) out.push(<code key={k} className="font-mono text-[0.9em]">{t.slice(1, -1)}</code>);
     else if (t.startsWith("[")) {
-      const [, label, href] = /\[([^\]]+)\]\(([^)]+)\)/.exec(t) ?? [];
+      const [, label, href] = /^\[([^\]]+)\]\((.+)\)$/.exec(t) ?? [];
       out.push(href.startsWith("http")
         ? <a key={k} href={href} rel="noopener noreferrer" target="_blank" className="text-[color:var(--accent)] underline underline-offset-2">{label}</a>
         : <Link key={k} href={href} className="text-[color:var(--accent)] underline underline-offset-2">{label}</Link>);

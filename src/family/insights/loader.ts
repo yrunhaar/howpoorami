@@ -4,6 +4,7 @@ import { join } from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
 import { readingMinutes } from "../guides/loader";
+import { HTTP_URL_SRC, httpUrlRe } from "../urlPattern";
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
@@ -52,8 +53,8 @@ export function parseInsight(raw: string, locale = "en"): Insight {
   const srcS = section(body, "Sources"); body = srcS.rest.trim();
   const faq = [...faqS.text.matchAll(/\*\*(.+?\?)\*\*\s+([\s\S]+?)(?=\n\s*\n\*\*|$)/g)].map((m) => ({ q: m[1].trim(), a: m[2].replace(/\s+/g, " ").trim() }));
   const sources = srcS.text.split("\n").map((l) => l.replace(/^\d+\.\s*/, "").trim()).filter(Boolean).flatMap((text) => {
-    const u = /https?:\/\/[^\s)]+/.exec(text);
-    return u ? [{ text: text.replace(/,?\s*https?:\/\/[^\s)]+/, "").replace(/\s+\(accessed/, " (accessed"), url: u[0].replace(/[.,;]+$/, "") }] : [];
+    const u = httpUrlRe().exec(text);
+    return u ? [{ text: text.replace(new RegExp(`,?\\s*${HTTP_URL_SRC}`), "").replace(/\s+\(accessed/, " (accessed"), url: u[0].replace(/[.,;]+$/, "") }] : [];
   });
   if (sources.length === 0) throw new Error(`insight ${fm.data.slug}: needs a Sources section with at least one https URL`);
   const inShortM = /^\*\*In short:\*\*\s*([\s\S]+?)(?=\n\s*\n)/m.exec(body);
