@@ -77,4 +77,16 @@ describe("shipped content", () => {
       }
     }
   });
+
+  it("guide JSON-LD uses the BCP47 tag from the locale table", async () => {
+    const { guideJsonLd, GUIDE_LABELS_EN } = await import("./GuideArticle");
+    const { loadGuides } = await import("./loader");
+    const { LOCALES, LOCALE_CODES } = await import("../i18n/locales");
+    const guide = loadGuides(process.cwd(), true)[0]!;
+    const chrome = { siteUrl: "https://example.org", brand: "X", ogImage: "/og.png", logo: "/logo.png", labels: GUIDE_LABELS_EN };
+    for (const locale of LOCALE_CODES) {
+      expect(guideJsonLd(guide, chrome, locale)[0]).toMatchObject({ inLanguage: LOCALES[locale].bcp47 });
+    }
+    expect(guideJsonLd(guide, chrome, "zh-cn")[0]).toMatchObject({ inLanguage: "zh-CN" });
+  });
 });

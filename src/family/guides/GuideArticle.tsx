@@ -6,7 +6,7 @@ import { article, breadcrumbList, faqPage } from "../seo/jsonld";
 import { CITE_RE } from "./references";
 import { slugify, type Guide } from "./loader";
 import { localePath } from "../i18n/urls";
-import type { LocaleCode } from "../i18n/locales";
+import { LOCALES, type LocaleCode } from "../i18n/locales";
 import { GUIDE_LABELS, type GuideLabels } from "./labels";
 
 export interface GuideChrome {
@@ -58,7 +58,7 @@ export function guideJsonLd(guide: Guide, chrome: GuideChrome, locale: LocaleCod
     article({
       headline: guide.title, description: guide.description, url, image: `${chrome.siteUrl}${chrome.ogImage}`,
       datePublished: guide.date, dateModified: guide.reviewed, authorName: chrome.brand, publisherName: chrome.brand,
-      publisherLogo: chrome.logo, inLanguage: locale, citations: guide.sources.map((s) => ({ title: s.title, url: s.url })),
+      publisherLogo: chrome.logo, inLanguage: LOCALES[locale].bcp47, citations: guide.sources.map((s) => ({ title: s.title, url: s.url })),
     }),
     faqPage(guide.faq),
     breadcrumbList([
