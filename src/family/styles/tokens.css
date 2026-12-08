@@ -191,7 +191,11 @@
 @theme inline {
   /* Phase 3 of the migration: uncomment to delete Tailwind's default palette
    * so stray `text-blue-500` classes fail the build. */
-  /* --color-*: initial; */
+  --color-*: initial;
+  --color-black: #000;
+  --color-white: #fff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-surface-sunken: var(--surface-sunken);

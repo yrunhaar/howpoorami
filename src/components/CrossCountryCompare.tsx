@@ -187,7 +187,7 @@ export default function CrossCountryCompare() {
 
   return (
     <LazyMotion features={domAnimation}>
-      <main className="pt-6 sm:pt-10">
+      <main className="pt-6 text-base sm:pt-10 sm:text-[1.0625rem]">
         <section className="px-4 sm:px-6 lg:px-8 py-12">
           <div className="max-w-4xl mx-auto w-full">
             {/* Header — matches CompareClient (How Long?) for visual parity
@@ -196,9 +196,9 @@ export default function CrossCountryCompare() {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="text-center mb-10"
+              className="mb-10 max-w-3xl"
             >
-              <h1 className="font-[family-name:var(--family-display)] text-4xl sm:text-5xl lg:text-6xl text-fg leading-tight">
+              <h1 className="font-display text-4xl sm:text-5xl font-semibold text-balance text-fg leading-tight">
                 {t.compareCountries.h1}
               </h1>
               <p className="text-fg/80 text-lg sm:text-xl mt-4 max-w-2xl mx-auto">

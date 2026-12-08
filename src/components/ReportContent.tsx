@@ -152,7 +152,7 @@ function Landing({ onStart }: { readonly onStart: () => void }) {
     <>
       {/* Header — matches the typographic scale of CompareClient/CrossCountryCompare. */}
       <div className="text-center mb-10">
-        <h1 className="font-[family-name:var(--family-display)] text-4xl sm:text-5xl lg:text-6xl text-fg leading-tight">
+        <h1 className="font-display font-semibold text-balance text-4xl sm:text-5xl lg:text-6xl text-fg leading-tight">
           {t.report.landingTitle}
         </h1>
         <span className="inline-block mt-6 text-xs font-semibold text-warning bg-warning/15 border border-warning/30 rounded-full px-3 py-1.5">
@@ -172,7 +172,7 @@ function Landing({ onStart }: { readonly onStart: () => void }) {
       </div>
 
       <section className="bg-surface-raised border border-hairline rounded-2xl p-6 sm:p-8 mb-8">
-        <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-3 text-fg">
+        <h2 className="font-display text-2xl font-semibold mb-3 text-fg">
           {t.report.landingLeadHeading}
         </h2>
         <p className="text-fg/80 leading-relaxed">
@@ -199,7 +199,7 @@ function Landing({ onStart }: { readonly onStart: () => void }) {
       </div>
 
       <section className="bg-surface-sunken/50 border border-hairline rounded-2xl p-6 sm:p-8 mb-10">
-        <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-3 text-fg">
+        <h2 className="font-display text-2xl font-semibold mb-3 text-fg">
           {t.report.landingExampleTitle}
         </h2>
         <p className="text-fg/80 leading-relaxed">
@@ -228,7 +228,7 @@ function FeatureCard({ accent, title, body }: FeatureCardProps) {
   } as const;
   return (
     <div className={`border rounded-2xl p-5 ${accentClasses[accent]}`}>
-      <h3 className="font-[family-name:var(--family-display)] text-lg font-bold mb-2">
+      <h3 className="font-display text-lg font-semibold mb-2">
         {title}
       </h3>
       <p className="text-fg/80 text-sm leading-relaxed">{body}</p>
@@ -266,7 +266,7 @@ function Wizard(props: WizardProps) {
   return (
     <>
       <div className="text-center mb-10">
-        <h1 className="font-[family-name:var(--family-display)] text-4xl sm:text-5xl lg:text-6xl text-fg leading-tight">
+        <h1 className="font-display font-semibold text-balance text-4xl sm:text-5xl lg:text-6xl text-fg leading-tight">
           {t.report.wizardTitle}
         </h1>
         <p className="text-fg/80 text-lg sm:text-xl mt-4 max-w-2xl mx-auto">
@@ -576,7 +576,7 @@ function ThankYou({
       <div className="mb-8 inline-flex items-center justify-center w-20 h-20 rounded-full bg-cat-2/15 border border-cat-2/30 text-cat-2 text-3xl">
         ✓
       </div>
-      <h1 className="font-[family-name:var(--family-display)] text-3xl sm:text-4xl text-fg leading-tight mb-4">
+      <h1 className="font-display text-3xl sm:text-4xl text-fg leading-tight mb-4">
         {t.report.thankYouTitle}
       </h1>
       <p className="text-fg/80 text-base sm:text-lg leading-relaxed mb-8">

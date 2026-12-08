@@ -7,7 +7,7 @@ import { JsonLd } from "@family/ui/JsonLd";
 import { countryBlocks } from "@/lib/jsonld-site";
 import { router } from "@/site.config";
 import CountryCrossLinks from "@/components/CountryCrossLinks";
-import HomeClient from "@/components/HomeClient";
+import WealthCountryPage from "@/components/WealthCountryPage";
 import IncomeCountryPage from "@/components/IncomeCountryPage";
 import { isAllCountryCode } from "@/data/countries-extended";
 
@@ -41,7 +41,7 @@ export default async function LocaleCountryPage({ params }: LocaleCountryPagePro
   if (!route || !code || !country) notFound();
   return (
     <>
-      {isAllCountryCode(code) ? <HomeClient initialLocale={route.locale} initialCountry={code} /> : <IncomeCountryPage code={code} />}
+      {isAllCountryCode(code) ? <WealthCountryPage code={code} slug={country.slug} /> : <IncomeCountryPage code={code} />}
       <CountryCrossLinks slug={country.slug} locale={route.locale} />
       <JsonLd blocks={countryBlocks(route.locale, country, code)} />
     </>

@@ -8,10 +8,10 @@ import { dataPageBlocks } from "@/lib/jsonld-site";
 export default function DataPage({ locale }: { readonly locale: LocaleCode }) {
   const c = DATA_PAGES[locale].data;
   return (
-    <main className="bg-surface text-fg pt-10 sm:pt-16 pb-24 px-4">
+    <main className="container-page bg-surface text-fg pt-10 sm:pt-16 pb-24 text-base sm:text-[1.0625rem]">
       <JsonLd blocks={dataPageBlocks(locale)} />
-      <div className="mx-auto max-w-5xl">
-        <h1 className="font-[family-name:var(--family-display)] text-4xl sm:text-5xl">{c.h1}</h1>
+      <div className="max-w-5xl">
+        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-balance">{c.h1}</h1>
         <p className="mt-4 max-w-3xl text-fg/80 leading-relaxed">{c.intro}</p>
         <div className="mt-8 overflow-x-auto rounded-xl border border-hairline">
           <table className="w-full text-sm text-left">
@@ -40,7 +40,7 @@ export default function DataPage({ locale }: { readonly locale: LocaleCode }) {
             </tbody>
           </table>
         </div>
-        <h2 className="mt-10 font-[family-name:var(--family-display)] text-2xl">{c.cite}</h2>
+        <h2 className="mt-10 font-display text-2xl">{c.cite}</h2>
         <ul className="mt-3 space-y-2 text-sm text-fg/80">
           {CATALOG.map((e) => <li key={e.id}>{e.citation}</li>)}
         </ul>

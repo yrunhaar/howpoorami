@@ -1,5 +1,6 @@
 "use client";
 
+import { setFormatLocale } from "@/lib/format";
 import {
   createContext,
   useCallback,
@@ -76,6 +77,7 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   // The active locale is the URL's locale. We only consult the persisted
   // value when at the root and no explicit URL locale exists.
   const locale: LocaleCode = pathLocale ?? persistedLocale ?? DEFAULT_LOCALE;
+  setFormatLocale(locale); // render-time on purpose: children below format with it
   const t = useMemo(() => getDictionary(locale), [locale]);
 
   const setLocale = useCallback(

@@ -10,6 +10,8 @@ import { localPoint } from "@visx/event";
 import ChartTooltip from "@family/ui/ChartTooltip";
 import { motion } from "framer-motion";
 import { type CountryData } from "@/data/wealth-data";
+import { useLanguage } from "@/components/LanguageProvider";
+import { fmtNumber, fmtPercent } from "@family/lib/format";
 
 interface HistoricalEvolutionChartProps {
   readonly country: CountryData;
@@ -136,6 +138,7 @@ export default function HistoricalEvolutionChart({
   width,
   height,
 }: HistoricalEvolutionChartProps) {
+  const { locale } = useLanguage();
   const innerWidth = width - MARGIN.left - MARGIN.right;
   const innerHeight = height - MARGIN.top - MARGIN.bottom;
 
@@ -447,7 +450,7 @@ export default function HistoricalEvolutionChart({
               />
               <span className="text-fg/80">Top 10%: </span>
               <span className="text-fg font-medium tabular-nums">
-                {tooltip.data.top10.toFixed(1)}%
+                {fmtPercent(locale, tooltip.data.top10, 1)}
               </span>
             </p>
             <p className="text-xs">
@@ -457,7 +460,7 @@ export default function HistoricalEvolutionChart({
               />
               <span className="text-fg/80">Top 1%: </span>
               <span className="text-fg font-medium tabular-nums">
-                {tooltip.data.top1.toFixed(1)}%
+                {fmtPercent(locale, tooltip.data.top1, 1)}
               </span>
             </p>
             <p className="text-xs">
@@ -467,7 +470,7 @@ export default function HistoricalEvolutionChart({
               />
               <span className="text-fg/80">Middle 40%: </span>
               <span className="text-fg font-medium tabular-nums">
-                {tooltip.data.middle40.toFixed(1)}%
+                {fmtPercent(locale, tooltip.data.middle40, 1)}
               </span>
             </p>
             <p className="text-xs">
@@ -477,7 +480,7 @@ export default function HistoricalEvolutionChart({
               />
               <span className="text-fg/80">Bottom 50%: </span>
               <span className="text-fg font-medium tabular-nums">
-                {tooltip.data.bottom50.toFixed(1)}%
+                {fmtPercent(locale, tooltip.data.bottom50, 1)}
               </span>
             </p>
           </div>

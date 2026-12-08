@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Copy, Download, Share2, X } from "../icons";
 import type { UiCopy } from "../i18n/ui-copy";
+import { BrandIcon, type BrandName } from "./BrandIcons";
 
 export interface ShareSheetProps {
   readonly url: string;
@@ -13,12 +14,12 @@ export interface ShareSheetProps {
   readonly variant?: "primary" | "ghost";
 }
 
-const TARGETS = (url: string, text: string) => [
+const TARGETS = (url: string, text: string): readonly { name: BrandName; href: string }[] => [
   { name: "X", href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}` },
   { name: "WhatsApp", href: `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}` },
   { name: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
   { name: "Reddit", href: `https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(text)}` },
-] as const;
+];
 
 const BTN = "inline-flex min-h-11 items-center gap-2 rounded-sm px-4 text-sm font-medium transition-colors duration-[var(--dur-fast)]";
 
@@ -27,6 +28,7 @@ export function ShareSheet({ url, title, text, imageUrl, copy, variant = "primar
   const dialog = useRef<HTMLDialogElement>(null);
   const [copied, setCopied] = useState(false);
   const [draft, setDraft] = useState(text);
+  const label = (n: BrandName): string => ({ X: copy.shareOnX, WhatsApp: copy.shareOnWhatsApp, LinkedIn: copy.shareOnLinkedIn, Reddit: copy.shareOnReddit })[n];
 
   const onShare = async () => {
     if (typeof navigator.share === "function") {
@@ -78,7 +80,7 @@ export function ShareSheet({ url, title, text, imageUrl, copy, variant = "primar
             <ul className="flex flex-wrap gap-2">
               {TARGETS(url, draft).map((t) => (
                 <li key={t.name}>
-                  <a href={t.href} target="_blank" rel="noopener noreferrer" className={`${BTN} hairline-pill hover:bg-surface-sunken`}>{t.name}</a>
+                  <a href={t.href} target="_blank" rel="noopener noreferrer" aria-label={label(t.name)} className={`${BTN} hairline-pill hover:bg-surface-sunken`}><BrandIcon name={t.name} />{t.name}</a>
                 </li>
               ))}
             </ul>

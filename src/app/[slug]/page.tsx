@@ -8,6 +8,8 @@ import { countryBlocks, homeBlocks } from "@/lib/jsonld-site";
 import { router } from "@/site.config";
 import CountryCrossLinks from "@/components/CountryCrossLinks";
 import HomeClient from "@/components/HomeClient";
+import HomeTopics from "@/components/HomeTopics";
+import WealthCountryPage from "@/components/WealthCountryPage";
 import IncomeCountryPage from "@/components/IncomeCountryPage";
 import { isAllCountryCode } from "@/data/countries-extended";
 
@@ -44,7 +46,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
     return (
       <>
         <JsonLd blocks={homeBlocks(route.locale)} />
-        <HomeClient initialLocale={route.locale} />
+        <HomeClient initialLocale={route.locale} topics={<HomeTopics />} />
       </>
     );
   }
@@ -55,7 +57,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
 
   return (
     <>
-      {isAllCountryCode(code) ? <HomeClient initialCountry={code} /> : <IncomeCountryPage code={code} />}
+      {isAllCountryCode(code) ? <WealthCountryPage code={code} slug={country.slug} /> : <IncomeCountryPage code={code} />}
       <CountryCrossLinks slug={country.slug} locale={route.locale} />
       <JsonLd blocks={countryBlocks(route.locale, country, code)} />
     </>

@@ -8,7 +8,7 @@ export default function SourcesSection() {
   const t = useDictionary();
   return (
     <section className="border-t border-hairline pt-16">
-      <h3 className="font-[family-name:var(--family-display)] text-2xl sm:text-3xl text-center mb-4 text-fg">
+      <h3 className="font-display text-2xl sm:text-3xl text-center mb-4 text-fg">
         {t.sources.title}
       </h3>
       <p className="text-fg/80 text-center text-sm max-w-2xl mx-auto mb-12">

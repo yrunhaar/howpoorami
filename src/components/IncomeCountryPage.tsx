@@ -9,7 +9,7 @@ import { localePath } from "@family/i18n/urls";
 import { UI_COPY } from "@family/i18n/ui-copy";
 import { fmtCurrency, fmtNumber, fmtPercent } from "@family/lib/format";
 import { getIncomePage, neighbourCodes, percentileOf } from "@/lib/income-page";
-import { BigNumber } from "@family/ui/BigNumber";
+import { MedianCard } from "@/components/MedianCard";
 import { RankStrip } from "@family/ui/RankStrip";
 import { CompareBars, type CompareRow } from "@family/ui/CompareBars";
 import { CountryCard, CountryGrid } from "@family/ui/CountryCard";
@@ -117,6 +117,7 @@ export default function IncomeCountryPage({ code }: { readonly code: string }) {
                 id="income-input"
                 inputMode="numeric"
                 autoComplete="off"
+                placeholder={ui.placeholder.replace("{example}", fmtNumber(locale, bucket(model.medianUsd ?? 20000)))}
                 value={raw}
                 onChange={(e) => setRaw(e.target.value)}
                 className="num h-12 w-full rounded-sm border border-hairline-strong bg-surface px-4 text-lg text-fg hover:border-fg-subtle"
@@ -124,14 +125,18 @@ export default function IncomeCountryPage({ code }: { readonly code: string }) {
             </CalculatorShell>
           </div>
         ) : null}
-        <div className={`rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8 ${hasInput ? "lg:col-span-6" : "lg:col-span-12"}`} aria-live="polite">
-          <BigNumber
-            size="card"
-            eyebrow={rank ? ui.you : p.statMedian}
-            value={pctValue ?? (model.medianUsd !== null ? fmtCurrency(locale, model.medianUsd) : "-")}
-            sentence={sentence}
+        <div className={hasInput ? "lg:col-span-6" : "lg:col-span-12"}>
+          <MedianCard
+            ui={ui}
+            countryName={name}
+            medianValue={model.medianUsd !== null ? fmtCurrency(locale, model.medianUsd) : "-"}
+            inputSelector="#income-input"
             source={<span className="text-label text-fg-muted">{model.source === "wid-income" ? "WID.world" : "World Bank PIP"} · {model.year}</span>}
-            actions={rank ? <ShareSheet url={shareUrl} title={interpolate(p.h1, { country: name })} text={`${ui.shareText}: ${sentence}`} imageUrl={`/og/${locale}/${country.slug}.png`} copy={ui} variant="primary" /> : null}
+            result={rank ? {
+              value: pctValue ?? "",
+              sentence,
+              actions: <ShareSheet url={shareUrl} title={interpolate(p.h1, { country: name })} text={`${ui.shareText}: ${sentence}`} imageUrl={`/og/${locale}/${country.slug}.png`} copy={ui} variant="primary" />,
+            } : null}
           />
         </div>
       </div>

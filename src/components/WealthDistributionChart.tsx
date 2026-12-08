@@ -1,5 +1,9 @@
 "use client";
 
+import { useLanguage } from "@/components/LanguageProvider";
+import { UI_COPY } from "@family/i18n/ui-copy";
+import { fmtNumber, fmtPercent, intlLocale } from "@family/lib/format";
+import type { LocaleCode } from "@family/i18n/locales";
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { type CountryData, getWealthThresholds } from "@/data/wealth-data";
@@ -57,29 +61,26 @@ function getSegments(shares: DetailedWealthShares, zoom: ZoomLevel): readonly Ba
   ];
 }
 
-function formatPeopleCount(count: number): string {
-  if (count >= 1_000_000) {
-    return `~${(count / 1_000_000).toFixed(1)}M people`;
-  }
-  if (count >= 1_000) {
-    return `~${Math.round(count / 1_000).toLocaleString("en")}K people`;
-  }
-  return `~${Math.round(count).toLocaleString("en")} people`;
+function formatPeopleCount(count: number, locale: LocaleCode, people: string): string {
+  const compact = new Intl.NumberFormat(intlLocale(locale), { notation: "compact", maximumFractionDigits: 1 });
+  return `~${compact.format(Math.round(count))} ${people}`;
 }
 
-function formatPerPerson(wealthShare: number, populationPercent: number): string {
+function formatPerPerson(wealthShare: number, populationPercent: number, locale: LocaleCode): string {
   if (wealthShare <= 0) return "net debt";
   const ratio = wealthShare / populationPercent;
-  if (ratio >= 100) return `${Math.round(ratio)}x`;
-  if (ratio >= 10) return `${ratio.toFixed(0)}x`;
-  if (ratio >= 1) return `${ratio.toFixed(1)}x`;
-  return `${ratio.toFixed(2)}x`;
+  if (ratio >= 100) return `${fmtNumber(locale, Math.round(ratio))}x`;
+  if (ratio >= 10) return `${fmtNumber(locale, ratio, 0)}x`;
+  if (ratio >= 1) return `${fmtNumber(locale, ratio, 1)}x`;
+  return `${fmtNumber(locale, ratio, 2)}x`;
 }
 
 export default function WealthDistributionChart({
   country,
   userPercentile,
 }: WealthDistributionChartProps) {
+  const { locale } = useLanguage();
+  const ui = UI_COPY[locale];
   const [zoom, setZoom] = useState<ZoomLevel>("overview");
   const [expandedLabels, setExpandedLabels] = useState<ReadonlySet<string>>(new Set());
 
@@ -172,7 +173,7 @@ export default function WealthDistributionChart({
             const wealthBarPct = maxWealth > 0 ? (clampedWealth / maxWealth) * 100 : 0;
             const popBarPct = (seg.populationPercent / maxPop) * 100;
             const peopleCount = Math.round(populationAdults * 1_000_000 * (seg.populationPercent / 100));
-            const perPersonMultiple = formatPerPerson(seg.wealthShare, seg.populationPercent);
+            const perPersonMultiple = formatPerPerson(seg.wealthShare, seg.populationPercent, locale);
             const isExpanded = expandedLabels.has(seg.label);
             const isUserSegment = seg.label === userSegmentLabel;
 
@@ -199,7 +200,7 @@ export default function WealthDistributionChart({
                   type="button"
                   onClick={() => toggleExpand(seg.label)}
                   aria-expanded={expandedLabels.has(seg.label)}
-                  aria-label={`${seg.label}: ${seg.wealthShare.toFixed(1)}% of wealth. Click to ${expandedLabels.has(seg.label) ? "collapse" : "expand"} details.`}
+                  aria-label={`${seg.label}: ${fmtPercent(locale, seg.wealthShare, 1)} ${ui.ofWealth}. Click to ${expandedLabels.has(seg.label) ? "collapse" : "expand"} details.`}
                   className="w-full text-left p-4 cursor-pointer"
                 >
                   {/* Row header */}
@@ -214,7 +215,7 @@ export default function WealthDistributionChart({
                         </span>
                       )}
                       <span className="text-fg-muted text-xs hidden sm:inline">
-                        {formatPeopleCount(peopleCount)}
+                        {formatPeopleCount(peopleCount, locale, ui.people)}
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
@@ -222,7 +223,7 @@ export default function WealthDistributionChart({
                         className="text-sm font-bold tabular-nums"
                         style={{ color: seg.color }}
                       >
-                        {seg.wealthShare.toFixed(1)}% of wealth
+                        {fmtPercent(locale, seg.wealthShare, 1)} {ui.ofWealth}
                       </span>
                       <span className="text-fg-muted text-xs tabular-nums hidden sm:inline">
                         {perPersonMultiple} per person
@@ -264,7 +265,7 @@ export default function WealthDistributionChart({
                         className="text-xs font-semibold tabular-nums w-12 text-right flex-shrink-0"
                         style={{ color: seg.color }}
                       >
-                        {seg.wealthShare.toFixed(1)}%
+                        {fmtPercent(locale, seg.wealthShare, 1)}
                       </span>
                     </div>
 
@@ -304,7 +305,7 @@ export default function WealthDistributionChart({
                           <div>
                             <p className="text-fg-muted mb-0.5">People</p>
                             <p className="text-fg font-semibold tabular-nums">
-                              {formatPeopleCount(peopleCount)}
+                              {formatPeopleCount(peopleCount, locale, ui.people)}
                             </p>
                           </div>
                           <div>
@@ -322,7 +323,7 @@ export default function WealthDistributionChart({
                           <div>
                             <p className="text-fg-muted mb-0.5">Concentration</p>
                             <p className="text-fg font-semibold tabular-nums">
-                              {seg.populationPercent}% of people hold {seg.wealthShare.toFixed(1)}% of wealth
+                              {seg.populationPercent}% of people hold {fmtPercent(locale, seg.wealthShare, 1)} {ui.ofWealth}
                             </p>
                           </div>
                         </div>
@@ -337,7 +338,7 @@ export default function WealthDistributionChart({
                         })()}
                         {seg.populationPercent <= 0.01 && (
                           <p className="text-accent-text/80 text-xs mt-3 italic">
-                            That&apos;s just {formatPeopleCount(peopleCount).replace("~", "")} controlling more wealth than the bottom half of the entire country.
+                            That&apos;s just {formatPeopleCount(peopleCount, locale, ui.people).replace("~", "")} controlling more wealth than the bottom half of the entire country.
                           </p>
                         )}
                       </div>

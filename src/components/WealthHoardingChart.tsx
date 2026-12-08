@@ -9,6 +9,9 @@ import { formatNumber } from "@/lib/format";
 import { useDictionary } from "@/components/LanguageProvider";
 import { interpolate, type Dictionary } from "@/lib/i18n/dictionary";
 import ChartTooltip from "@family/ui/ChartTooltip";
+import type { LocaleCode } from "@family/i18n/locales";
+import { useLanguage } from "@/components/LanguageProvider";
+import { fmtNumber, fmtPercent } from "@family/lib/format";
 
 interface WealthHoardingChartProps {
   readonly country: CountryData;
@@ -79,11 +82,11 @@ function computePopulationCount(
   return Math.round(populationMillions * 1_000_000 * fraction);
 }
 
-function formatPeopleCount(count: number, t: Dictionary): string {
+function formatPeopleCount(count: number, t: Dictionary, locale: LocaleCode): string {
   if (count >= 1_000_000) {
     const millions = count / 1_000_000;
     const value =
-      millions >= 10 ? `${Math.round(millions)}` : `${millions.toFixed(1)}`;
+      millions >= 10 ? `${Math.round(millions)}` : `${fmtNumber(locale, millions, 1)}`;
     return interpolate(t.charts.peopleMillionsTemplate, { count: value });
   }
   if (count >= 1_000) {
@@ -144,6 +147,7 @@ export default function WealthHoardingChart({
   width,
   height,
 }: WealthHoardingChartProps) {
+  const { locale } = useLanguage();
   const [hoveredRect, setHoveredRect] = useState<RectData | null>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const t = useDictionary();
@@ -276,7 +280,7 @@ export default function WealthHoardingChart({
                         </span>
                         {showPercent && (
                           <span className="font-bold text-xs leading-tight mt-0.5 tabular-nums">
-                            {rect.wealthShare.toFixed(1)}%
+                            {fmtPercent(locale, rect.wealthShare, 1)}
                           </span>
                         )}
                       </div>
@@ -306,15 +310,13 @@ export default function WealthHoardingChart({
               {hoveredRect.label}
             </p>
             <p className="text-fg/80 tabular-nums">
-              {t.charts.wealthShare}: <span className="font-medium text-fg">{hoveredRect.wealthShare.toFixed(1)}%</span>
+              {t.charts.wealthShare}: <span className="font-medium text-fg">{fmtPercent(locale, hoveredRect.wealthShare, 1)}</span>
             </p>
             <p className="text-fg/80">
-              {formatPeopleCount(hoveredRect.peopleCount, t)}
+              {formatPeopleCount(hoveredRect.peopleCount, t, locale)}
             </p>
             <p className="text-fg-muted text-[10px]">
-              {(hoveredRect.populationFraction * 100).toFixed(
-                hoveredRect.populationFraction < 0.001 ? 2 : hoveredRect.populationFraction < 0.01 ? 1 : 0
-              )}% of the population
+              {fmtPercent(locale, hoveredRect.populationFraction * 100, hoveredRect.populationFraction < 0.001 ? 2 : hoveredRect.populationFraction < 0.01 ? 1 : 0)}
             </p>
           </div>
         </ChartTooltip>
@@ -333,7 +335,7 @@ export default function WealthHoardingChart({
                 {rect.label}
               </span>
               <span className="text-fg/80 text-xs sm:text-sm ml-1 tabular-nums">
-                {rect.wealthShare.toFixed(1)}%
+                {fmtPercent(locale, rect.wealthShare, 1)}
               </span>
             </div>
           </div>
@@ -349,17 +351,17 @@ export default function WealthHoardingChart({
         transition={{ duration: 0.5, delay: 0.3 }}
       >
         <span className="font-semibold" style={{ color: COLORS.top001 }}>
-          {formatPeopleCount(topPeopleCount, t)}
+          {formatPeopleCount(topPeopleCount, t, locale)}
         </span>{" "}
         own{" "}
-        <span className="font-semibold tabular-nums">{topShare.toFixed(1)}%</span>{" "}
+        <span className="font-semibold tabular-nums">{fmtPercent(locale, topShare, 1)}</span>{" "}
         of all wealth, while{" "}
         <span className="font-semibold" style={{ color: COLORS.bottom50 }}>
-          {formatPeopleCount(bottomPeopleCount, t)}
+          {formatPeopleCount(bottomPeopleCount, t, locale)}
         </span>{" "}
         share just{" "}
         <span className="font-semibold tabular-nums">
-          {bottomShare.toFixed(1)}%
+          {fmtPercent(locale, bottomShare, 1)}
         </span>
       </motion.p>
     </div>

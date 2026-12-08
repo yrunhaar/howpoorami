@@ -35,7 +35,7 @@ const textOf = (c: ReactNode): string => (typeof c === "string" ? c : Array.isAr
 const components = {
   Cite,
   h2: ({ children }: { children?: ReactNode }) => (
-    <h2 id={slugify(textOf(children))} className="font-[family-name:var(--family-display)] text-2xl mt-12 mb-3 text-fg scroll-mt-24">{children}</h2>
+    <h2 id={slugify(textOf(children))} className="font-display text-2xl mt-12 mb-3 text-fg scroll-mt-24">{children}</h2>
   ),
   p: ({ children }: { children?: ReactNode }) => <p className="text-fg/80 leading-relaxed my-4">{children}</p>,
   ul: ({ children }: { children?: ReactNode }) => <ul className="list-disc pl-6 my-4 space-y-2 text-fg/80">{children}</ul>,
@@ -70,7 +70,7 @@ export function guideJsonLd(guide: Guide, chrome: GuideChrome) {
 export function GuideArticle({ guide, related, chrome }: { guide: Guide; related: readonly Guide[]; chrome: GuideChrome }) {
   const l = chrome.labels;
   return (
-    <main className="bg-surface text-fg pt-10 sm:pt-16 pb-24 px-4">
+    <main className="container-page bg-surface text-fg pt-10 sm:pt-16 pb-24 text-base sm:text-[1.0625rem]">
       <JsonLd blocks={guideJsonLd(guide, chrome)} />
       <div className="mx-auto max-w-5xl">
         <nav aria-label="Breadcrumb" className="text-sm text-fg/80 mb-6">
@@ -78,7 +78,7 @@ export function GuideArticle({ guide, related, chrome }: { guide: Guide; related
         </nav>
         <header className="max-w-[62ch]">
           <p className="text-xs uppercase tracking-widest text-[color:var(--accent)] mb-2">{guide.topic}</p>
-          <h1 className="font-[family-name:var(--family-display)] text-4xl sm:text-5xl text-fg">{guide.title}</h1>
+          <h1 className="font-display text-4xl sm:text-5xl text-fg">{guide.title}</h1>
           <p className="mt-4 text-sm text-fg/80">
             {l.reviewed} <time dateTime={guide.reviewed}>{guide.reviewed}</time> · {guide.minutes} {l.minRead}
           </p>
@@ -101,7 +101,7 @@ export function GuideArticle({ guide, related, chrome }: { guide: Guide; related
             </div>
             <MDXRemote source={withCiteComponents(guide.body)} components={components} />
             <section id="faq" className="mt-14 scroll-mt-24">
-              <h2 className="font-[family-name:var(--family-display)] text-2xl mb-4">{l.faq}</h2>
+              <h2 className="font-display text-2xl mb-4">{l.faq}</h2>
               {guide.faq.map((f) => (
                 <details key={f.q} className="border-b border-hairline py-3">
                   <summary className="cursor-pointer font-medium">{f.q}</summary>
@@ -110,7 +110,7 @@ export function GuideArticle({ guide, related, chrome }: { guide: Guide; related
               ))}
             </section>
             <section id="sources" className="mt-14 scroll-mt-24">
-              <h2 className="font-[family-name:var(--family-display)] text-2xl mb-4">{l.sources}</h2>
+              <h2 className="font-display text-2xl mb-4">{l.sources}</h2>
               <ol className="space-y-3 text-sm">
                 {guide.sources.map((s, i) => (
                   <li key={s.url} id={`ref-${i + 1}`} className="text-fg/80">
@@ -123,7 +123,7 @@ export function GuideArticle({ guide, related, chrome }: { guide: Guide; related
             </section>
             {related.length > 0 && (
               <section className="mt-14">
-                <h2 className="font-[family-name:var(--family-display)] text-2xl mb-4">{l.related}</h2>
+                <h2 className="font-display text-2xl mb-4">{l.related}</h2>
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {related.map((r) => (
                     <li key={r.slug} className="rounded-xl border border-hairline bg-surface-raised p-4">

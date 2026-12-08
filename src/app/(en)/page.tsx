@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { homeMetadata } from "@/lib/page-meta";
 import HomeClient from "@/components/HomeClient";
+import HomeTopics from "@/components/HomeTopics";
 import { JsonLd } from "@family/ui/JsonLd";
 import { homeBlocks } from "@/lib/jsonld-site";
 
@@ -10,7 +11,7 @@ export default function Home() {
   return (
     <>
       <JsonLd blocks={homeBlocks("en")} />
-      <HomeClient />
+      <HomeClient topics={<HomeTopics />} />
     </>
   );
 }

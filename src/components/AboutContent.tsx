@@ -37,9 +37,9 @@ export default function AboutContent({ content, locale }: AboutContentProps) {
   });
 
   return (
-    <main className="bg-surface text-fg pt-10 sm:pt-16 pb-24 px-4">
-      <article className="max-w-3xl mx-auto">
-        <h1 className="font-[family-name:var(--family-display)] text-3xl sm:text-4xl font-bold mb-8">
+    <main className="container-page bg-surface text-fg pt-10 sm:pt-16 pb-24 text-base sm:text-[1.0625rem]">
+      <article className="max-w-3xl">
+        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-balance mb-8">
           {content.h1}
         </h1>
 
@@ -48,7 +48,7 @@ export default function AboutContent({ content, locale }: AboutContentProps) {
         </p>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-4">
+          <h2 className="font-display text-2xl font-semibold mb-4">
             {content.howItWorks.heading}
           </h2>
           <p className="text-fg/80 leading-relaxed mb-4">
@@ -65,7 +65,7 @@ export default function AboutContent({ content, locale }: AboutContentProps) {
         </section>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-4">
+          <h2 className="font-display text-2xl font-semibold mb-4">
             {content.dataSources.heading}
           </h2>
           <p className="text-fg/80 leading-relaxed mb-4">
@@ -89,7 +89,7 @@ export default function AboutContent({ content, locale }: AboutContentProps) {
         </section>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-4">
+          <h2 className="font-display text-2xl font-semibold mb-4">
             {content.openSource.heading}
           </h2>
           <p className="text-fg/80 leading-relaxed">
@@ -104,7 +104,7 @@ export default function AboutContent({ content, locale }: AboutContentProps) {
         </section>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--family-display)] text-2xl font-bold mb-4">
+          <h2 className="font-display text-2xl font-semibold mb-4">
             {content.privacy.heading}
           </h2>
           <p className="text-fg/80 leading-relaxed">

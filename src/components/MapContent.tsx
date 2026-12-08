@@ -7,6 +7,8 @@ import {
   ALL_COUNTRY_MAP,
   type AllCountryCode,
 } from "@/data/countries-extended";
+import { fmtCompactCurrency, fmtPercent } from "@family/lib/format";
+import type { LocaleCode } from "@family/i18n/locales";
 import { localePath } from "@family/i18n/urls";
 import { countrySlug } from "@/lib/country-slug";
 import WorldMap from "@family/ui/WorldMap";
@@ -18,7 +20,7 @@ const METRIC_CONFIG: Record<
   {
     readonly accessor: (c: (typeof ALL_COUNTRY_MAP)[AllCountryCode]) => number;
     readonly unit: string;
-    readonly format: (v: number) => string;
+    readonly format: (v: number, locale: LocaleCode) => string;
     readonly scaleMin: number;
     readonly scaleMax: number;
     readonly stops: readonly string[];
@@ -27,7 +29,7 @@ const METRIC_CONFIG: Record<
   top1: {
     accessor: (c) => c.wealthShares.top1,
     unit: "%",
-    format: (v) => `${v.toFixed(1)}%`,
+    format: (v, locale) => fmtPercent(locale, v, 1),
     scaleMin: 15,
     scaleMax: 50,
     stops: ["#deebf7", "#88a4d4", "#d4a64a", "#A5404E"],
@@ -35,10 +37,7 @@ const METRIC_CONFIG: Record<
   medianWealth: {
     accessor: (c) => c.medianWealthPerAdult,
     unit: "USD",
-    format: (v) =>
-      v >= 1_000_000 ? `$${(v / 1_000_000).toFixed(1)}M`
-      : v >= 1_000 ? `$${(v / 1_000).toFixed(0)}k`
-      : `$${v.toFixed(0)}`,
+    format: (v, locale) => fmtCompactCurrency(locale, v),
     scaleMin: 1_000,
     scaleMax: 200_000,
     stops: ["#deefe5", "#7fb89c", "#88a4d4", "#3170A0"],
@@ -46,10 +45,7 @@ const METRIC_CONFIG: Record<
   meanWealth: {
     accessor: (c) => c.meanWealthPerAdult,
     unit: "USD",
-    format: (v) =>
-      v >= 1_000_000 ? `$${(v / 1_000_000).toFixed(1)}M`
-      : v >= 1_000 ? `$${(v / 1_000).toFixed(0)}k`
-      : `$${v.toFixed(0)}`,
+    format: (v, locale) => fmtCompactCurrency(locale, v),
     scaleMin: 5_000,
     scaleMax: 600_000,
     stops: ["#deefe5", "#7fb89c", "#88a4d4", "#3170A0"],
@@ -79,12 +75,12 @@ export default function MapContent() {
   };
 
   return (
-    <main className="bg-surface text-fg pt-10 sm:pt-16 pb-24 px-4">
-      <article className="max-w-5xl mx-auto">
-        <h1 className="font-[family-name:var(--family-display)] text-3xl sm:text-4xl font-bold mb-3 text-center">
+    <main className="container-page bg-surface text-fg pt-10 sm:pt-16 pb-24 text-base sm:text-[1.0625rem]">
+      <article className="max-w-5xl">
+        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-balance mb-3">
           {t.map.title}
         </h1>
-        <p className="text-fg/80 text-lg leading-relaxed text-center mb-8 max-w-2xl mx-auto">
+        <p className="text-fg/80 text-lg leading-relaxed mb-8 max-w-2xl">
           {t.map.subtitle}
         </p>
 
@@ -119,7 +115,7 @@ export default function MapContent() {
               noData: "var(--surface-sunken)",
             }}
             unit={cfg.unit}
-            formatValue={cfg.format}
+            formatValue={(v: number) => cfg.format(v, locale)}
             hrefForCountry={(code) => localePath(locale, `/${countrySlug(code)}`)}
             noDataLabel={t.map.noDataLabel}
             belowLabel={t.map.legendLow}

@@ -28,7 +28,7 @@ export default function SupportRail() {
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Ko-fi support card */}
         <div className="rounded-2xl border border-warning/30 bg-warning/8 p-6 sm:p-7 flex flex-col">
-          <h2 className="font-[family-name:var(--family-display)] text-xl sm:text-2xl font-bold mb-3 text-fg">
+          <h2 className="font-display text-xl sm:text-2xl font-bold mb-3 text-fg">
             {t.cta.support.heading}
           </h2>
           <p className="text-fg/80 leading-relaxed text-sm sm:text-base mb-5 flex-1">
@@ -49,7 +49,7 @@ export default function SupportRail() {
 
         {/* Bookshop.org reading list */}
         <div className="rounded-2xl border border-cat-2/30 bg-cat-2/8 p-6 sm:p-7 flex flex-col">
-          <h2 className="font-[family-name:var(--family-display)] text-xl sm:text-2xl font-bold mb-3 text-fg">
+          <h2 className="font-display text-xl sm:text-2xl font-bold mb-3 text-fg">
             {t.cta.furtherReading.heading}
           </h2>
           <p className="text-fg/80 leading-relaxed text-sm sm:text-base mb-5 flex-1">

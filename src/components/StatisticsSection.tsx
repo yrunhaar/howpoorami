@@ -9,6 +9,8 @@ import { getPPPFactor } from "@/lib/ppp";
 import { REGIONS } from "@/data/regions";
 import { useDictionary } from "@/components/LanguageProvider";
 import { interpolate } from "@/lib/i18n/dictionary";
+import { useLanguage } from "@/components/LanguageProvider";
+import { fmtNumber, fmtPercent } from "@family/lib/format";
 
 interface StatisticsSectionProps {
   readonly country: CountryData;
@@ -44,6 +46,7 @@ function StatCard({ label, children, sublabel, accent = "periwinkle" }: StatCard
 }
 
 export default function StatisticsSection({ country }: StatisticsSectionProps) {
+  const { locale } = useLanguage();
   const t = useDictionary();
   const [showPPP, setShowPPP] = useState(false);
   const pppFactor = getPPPFactor(country.code);
@@ -90,7 +93,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
     <div className="space-y-16">
       <div>
         <div className="flex flex-col items-center gap-3 mb-10">
-          <h3 className="font-[family-name:var(--family-display)] text-2xl sm:text-3xl text-center text-fg">
+          <h3 className="font-display text-2xl sm:text-3xl text-center text-fg">
             {t.stats.title}
           </h3>
           {hasPPP && (
@@ -156,7 +159,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
 
       {/* Entry thresholds */}
       <div>
-        <h3 className="font-[family-name:var(--family-display)] text-2xl sm:text-3xl text-center mb-4 text-fg">
+        <h3 className="font-display text-2xl sm:text-3xl text-center mb-4 text-fg">
           {t.stats.thresholdsTitle}
         </h3>
         <p className="text-fg-muted text-sm text-center mb-8 max-w-lg mx-auto">
@@ -178,7 +181,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
         <p className="text-fg/80 text-lg sm:text-xl mb-4">
           {interpolate(t.stats.impactLeadTemplate, { country: country.name })}
         </p>
-        <p className="text-5xl sm:text-6xl lg:text-7xl font-bold text-warning font-[family-name:var(--family-display)]">
+        <p className="text-5xl sm:text-6xl lg:text-7xl font-bold text-warning font-display">
           <AnimatedCounter end={yearsToEarnTop1} duration={2.5} /> {t.stats.impactYears}
         </p>
         <p className="text-fg/80 text-lg sm:text-xl mt-4">
@@ -194,7 +197,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
 
       {/* Income vs Wealth comparison */}
       <div>
-        <h3 className="font-[family-name:var(--family-display)] text-2xl sm:text-3xl text-center mb-10 text-fg">
+        <h3 className="font-display text-2xl sm:text-3xl text-center mb-10 text-fg">
           {t.stats.doubleGapTitle}
         </h3>
 
@@ -209,7 +212,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
             </div>
             <p className="text-fg-muted text-xs mt-4">
               {interpolate(t.stats.giniIncomeLineTemplate, {
-                value: country.giniIncome.toFixed(2),
+                value: fmtNumber(locale, country.giniIncome, 2),
               })}
             </p>
           </div>
@@ -224,7 +227,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
             </div>
             <p className="text-fg-muted text-xs mt-4">
               {interpolate(t.stats.giniWealthLineTemplate, {
-                value: country.giniWealth.toFixed(2),
+                value: fmtNumber(locale, country.giniWealth, 2),
               })}
             </p>
           </div>
@@ -233,7 +236,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
 
       {/* Global context */}
       <div className="text-center">
-        <h3 className="font-[family-name:var(--family-display)] text-2xl sm:text-3xl mb-8 text-fg">
+        <h3 className="font-display text-2xl sm:text-3xl mb-8 text-fg">
           {t.stats.globalPictureTitle}
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -255,7 +258,7 @@ export default function StatisticsSection({ country }: StatisticsSectionProps) {
       {/* Regional context */}
       {countryRegion && (
         <div>
-          <h3 className="font-[family-name:var(--family-display)] text-2xl sm:text-3xl text-center mb-8 text-fg">
+          <h3 className="font-display text-2xl sm:text-3xl text-center mb-8 text-fg">
             {interpolate(t.stats.regionalContextTitleTemplate, {
               country: country.name,
             })}
@@ -323,11 +326,12 @@ function ThresholdCard({ label, amount, currency }: { readonly label: string; re
 }
 
 function BarRow({ label, value, color }: { readonly label: string; readonly value: number; readonly color: string }) {
+  const { locale } = useLanguage();
   return (
     <div>
       <div className="flex justify-between text-sm mb-1">
         <span className="text-fg/80">{label}</span>
-        <span className="text-fg font-medium tabular-nums">{value.toFixed(1)}%</span>
+        <span className="text-fg font-medium tabular-nums">{fmtPercent(locale, value, 1)}</span>
       </div>
       <div className="h-2.5 bg-surface rounded-full overflow-hidden">
         <div

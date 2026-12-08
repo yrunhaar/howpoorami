@@ -9,7 +9,7 @@ export default function MethodologyDataSection({ locale }: { readonly locale: Lo
   return (
     <section className="bg-surface text-fg px-4 pb-16">
       <div className="mx-auto max-w-4xl">
-        <h2 id="sources-and-vintages" className="font-[family-name:var(--family-display)] text-2xl sm:text-3xl">{m.sourcesHeading}</h2>
+        <h2 id="sources-and-vintages" className="font-display text-2xl sm:text-3xl">{m.sourcesHeading}</h2>
         <p className="mt-3 text-sm text-fg/80">{m.sourcesIntro}</p>
         <div className="mt-4 overflow-x-auto rounded-xl border border-hairline">
           <table className="w-full text-sm text-left">
@@ -35,7 +35,7 @@ export default function MethodologyDataSection({ locale }: { readonly locale: Lo
           [m.upratingHeading, m.uprating],
         ].map(([h, t]) => (
           <div key={h} className="mt-8">
-            <h3 className="font-[family-name:var(--family-display)] text-xl">{h}</h3>
+            <h3 className="font-display text-xl">{h}</h3>
             <p className="mt-2 text-fg/80 leading-relaxed">{t}</p>
           </div>
         ))}

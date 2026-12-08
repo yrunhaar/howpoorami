@@ -14,6 +14,8 @@ import {
   ECONOMIC_SOURCES,
   type EconomicDataPoint,
 } from "@/data/purchasing-power";
+import { useLanguage } from "@/components/LanguageProvider";
+import { fmtNumber, fmtPercent } from "@family/lib/format";
 
 interface PurchasingPowerChartProps {
   readonly countryCode: string;
@@ -43,6 +45,7 @@ export default function PurchasingPowerChart({
   width,
   height,
 }: PurchasingPowerChartProps) {
+  const { locale } = useLanguage();
   const t = useDictionary();
   const LINES = useMemo(
     () => [
@@ -297,7 +300,7 @@ export default function PurchasingPowerChart({
                   <span className="text-fg/80">{line.label}</span>
                 </span>
                 <span className="text-fg font-medium tabular-nums">
-                  {value.toFixed(1)}
+                  {fmtNumber(locale, value, 1)}
                 </span>
               </div>
             );
