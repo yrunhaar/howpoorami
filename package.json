@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && tsx --tsconfig tsconfig.json scripts/seo/postbuild.ts && tsx --tsconfig tsconfig.json scripts/seo/audit-html.ts && tsx --tsconfig tsconfig.json scripts/seo/budget.ts",
+    "build": "next build && tsx --tsconfig tsconfig.json scripts/seo/prune-segments.ts && tsx --tsconfig tsconfig.json scripts/seo/postbuild.ts && tsx --tsconfig tsconfig.json scripts/seo/audit-html.ts && tsx --tsconfig tsconfig.json scripts/seo/budget.ts",
     "seo:redirects": "tsx --tsconfig tsconfig.json scripts/seo/redirects.ts",
     "prebuild": "node scripts/family-sync.mjs check && pnpm data:verify && pnpm data:generate",
     "data:slo": "tsx --tsconfig tsconfig.json scripts/data/slo.ts",

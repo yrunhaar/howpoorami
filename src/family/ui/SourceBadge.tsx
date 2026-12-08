@@ -51,7 +51,7 @@ export function SourceBadge({ source, year, updated, href, labels = DEFAULT_LABE
   );
   return (
     <div data-source-badge className="relative mt-3 text-left font-mono text-[11px] leading-relaxed text-fg-subtle">
-      <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         <span className="sr-only">{labels.source}: </span>
         <span>{name}</span>
         <span aria-hidden="true">·</span>
@@ -73,7 +73,7 @@ export function SourceBadge({ source, year, updated, href, labels = DEFAULT_LABE
           </details>
         ) : null}
         {children}
-      </p>
+      </div>
     </div>
   );
 }
