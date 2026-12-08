@@ -252,13 +252,27 @@
    "latest_year": 2026,
    "countries_covered": "57 national (+ aggregates 4T 5R XM XW), latest 2026-Q2",
    "citation": "Bank for International Settlements, Residential property price statistics, accessed 2026-12-08"
+  },
+  {
+   "auth": "none",
+   "fallback_id": null,
+   "transform_notes": "Richest person per country: net worth (millions USD) from stats/country/_list column 6, name and source from profile/<slug>/info. Sanity check: every net worth > 0 and the top 10 sorted descending.",
+   "id": "forbes-rtb",
+   "metric": "Net worth of the richest billionaire per country (USD)",
+   "publisher": "Forbes, via komed3/rtb-api",
+   "title": "Forbes Real-Time Billionaires (komed3/rtb-api mirror)",
+   "series_code": "api/stats/country/_list, api/profile/<slug>/info",
+   "url_human": "https://github.com/komed3/rtb-api",
+   "url_api": "https://raw.githubusercontent.com/komed3/rtb-api/main/api/stats/country/_list",
+   "format": "text/json",
+   "licence": "MIT (komed3/rtb-api); underlying estimates by Forbes",
+   "cadence": "daily upstream; refreshed with the data workflow",
+   "latest_year": 2026,
+   "countries_covered": "about 77 countries with at least one billionaire",
+   "citation": "Forbes Real-Time Billionaires, via komed3/rtb-api, accessed 2026-12-08"
   }
  ],
  "dropped": [
-  {
-   "dataset": "Forbes RTB (komed3/rtb-api) billionaires",
-   "reason": "Forbes data is proprietary; scrape redistribution not licence-clean; script missing; no open citable alternative (Wikidata net worth values cite Forbes; UBS/Hurun/Bloomberg not open). DROP the feature. Substitute: WID top-0.01% share and thweal_p99.99p100 threshold (in wid-wealth)."
-  },
   {
    "dataset": "tax-rates.json (Saez-Zucman effective tax by wealth class, 23 countries)",
    "reason": "Book/paper figures, not machine-readable, not refreshable. DROP, or later replace with OECD Taxing Wages (not probed)."

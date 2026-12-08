@@ -14,6 +14,7 @@ import { type CountryData, findPercentile } from "@/data/wealth-data";
 import { formatCurrency, getCurrencySymbol } from "@/lib/format";
 import { toUSD, fromUSD } from "@/lib/currency";
 import { getPercentileLineFor } from "@/lib/i18n/content/comedic";
+import { funnyPercentileLine } from "@/features/billionaires/funny";
 import {
   type IncomeFactors,
   type PercentileRange,
@@ -257,6 +258,11 @@ export default function WealthInput({
     return getPercentileLineFor(locale, percentile, country.name);
   }, [percentile, country.name, locale]);
 
+  const funny = useMemo(() => {
+    if (percentile === null) return null;
+    return funnyPercentileLine(locale, percentile, country.name);
+  }, [percentile, country.name, locale]);
+
   const wealthRange = useMemo(() => {
     if (mode !== "income" || inputValue.length === 0) return null;
     const value = parseInt(inputValue, 10);
@@ -392,6 +398,11 @@ export default function WealthInput({
           {comedic && (
             <p className="text-fg-muted text-sm mt-3 italic max-w-sm mx-auto">
               {comedic}
+            </p>
+          )}
+          {funny && (
+            <p className="text-fg-muted text-sm mt-2 italic max-w-sm mx-auto" data-testid="funny-line">
+              {funny}
             </p>
           )}
 
