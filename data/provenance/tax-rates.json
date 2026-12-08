@@ -1,0 +1,17 @@
+{
+  "dataset": "tax-rates",
+  "source_id": "tax-rates",
+  "source_url": "https://www.taxobservatory.eu/",
+  "licence": "Published research figures, cited per country",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2024,
+  "vintage": "2026-12-09",
+  "sha256": "e18ed985c310c05a4d565a9670359eac97bf1ba7ff254beeee4e9550e579db07",
+  "snapshot_sha256": "1ad6d3cec5e0b2ea36a81a95856d2e4e9dadc3b8669868d532d3e38fd9d54f7a",
+  "rows": 154,
+  "countries": 22,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

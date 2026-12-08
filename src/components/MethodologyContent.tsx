@@ -2,6 +2,8 @@ import Link from "@family/ui/Link";
 import type { MethodologyContent as MethodologyContentData } from "@/lib/i18n/content/methodology";
 import type { LocaleCode } from "@family/i18n/locales";
 import { localePath } from "@family/i18n/urls";
+import TaxSourcesTable from "@/features/tax/TaxSourcesTable";
+import { TAX_COPY } from "@/features/tax/copy";
 
 interface MethodologyContentProps {
   readonly content: MethodologyContentData;
@@ -160,6 +162,11 @@ export default function MethodologyContent({
          * promoted to the site-wide <SupportRail /> rendered in
          * `RootShell`, so every page shows it once above the footer.
          */}
+
+        <section className="mb-10">
+          <h2 className="font-display text-2xl font-medium mb-4">{TAX_COPY[locale].tableTitle}</h2>
+          <TaxSourcesTable locale={locale} />
+        </section>
 
         <nav className="flex gap-6 text-sm" aria-label="Related pages">
           <Link

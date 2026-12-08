@@ -69,5 +69,6 @@ export const SPECS: Readonly<Record<string, DatasetSpec>> = {
   "wb-pop": { minRows: 150, minCountries: 150, bounds: build({ population_millions: { min: 0.001, max: 1600, maxDelta: 0.1 } }) },
   "frankfurter-fx": { minRows: 20, minCountries: 20, bounds: build({ fx_lcu_per_usd: { min: 0.01, max: 20000, maxDelta: 0.3 } }) },
   "forbes-rtb": { minRows: 30, minCountries: 30, bounds: build({ top_net_worth_usd: { min: 5e8, max: 1e12, maxDelta: 0.5 } }) },
+  "tax-rates": { minRows: 100, minCountries: 15, bounds: build({ tax_bottom50: { min: 1, max: 70, maxDelta: 0.5 }, tax_middle40: { min: 1, max: 70, maxDelta: 0.5 }, tax_top10to1: { min: 1, max: 70, maxDelta: 0.5 }, tax_top1to01: { min: 1, max: 70, maxDelta: 0.5 }, tax_top01to001: { min: 1, max: 70, maxDelta: 0.5 }, tax_top001: { min: 1, max: 70, maxDelta: 0.5 }, tax_nominalTopRate: { min: 1, max: 80, maxDelta: 0.5 } }) },
   "eurostat-income": { minRows: 20, minCountries: 20, bounds: build({ median_eur: { min: 500, max: 200000, maxDelta: 0.2 } }) },
 };

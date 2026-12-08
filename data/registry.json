@@ -270,13 +270,27 @@
    "latest_year": 2026,
    "countries_covered": "about 77 countries with at least one billionaire",
    "citation": "Forbes Real-Time Billionaires, via komed3/rtb-api, accessed 2026-12-08"
+  },
+  {
+   "auth": "none",
+   "fallback_id": null,
+   "transform_notes": "Hand-curated from the cited papers and tax-agency tables (data/curated/tax-rates.json); effective rate = all taxes / pre-tax economic income. Not machine-fetchable; refreshed by editing the file.",
+   "id": "tax-rates",
+   "metric": "Effective tax rate by wealth class (bottom 50%, middle 40%, top 10-1%, top 1-0.1%, top 0.1-0.01%, top 0.01%) and statutory top rate",
+   "publisher": "Academic papers and national tax agencies (Saez & Zucman 2019, EU Tax Observatory 2024, and others, cited per country)",
+   "title": "Effective tax rates by wealth class",
+   "series_code": "data/curated/tax-rates.json",
+   "url_human": "https://www.taxobservatory.eu/",
+   "url_api": "",
+   "format": "json (curated)",
+   "licence": "Published research figures, cited per country",
+   "cadence": "manual, per publication",
+   "latest_year": 2024,
+   "countries_covered": "22 countries",
+   "citation": "Saez & Zucman (2019); EU Tax Observatory (2024); national statistics, as cited per country; compiled 2026-12-09"
   }
  ],
  "dropped": [
-  {
-   "dataset": "tax-rates.json (Saez-Zucman effective tax by wealth class, 23 countries)",
-   "reason": "Book/paper figures, not machine-readable, not refreshable. DROP, or later replace with OECD Taxing Wages (not probed)."
-  },
   {
    "dataset": "age-wealth-medians.json ratios",
    "reason": "No verified source for the ratios. DROP age adjustment unless ECB Distributional Wealth Accounts (euro area only, dataflow DWA exists; series key not verified) is adopted."

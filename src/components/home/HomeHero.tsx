@@ -155,6 +155,8 @@ export function HomeHero({ locale, h1, copy, geo, viewCountry }: HomeHeroProps) 
           fmt={(n) => compact.format(n)}
           fmtPct={(n) => `${pctFmt.format(n)}%`}
           source={source}
+          iso={iso}
+          locale={locale}
         />
       ) : null}
     </>
