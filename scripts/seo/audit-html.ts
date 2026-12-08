@@ -46,7 +46,11 @@ for (const e of entries) {
     const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
     if (canonical !== `${SITE_URL}${url === "/" ? "" : url}` && canonical !== `${SITE_URL}${url}`) fail(url, `canonical ${canonical ?? "missing"}`);
     const alts = new Map<string, string>();
-    for (const m of html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)) alts.set(m[1], m[2]);
+    for (const m of html.matchAll(/<link rel="alternate"[^>]*>/g)) {
+      const lang = /hrefLang="([^"]+)"/i.exec(m[0])?.[1];
+      const href = /\shref="([^"]+)"/.exec(m[0])?.[1];
+      if (lang && href) alts.set(lang, href);
+    }
     if (e.locales.length > 1 && alts.size < e.locales.length) fail(url, `hreflang ${alts.size}/${e.locales.length}`);
     hreflangOf.set(`${SITE_URL}${url}`, alts);
     for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
@@ -55,12 +59,14 @@ for (const e of entries) {
   }
 }
 
+const norm = (u: string) => u.replace(/\/+$/, "");
+const byNorm = new Map([...hreflangOf].map(([k, v]) => [norm(k), v]));
 // Reciprocity: every alternate must list this page back.
 for (const [self, alts] of hreflangOf) {
   for (const [lang, href] of alts) {
     if (lang === "x-default" || href === self) continue;
-    const back = hreflangOf.get(href);
-    if (back && ![...back.values()].includes(self)) fail(self, `hreflang ${lang} -> ${href} is not reciprocal`);
+    const back = byNorm.get(norm(href));
+    if (back && ![...back.values()].some((v) => norm(v) === norm(self))) fail(self, `hreflang ${lang} -> ${href} is not reciprocal`);
   }
 }
 
