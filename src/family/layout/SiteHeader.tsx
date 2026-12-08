@@ -31,7 +31,7 @@ export interface SiteHeaderProps {
 /**
  * Broadsheet masthead: wordmark, four underline-draw links, theme toggle, on a
  * hairline. No family strip (sister sites live in the footer). Mobile: wordmark,
- * theme toggle and a menu button opening a full-height sheet with the language menu.
+ * language menu, theme toggle and a menu button opening a full-height sheet of links.
  */
 export function SiteHeader({ siteId, locale, homeHref, nav, onLocaleChange }: SiteHeaderProps) {
   const t = CHROME[locale];
@@ -75,6 +75,7 @@ export function SiteHeader({ siteId, locale, homeHref, nav, onLocaleChange }: Si
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2 md:ml-0">
+          <LocaleMenu locale={locale} label={t.language} onSelect={onLocaleChange} />
           <ThemeToggle labels={themeLabels} />
           <button
             type="button"
@@ -110,16 +111,6 @@ export function SiteHeader({ siteId, locale, homeHref, nav, onLocaleChange }: Si
               </Link>
             ))}
           </nav>
-          <div className="container-page py-4">
-            <LocaleMenu
-              locale={locale}
-              label={t.language}
-              onSelect={(next) => {
-                setOpen(false);
-                onLocaleChange(next);
-              }}
-            />
-          </div>
         </div>
       )}
     </header>

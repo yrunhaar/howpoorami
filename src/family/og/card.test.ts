@@ -23,6 +23,6 @@ describe("ogCard", () => {
   it("falls back to the CJK subset for ja and zh-cn only", () => {
     expect(fontStack("ja").text).toContain("NotoJP");
     expect(fontStack("zh-cn").text).toContain("NotoSC");
-    expect(fontStack("fr").text).toBe("Inter");
+    expect(fontStack("fr").text).toBe("InstrumentSans");
   });
 });

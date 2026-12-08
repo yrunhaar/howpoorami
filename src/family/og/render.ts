@@ -14,10 +14,10 @@ let faces: Face[] | null = null;
 function load(): Face[] {
   const f = (file: string) => readFileSync(join(here, "fonts", file));
   return (faces ??= [
-    { name: "Fraunces", data: f("fraunces-latin-600-normal.woff"), weight: 600, style: "normal" },
-    { name: "Inter", data: f("inter-latin-500-normal.woff"), weight: 500, style: "normal" },
-    { name: "Inter", data: f("inter-latin-500-normal.woff"), weight: 400, style: "normal" },
-    { name: "PlexMono", data: f("ibm-plex-mono-latin-400-normal.woff"), weight: 400, style: "normal" },
+    { name: "Newsreader", data: f("newsreader-latin-500-normal.woff"), weight: 500, style: "normal" },
+    { name: "Newsreader", data: f("newsreader-latin-500-normal.woff"), weight: 600, style: "normal" },
+    { name: "InstrumentSans", data: f("instrument-sans-latin-500-normal.woff"), weight: 500, style: "normal" },
+    { name: "InstrumentSans", data: f("instrument-sans-latin-400-normal.woff"), weight: 400, style: "normal" },
     { name: "NotoJP", data: f("NotoSansJP-Medium.subset.ttf"), weight: 500, style: "normal" },
     { name: "NotoSC", data: f("NotoSansSC-Medium.subset.ttf"), weight: 500, style: "normal" },
   ]);

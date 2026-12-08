@@ -37,10 +37,10 @@ const el = (type: string, style: Record<string, string | number>, children?: OgN
   props: { style, ...(children === undefined ? {} : { children }) },
 });
 
-/** Font stack per locale: CJK locales fall back to their subset face for every glyph Inter lacks. */
+/** Font stack per locale: CJK locales fall back to their subset face for every glyph Instrument Sans lacks. */
 export function fontStack(locale: string): { readonly text: string; readonly display: string } {
   const cjk = locale === "ja" ? "NotoJP" : locale === "zh-cn" ? "NotoSC" : null;
-  return { text: cjk ? `${cjk}, Inter` : "Inter", display: cjk ? `Fraunces, ${cjk}` : "Fraunces" };
+  return { text: cjk ? `${cjk}, InstrumentSans` : "InstrumentSans", display: cjk ? `Newsreader, ${cjk}` : "Newsreader" };
 }
 
 /** Width in Latin-glyph units: CJK and full-width glyphs are about twice as wide as Latin ones. */
@@ -90,7 +90,7 @@ export function ogCard(i: OgCardInput): OgNode {
         el("div", { display: "flex", position: "absolute", left: Math.round((strip / 100) * 1072) - 14, width: 28, height: 28, borderRadius: 14, background: i.accent, border: `6px solid ${PAPER}` }),
       ]),
     ]),
-    el("div", { display: "flex", justifyContent: "space-between", fontFamily: "PlexMono", fontSize: 22, color: MUTED }, [
+    el("div", { display: "flex", justifyContent: "space-between", fontFamily: f.text, fontSize: 22, color: MUTED }, [
       el("div", { display: "flex" }, i.source),
       el("div", { display: "flex" }, i.domain),
     ]),
