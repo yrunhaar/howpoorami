@@ -12,38 +12,29 @@ import { rows } from "@/lib/landing-data";
 import LandingCalculator from "@/components/LandingCalculator";
 import { fill } from "@/lib/landings-i18n/income-calc";
 import { COMMON } from "@/lib/landings-i18n/common";
+import { landingBody } from "@/lib/landing-body";
 import { LANDING_ORDER, type LandingCopy } from "@/lib/landings-i18n/types";
-import { ES } from "@/lib/landings-i18n/es";
-import { DE } from "@/lib/landings-i18n/de";
-import { FR } from "@/lib/landings-i18n/fr";
-import { ZH_CN } from "@/lib/landings-i18n/zh-cn";
-import { JA } from "@/lib/landings-i18n/ja";
-import { PT } from "@/lib/landings-i18n/pt";
-import { IT } from "@/lib/landings-i18n/it";
+import { LANDING_COPY, landingCopyFor, type NonEnLocale } from "@/lib/landings-i18n/copy";
 
-export type NonEnLocale = Exclude<LocaleCode, "en">;
-const COPY: Readonly<Record<NonEnLocale, readonly LandingCopy[]>> = { es: ES, de: DE, fr: FR, "zh-cn": ZH_CN, ja: JA, pt: PT, it: IT };
+export type { NonEnLocale };
 
 export const LANDING_SLUGS: readonly string[] = LANDING_ORDER;
-export const NON_EN_LOCALES = Object.keys(COPY) as readonly NonEnLocale[];
+export const NON_EN_LOCALES = Object.keys(LANDING_COPY) as readonly NonEnLocale[];
 
-export function landingCopy(locale: NonEnLocale, slug: string): LandingCopy {
-  const i = LANDING_ORDER.indexOf(slug as (typeof LANDING_ORDER)[number]);
-  if (i < 0) throw new Error(`unknown landing ${slug}`);
-  return COPY[locale][i];
-}
+export const landingCopy = (locale: NonEnLocale, slug: string): LandingCopy => landingCopyFor(locale, slug);
 
 const pct = (locale: LocaleCode, n: number) => new Intl.NumberFormat(locale === "zh-cn" ? "zh-CN" : locale, { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n / 100);
 
 export function localeLandingMetadata(slug: string, locale: NonEnLocale): Metadata {
   const [title, description] = landingCopy(locale, slug);
-  return buildMetadata({ siteUrl: SITE_URL, brand: getDictionary(locale).meta.siteName, locale, defaultPath: `/${slug}`, title, description, ogImage: `/og/en/${slug}.png` });
+  return buildMetadata({ siteUrl: SITE_URL, brand: getDictionary(locale).meta.siteName, locale, defaultPath: `/${slug}`, title, description, ogImage: `/og/${locale}/${slug}.png` });
 }
 
 export default function LocaleLandingPage({ slug, locale }: { readonly slug: string; readonly locale: NonEnLocale }) {
   const en = LANDINGS.find((l) => l.slug === slug);
   if (!en) throw new Error(`unknown landing ${slug}`);
-  const [title, description, lead, q1, a1, q2, a2] = landingCopy(locale, slug);
+  const [title, description, lead] = landingCopy(locale, slug);
+  const body = landingBody(locale, slug);
   const c = COMMON[locale];
   const us = rows().find((r) => r.iso2 === (en.mode === "income" ? "US" : en.preset?.country ?? "US"));
   const usName = getCountryByIso2(us?.iso2 ?? "US")?.forms[locale].name ?? "US";
@@ -63,8 +54,13 @@ export default function LocaleLandingPage({ slug, locale }: { readonly slug: str
     <IntentLanding
       locale={locale} siteUrl={SITE_URL} path={`/${slug}`} brand={getDictionary(locale).meta.siteName} homeLabel={c.home} title={title} description={description} category={en.category}
       answer={`${lead} ${sentence}`} calculator={<LandingCalculator mode={en.mode} preset={en.preset} locale={locale} />}
-      sections={[{ heading: c.tableHeading, paragraphs: [c.tableIntro], table }, { heading: c.methodHeading, paragraphs: [c.methodText] }]}
-      faqHeading={c.faqHeading} faq={[{ question: q1, answer: a1 }, { question: q2, answer: a2 }, { question: c.faq[0], answer: c.faq[1] }, { question: c.faq[2], answer: c.faq[3] }, { question: c.faq[4], answer: c.faq[5] }]}
+      sections={[
+        { heading: body.s[0][0], paragraphs: [body.s[0][1]] },
+        { heading: c.tableHeading, paragraphs: [c.tableIntro], table },
+        ...body.s.slice(1).map(([heading, paragraph]) => ({ heading, paragraphs: [paragraph] })),
+        { heading: c.methodHeading, paragraphs: [c.methodText] },
+      ]}
+      faqHeading={c.faqHeading} faq={body.f.map(([question, answer]) => ({ question, answer }))}
       relatedHeading={c.relatedHeading} related={[{ href: localePath(locale, "/"), label: c.calc }, ...others, ...countries]}
     />
   );

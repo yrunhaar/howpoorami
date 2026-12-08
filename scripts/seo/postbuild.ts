@@ -15,6 +15,8 @@ import { buildSitemapIndex, buildSitemaps } from "@family/seo/sitemap";
 import { buildRobots } from "@family/seo/robots";
 import { buildLlmsFull, buildLlmsTxt } from "@family/seo/llms";
 import { buildStatus } from "@family/seo/catalog";
+import { landingCopyFor } from "@/lib/landings-i18n/copy";
+import { ABOUT_COPY } from "@/lib/about-locale-copy";
 import { renderOgPng } from "@family/og/render";
 import { getDictionary } from "@/lib/i18n";
 import { fmtCurrency, fmtPercent } from "@family/lib/format";
@@ -71,7 +73,7 @@ async function renderOg(): Promise<number> {
   let n = 0;
   for (const e of entries.filter((x) => x.og === "own")) {
     // Guide cards stay English (translated guides point at /og/en/ and the title text is English).
-    const ogLocales = e.kind === "guide" || e.kind === "guides-hub" || e.kind === "insight" || e.kind === "insights-hub" || e.kind === "landing" ? e.locales.filter((l) => l === "en") : e.locales;
+    const ogLocales = e.kind === "guide" || e.kind === "guides-hub" || e.kind === "insight" || e.kind === "insights-hub" ? e.locales.filter((l) => l === "en") : e.locales;
     for (const locale of ogLocales) {
       const dict = getDictionary(locale);
       const brand = dict.meta.siteName;
@@ -87,6 +89,10 @@ async function renderOg(): Promise<number> {
         const c = DATA_PAGES[locale][e.kind];
         title = c.h1;
         sentence = c.description;
+      } else if (e.kind === "landing" && locale !== "en") {
+        const [lt, ld] = landingCopyFor(locale, e.key);
+        title = lt;
+        sentence = ld;
       } else if (e.kind === "country") {
         const c = getCountryBySlug(e.key);
         const model = c ? getIncomePage(c.iso2) : undefined;
@@ -104,6 +110,13 @@ async function renderOg(): Promise<number> {
       write(`og/${locale}/${e.key}.png`, await renderOgPng({ locale, brand, domain: site.domain, title, number, sentence, source, strip, accent: ACCENT }));
       n++;
     }
+  }
+  // About cards for the 7 non-English locales (English About keeps the home card).
+  for (const [locale, c] of Object.entries(ABOUT_COPY) as [keyof typeof ABOUT_COPY, (typeof ABOUT_COPY)[keyof typeof ABOUT_COPY]][]) {
+    const max = locale === "ja" || locale === "zh-cn" ? 60 : 120;
+    const sentence = [...c.description].length > max ? `${[...c.description].slice(0, max - 1).join("").trimEnd()}\u2026` : c.description;
+    write(`og/${locale}/about.png`, await renderOgPng({ locale, brand: getDictionary(locale).meta.siteName, domain: site.domain, title: c.title, sentence, source: `WID.world \u00b7 ${site.domain}`, accent: ACCENT }));
+    n++;
   }
   return n;
 }

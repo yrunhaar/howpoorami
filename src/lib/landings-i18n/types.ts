@@ -7,3 +7,9 @@ export const LANDING_ORDER = [
   "how-much-money-to-be-rich", "top-10-percent", "median-net-worth", "wealth-inequality-by-country", "how-rich-am-i-compared-to-the-world", "am-i-in-the-bottom-half",
 ] as const;
 export type LandingSlug = (typeof LANDING_ORDER)[number];
+
+/** Long-form body for one landing: two page-specific sections and the full FAQ. */
+export interface LandingBody {
+  readonly s: readonly (readonly [heading: string, paragraph: string])[];
+  readonly f: readonly (readonly [question: string, answer: string])[];
+}

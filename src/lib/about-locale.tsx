@@ -16,7 +16,7 @@ const DEFAULT_PUBLISHER = "an independent, non-commercial project";
 
 export function aboutMetadata(locale: NonEn): Metadata {
   const c = ABOUT_COPY[locale];
-  return buildMetadata({ siteUrl: SITE_URL, brand: getDictionary(locale).meta.siteName, locale, defaultPath: "/about", title: c.title, description: c.description, ogImage: SITE_OG_IMAGE });
+  return buildMetadata({ siteUrl: SITE_URL, brand: getDictionary(locale).meta.siteName, locale, defaultPath: "/about", title: c.title, description: c.description, ogImage: `/og/${locale}/about.png` });
 }
 
 export default function AboutLocale({ locale }: { readonly locale: NonEn }) {
