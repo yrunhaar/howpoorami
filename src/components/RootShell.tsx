@@ -3,6 +3,7 @@ import FxRefresh from "@/components/FxRefresh";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SupportRail from "@/components/SupportRail";
+import { AfterMount } from "@family/ui/AfterMount";
 import { ThemeProvider } from "@family/ui/ThemeProvider";
 import { ThemeScript } from "@family/theme/ThemeScript";
 import { fontVariables } from "@family/fonts";
@@ -17,7 +18,10 @@ import { LOCALES, type LocaleCode } from "@family/i18n/locales";
 export default function RootShell({
   locale,
   children,
-}: Readonly<{ locale: LocaleCode; children: React.ReactNode }>) {
+  deferChrome = false,
+}: Readonly<{ locale: LocaleCode; children: React.ReactNode; deferChrome?: boolean }>) {
+  // The static 404 is served at any URL; URL-derived chrome mounts after hydration to avoid #418.
+  const chrome = (node: React.ReactNode) => (deferChrome ? <AfterMount>{node}</AfterMount> : node);
   const { meta } = getDictionary(locale);
   const info = LOCALES[locale];
   return (
@@ -48,11 +52,11 @@ export default function RootShell({
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
           <LanguageProvider>
-            <Navigation />
+            {chrome(<Navigation />)}
             <FxRefresh />
             {children}
-            <SupportRail />
-            <Footer />
+            {chrome(<SupportRail />)}
+            {chrome(<Footer />)}
           </LanguageProvider>
         </ThemeProvider>
       </body>

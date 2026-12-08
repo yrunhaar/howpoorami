@@ -1,6 +1,6 @@
 {
-  "version": "0.1.17",
-  "source_commit": "7f84b4c9e3c9ec5ab45861b4e6065469eca033fd",
+  "version": "0.1.18",
+  "source_commit": "326358675071b34fa86a05f96848f9a24ab8eaff",
   "files": {
     "scripts/family-sync.mjs": "c5c12ab25c72285ecca482e6832fa812f1efb4579995044a18fc62a3780f8c92",
     "src/family/brand/FamilyBar.tsx": "e39f9e75b075206021c4461b6e8c4fb88016c2ad8603c0345eb3a5966e5237ef",
@@ -80,6 +80,7 @@
     "src/family/theme/ThemeScript.tsx": "d1e36869b0d5fd0c5e1eb7942d3d195929d8dbd6000f6dbd5b1d2257399b7b57",
     "src/family/theme/ThemeToggle.tsx": "3b35a52e0fcbf68ab2cac876f8700ab54d81472385dc541ccc8b4f287ada7162",
     "src/family/ui/AboutPage.tsx": "25942045db913c3314c3f1bc9565d72170b041f95ad9819da8e801804f16bc12",
+    "src/family/ui/AfterMount.tsx": "277039e565ded2528c4fee6709273fb465078c3a748f871283894098d635ed7c",
     "src/family/ui/AnimatedCounter.tsx": "bc62963b8c18c389dfb64a7dcb0424759c6f2b8ae9f983054a4cb68bba3f154e",
     "src/family/ui/BigNumber.tsx": "8f8d04f173954dafd3f0cdf10cd6ff713f29fa185b7e72f8a810c5fa0f798494",
     "src/family/ui/BrandIcons.tsx": "d246cbd2ba2e5910861c3d9e5692fb1da95b89486f0a50aca21d9c1979e09b24",
@@ -103,6 +104,7 @@
     "src/family/ui/StateBlock.tsx": "78510c251f76abb56441b5b68056b0943197b109f444de3a232f29e01b9b1297",
     "src/family/ui/ThemeProvider.tsx": "67c4a4371a85af5013786cd8c0332316553c7672b40ba7b79d04d832b92dfa34",
     "src/family/ui/WorldMap.tsx": "318e7e7d63b2029b5a350aaefce13de510be12abc6846197c6392c066b75f8c1",
+    "src/family/ui/after-mount.test.tsx": "e895d26309ae56b3afd690df80bc6d2df6d9220cc511cca359cb589afcfdaeea",
     "src/family/ui/smart-not-found.test.ts": "c77f4e9c7fff57c01de735eea5e489f05436b534ffabf5d28e0c9b5686861684",
     "src/family/urlPattern.test.ts": "22f0951efa04e511613048b06d2cbb467278716b89ad2a8b882fb3e2dd53e333",
     "src/family/urlPattern.ts": "0bf87a514d4c4ee8c2fc9c70e588f09b5d3e3349e6947a5649724e69895ca4d5",
