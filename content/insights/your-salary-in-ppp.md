@@ -1,6 +1,6 @@
 ---
 slug: your-salary-in-ppp
-title: "The same salary in 30 countries, adjusted for prices"
+title: "The same salary in 36 countries, adjusted for prices"
 description: "A euro salary buys about 28% more in Germany than market exchange rates suggest, and a rupee salary in India about 4.7 times more. How purchasing power parity changes the comparison."
 type: BlogPosting
 dataYear: 2025
@@ -8,7 +8,7 @@ bindings: src/generated/ppp-factors.json (factors), exchange-rates.json (rates, 
 links: [/how-rich-am-i, /compare-countries, /guides/ppp-explained, /india, /germany, /switzerland, /united-states]
 ---
 
-# The same salary in 30 countries, adjusted for prices
+# The same salary in 36 countries, adjusted for prices
 
 **In short:** converting a salary at the market exchange rate ignores what money buys at home. Adjusting for
 purchasing power parity (PPP) raises the value of an Indian salary by about 4.7 times, a South African one

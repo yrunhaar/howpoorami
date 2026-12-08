@@ -8,5 +8,5 @@ export const metadata: Metadata = insightsHubMetadata();
 export default function InsightsPage() {
   const all = insights();
   if (all.length === 0) notFound();
-  return <InsightHub posts={all} chrome={insightChrome} title={INSIGHTS_HUB.title} intro={INSIGHTS_HUB.intro} description={INSIGHTS_HUB.description} />;
+  return <InsightHub posts={all} chrome={insightChrome} title={INSIGHTS_HUB.en.title} intro={INSIGHTS_HUB.en.intro} description={INSIGHTS_HUB.en.description} />;
 }

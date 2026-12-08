@@ -14,6 +14,7 @@ import { fill } from "@/lib/landings-i18n/income-calc";
 import { COMMON } from "@/lib/landings-i18n/common";
 import { landingBody } from "@/lib/landing-body";
 import { LANDING_ORDER, type LandingCopy } from "@/lib/landings-i18n/types";
+import { INSIGHTS_HUB } from "@/lib/insights-hub";
 import { LANDING_COPY, landingCopyFor, type NonEnLocale } from "@/lib/landings-i18n/copy";
 
 export type { NonEnLocale };
@@ -61,7 +62,7 @@ export default function LocaleLandingPage({ slug, locale }: { readonly slug: str
         { heading: c.methodHeading, paragraphs: [c.methodText] },
       ]}
       faqHeading={c.faqHeading} faq={body.f.map(([question, answer]) => ({ question, answer }))}
-      relatedHeading={c.relatedHeading} related={[{ href: localePath(locale, "/"), label: c.calc }, ...others, ...countries]}
+      relatedHeading={c.relatedHeading} related={[{ href: localePath(locale, "/"), label: c.calc }, ...others, ...countries, { href: localePath(locale, "/insights"), label: INSIGHTS_HUB[locale].title }]}
     />
   );
 }

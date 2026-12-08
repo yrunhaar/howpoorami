@@ -14,7 +14,9 @@ import { CATALOG } from "@/lib/catalog";
 import { countryMetadata, sectionMetadata } from "@/lib/page-meta";
 import { loadGuides } from "@family/guides/loader";
 import { GUIDES_HUB } from "@/lib/guides-hub";
-import { loadInsights, insightReviewed } from "@family/insights/loader";
+import { insightReviewed } from "@family/insights/loader";
+import { insights as loadLocaleInsights } from "@/lib/insights";
+import { INSIGHTS_HUB } from "@/lib/insights-hub";
 import { LANDINGS } from "@/lib/landings";
 import { lastmodOf } from "@family/seo/sitemap";
 import { assess } from "@family/seo/quality";
@@ -83,16 +85,17 @@ if (english.length > 0) {
   }
 }
 
-const insightPosts = loadInsights(process.cwd());
+const insightSets = LOCALE_CODES.map((locale) => ({ locale, list: loadLocaleInsights(locale) })).filter((x) => x.list.length > 0);
+const insightPosts = insightSets.find((x) => x.locale === "en")?.list ?? [];
 if (insightPosts.length > 0) {
   entries.push({
-    key: "insights", kind: "insights-hub", path: "/insights", locales: ["en"], indexable: true,
-    lastmod: insightPosts.map(insightReviewed).sort().at(-1) ?? TEMPLATE_VERSION, og: "own", title: "Insights", description: "Data-driven reads on how income and wealth are shared, built on open research data.",
+    key: "insights", kind: "insights-hub", path: "/insights", locales: insightSets.map((x) => x.locale), indexable: true,
+    lastmod: insightPosts.map(insightReviewed).sort().at(-1) ?? TEMPLATE_VERSION, og: "own", title: INSIGHTS_HUB.en.title, description: INSIGHTS_HUB.en.description,
     datasets: [], facts: 0, words: 0, links: insightPosts.length,
   });
   for (const p of insightPosts) {
     entries.push({
-      key: `insights-${p.slug}`, kind: "insight", path: `/insights/${p.slug}`, locales: ["en"], indexable: true, lastmod: insightReviewed(p), og: "own",
+      key: `insights-${p.slug}`, kind: "insight", path: `/insights/${p.slug}`, locales: insightSets.filter((x) => x.list.some((t) => t.slug === p.slug)).map((x) => x.locale), indexable: true, lastmod: insightReviewed(p), og: "own",
       title: p.title, description: p.description, datasets: [], facts: 3, words: p.body.split(/\s+/).length, links: p.links.length,
     });
   }

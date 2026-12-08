@@ -47,7 +47,7 @@ export function sectionMetadata(locale: LocaleCode, section: string): Metadata {
   }
   const keys = SECTION_KEYS[section];
   if (!keys) return {};
-  return buildMetadata({ ...common, title: meta[keys[0]], description: meta[keys[1]] });
+  return buildMetadata({ ...common, ...(section === "about" ? { ogImage: `/og/${locale}/about.png` } : {}), title: meta[keys[0]], description: meta[keys[1]] });
 }
 
 export function countryMetadata(locale: LocaleCode, countrySlug: string): Metadata {

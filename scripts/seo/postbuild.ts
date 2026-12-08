@@ -111,7 +111,13 @@ async function renderOg(): Promise<number> {
       n++;
     }
   }
-  // About cards for the 7 non-English locales (English About keeps the home card).
+  // English About card (title and description from the dictionary), then the 7 localized ones.
+  {
+    const m = getDictionary("en").meta;
+    const sentence = [...m.aboutDescription].length > 120 ? `${[...m.aboutDescription].slice(0, 119).join("").trimEnd()}\u2026` : m.aboutDescription;
+    write("og/en/about.png", await renderOgPng({ locale: "en", brand: m.siteName, domain: site.domain, title: m.aboutTitle.replace(/\s*\|.*$/, ""), sentence, source: `WID.world \u00b7 ${site.domain}`, accent: ACCENT }));
+    n++;
+  }
   for (const [locale, c] of Object.entries(ABOUT_COPY) as [keyof typeof ABOUT_COPY, (typeof ABOUT_COPY)[keyof typeof ABOUT_COPY]][]) {
     const max = locale === "ja" || locale === "zh-cn" ? 60 : 120;
     const sentence = [...c.description].length > max ? `${[...c.description].slice(0, max - 1).join("").trimEnd()}\u2026` : c.description;

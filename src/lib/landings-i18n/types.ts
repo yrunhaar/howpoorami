@@ -1,5 +1,5 @@
-/** One localized landing: title, meta description, answer lead, and two page-specific FAQ pairs. */
-export type LandingCopy = readonly [title: string, description: string, lead: string, q1: string, a1: string, q2: string, a2: string];
+/** One localized landing: title, meta description and answer lead (the FAQ lives in LandingBody). */
+export type LandingCopy = readonly [title: string, description: string, lead: string];
 
 /** Order matches LANDING_ORDER in landing-locale.tsx. */
 export const LANDING_ORDER = [
