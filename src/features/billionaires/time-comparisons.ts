@@ -4,6 +4,9 @@
  * it would take to earn a billionaire's wealth.
  */
 
+import { LOCALES, type LocaleCode } from "@family/i18n/locales";
+import { TIME_IDS, TIME_TEXTS } from "./time-i18n";
+
 export interface TimeReference {
   readonly id: string;
   readonly label: string;
@@ -610,22 +613,16 @@ const CATEGORY_SORT_ORDER: Record<TimeReference["category"], number> = {
  * - >= 1:   "3.2x", "14,500x"
  * - < 1:    "1/3rd", "0.04x"
  */
-function formatMultiplier(multiplier: number): string {
+function formatMultiplier(multiplier: number, locale: LocaleCode = "en"): string {
+  const tag = LOCALES[locale].bcp47;
   if (multiplier >= 1_000_000) {
-    return `${(multiplier / 1_000_000).toFixed(1).replace(/\.0$/, "")} million`;
-  }
-  if (multiplier >= 1_000) {
-    return new Intl.NumberFormat("en-US", {
-      maximumFractionDigits: 0,
-    }).format(Math.round(multiplier));
+    return new Intl.NumberFormat(tag, { notation: "compact", maximumFractionDigits: 1 }).format(multiplier);
   }
   if (multiplier >= 10) {
-    return new Intl.NumberFormat("en-US", {
-      maximumFractionDigits: 0,
-    }).format(Math.round(multiplier));
+    return new Intl.NumberFormat(tag, { maximumFractionDigits: 0 }).format(Math.round(multiplier));
   }
   if (multiplier >= 1) {
-    return multiplier.toFixed(1).replace(/\.0$/, "");
+    return new Intl.NumberFormat(tag, { maximumFractionDigits: 1 }).format(Math.round(multiplier * 10) / 10);
   }
   // Below 1 — express as fraction
   const inverse = Math.round(1 / multiplier);
@@ -678,6 +675,7 @@ export interface ComparisonResult {
 export function getRelevantComparisons(
   years: number,
   billionaireName: string,
+  locale: LocaleCode = "en",
 ): readonly ComparisonResult[] {
   const TARGET_COUNT = 7; // 6 grid cards + 1 human-lifetime (shown separately)
 
@@ -723,9 +721,11 @@ export function getRelevantComparisons(
   });
 
   return narrativeSorted.map(({ ref, multiplier }) => {
-    const formatted = formatMultiplier(multiplier);
-    const template =
-      multiplier >= 1 ? ref.wittyTemplate : ref.wittyTemplateBelow;
+    const formatted = formatMultiplier(multiplier, locale);
+    const local = TIME_TEXTS[locale]?.[TIME_IDS.indexOf(ref.id as (typeof TIME_IDS)[number])];
+    const template = local
+      ? multiplier >= 1 ? local[0] : local[1]
+      : multiplier >= 1 ? ref.wittyTemplate : ref.wittyTemplateBelow;
     const renderedText = renderTemplate(template, formatted, billionaireName);
 
     return {
