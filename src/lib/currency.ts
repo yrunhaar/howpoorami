@@ -76,3 +76,8 @@ export function fromUSD(amountUSD: number, currencyCode: string): number {
   }
   return amountUSD * rate;
 }
+
+/** Currency code of a country when we hold an exchange rate for it, otherwise USD. */
+export function currencyForCountry(currency: string | undefined): string {
+  return currency && (currency === "USD" || fromUSD(1, currency) !== 1) ? currency : "USD";
+}

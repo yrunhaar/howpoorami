@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { ALL_COUNTRIES, ALL_COUNTRY_MAP, GLOBAL_COUNTRY } from "@/data/countries-extended";
+import { currencyForCountry, fromUSD, toUSD } from "@/lib/currency";
 import { formatCurrency, formatNumber } from "@/lib/format";
 import { interpolate } from "@/lib/i18n/dictionary";
 import { localizedCountryName } from "@family/i18n/countries";
@@ -24,7 +25,7 @@ function Stat({ label, value, sub }: { readonly label: string; readonly value: s
   );
 }
 
-/** Salary in, years to match the richest person of the chosen country out. Amounts are in US dollars. */
+/** Salary in, years to match the richest person of the chosen country out. Amounts are shown in the selected country's currency. */
 export default function HowLongClient() {
   const { locale } = useLanguage();
   const c = BILLIONAIRE_COPY[locale] ?? BILLIONAIRE_COPY.en;
@@ -43,10 +44,13 @@ export default function HowLongClient() {
   const country = ALL_COUNTRY_MAP[code];
   const countryName = localizedCountryName(code, locale, country?.name ?? code);
   const richest = richestFor(code);
+  const currency = currencyForCountry(country?.currency);
+  // Typed salary is in local currency; the maths runs in USD, so years and ratios stay currency-independent.
   const entered = salary.length > 0 ? parseInt(salary, 10) : null;
-  const income = safeIncome(entered ?? country?.medianIncome ?? 0);
-  const years = useMemo(() => (richest ? yearsToMatch(richest.netWorth, income) : 0), [richest, income]);
-  const usd = (v: number, compact = false) => formatCurrency(v, "USD", compact);
+  const income = safeIncome(entered !== null ? toUSD(entered, currency) : (country?.medianIncome ?? 0));
+  const years = richest ? yearsToMatch(richest.netWorth, income) : 0;
+  const usd = (v: number, compact = false) => formatCurrency(fromUSD(v, currency), currency, compact);
+  const local = (v: number) => formatCurrency(v, currency);
 
   return (
     <main id="main" className="container-page flex-1 pb-24 pt-[clamp(40px,8vh,96px)]">
@@ -78,12 +82,12 @@ export default function HowLongClient() {
             {richest.source ? <p className="mt-1 text-sm text-fg-muted">{richest.source}</p> : null}
           </section>
           <section className="mt-12 max-w-md">
-            <label htmlFor="salary-input" className="text-sm font-medium text-fg-subtle">{c.salaryLabel}</label>
+            <label htmlFor="salary-input" className="text-sm font-medium text-fg-subtle">{c.salaryLabel} ({currency})</label>
             <input
               id="salary-input"
               type="text"
               inputMode="numeric"
-              value={entered ? usd(entered) : ""}
+              value={entered ? local(entered) : ""}
               onChange={(e) => setSalary(e.target.value.replace(/[^0-9]/g, ""))}
               placeholder={usd(country?.medianIncome ?? 0)}
               className="num mt-2 block w-full border-0 border-b-2 border-accent bg-transparent px-0.5 py-2 font-display text-3xl text-fg outline-none transition-colors focus:bg-accent-soft"

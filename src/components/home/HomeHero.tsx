@@ -12,7 +12,7 @@ import { getIncomePage, incomePageCodes, percentileOf } from "@/lib/income-page"
 import { headlinePct, quipTier } from "@/lib/home-viz";
 import type { HomeBroadsheetCopy } from "@/lib/i18n/content/home-broadsheet";
 import { ALL_COUNTRY_MAP } from "@/data/countries-extended";
-import { fromUSD, toUSD } from "@/lib/currency";
+import { currencyForCountry, fromUSD, toUSD } from "@/lib/currency";
 import { DensityCurve } from "./DensityCurve";
 import { HomeCharts } from "./HomeCharts";
 
@@ -48,8 +48,7 @@ function riseWordsFor(h1: string, lens: string | undefined): ReturnType<typeof t
 
 /** Currency of a country, or USD when we hold no exchange rate for it. */
 function currencyFor(iso: string): string {
-  const code = ALL_COUNTRY_MAP[iso]?.currency;
-  return code && (code === "USD" || fromUSD(1, code) !== 1) ? code : "USD";
+  return currencyForCountry(ALL_COUNTRY_MAP[iso]?.currency);
 }
 
 /** Hero (H1, one line, sentence calculator) + live result, then the tabbed charts fed by the same state. */
