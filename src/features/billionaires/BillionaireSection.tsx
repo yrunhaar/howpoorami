@@ -73,7 +73,7 @@ export default function BillionaireSection({ countryCode }: Props) {
               aria-checked={i === idx}
               onClick={() => setIdx(i)}
               className={`cursor-pointer rounded-full border px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
-                i === idx ? "border-fg bg-fg text-bg" : "border-hairline-strong text-fg-muted hover:border-fg hover:text-fg"
+                i === idx ? "border-fg bg-fg text-surface" : "border-hairline-strong text-fg-muted hover:border-fg hover:text-fg"
               }`}
             >
               {b.name}

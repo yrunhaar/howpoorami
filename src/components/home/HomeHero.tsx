@@ -27,6 +27,16 @@ export interface HomeHeroProps {
 
 const DEFAULT_AMOUNT = 42000;
 
+/** Space-less headings (ja, zh) rise in short chunks so they can wrap on a phone. */
+function riseWordsFor(h1: string, lens: string | undefined): ReturnType<typeof toRiseWords> {
+  const words = toRiseWords(h1, lens || undefined);
+  if (words.length > 1 || Array.from(h1).length <= 5) return words;
+  const chars = Array.from(h1);
+  const chunks: { text: string }[] = [];
+  for (let i = 0; i < chars.length; i += 4) chunks.push({ text: chars.slice(i, i + 4).join("") });
+  return chunks;
+}
+
 /** Currency of a country, or USD when we hold no exchange rate for it. */
 function currencyFor(iso: string): string {
   const code = ALL_COUNTRY_MAP[iso]?.currency;
@@ -82,7 +92,7 @@ export function HomeHero({ locale, h1, copy, geo, viewCountry }: HomeHeroProps) 
       <section className="container-page grid items-end gap-12 pb-24 pt-[clamp(48px,10vh,120px)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
         <div>
           <RiseWords
-            words={toRiseWords(h1, copy.lens || undefined)}
+            words={riseWordsFor(h1, copy.lens)}
             className="m-0 font-display text-hero font-medium leading-[0.94] text-balance"
           />
           <p className="mt-6 max-w-[34ch] text-lg leading-[1.45] text-fg-muted">{copy.sub}</p>

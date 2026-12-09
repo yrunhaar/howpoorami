@@ -55,7 +55,7 @@ export default function HomeClient({ topics }: HomeClientProps) {
       </Chapter>
 
       <Chapter no="03" title={ui.exploreCountries}>
-        <ul className="grid border-t border-hairline sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-x-10 border-t border-hairline sm:grid-cols-2 lg:grid-cols-3">
           {EXPLORE.map((iso) => {
             const model = getIncomePage(iso);
             const c = getCountryByIso2(iso);
