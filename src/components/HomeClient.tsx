@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "@family/ui/Link";
 import { useGeoCountry } from "@/hooks/useGeoCountry";
 import { useDictionary, useLanguage } from "@/components/LanguageProvider";
@@ -17,7 +17,7 @@ import { HOME_COPY } from "@/lib/i18n/content/home-copy";
 import { HOME_BROADSHEET } from "@/lib/i18n/content/home-broadsheet";
 import { INCOME_CALC } from "@/lib/landings-i18n/income-calc";
 import { QUOTES } from "@/lib/quotes";
-import { HomeHero } from "@/components/home/HomeHero";
+import { HomeHero, type HeroState } from "@/components/home/HomeHero";
 import { BillionaireSection } from "@/features/billionaires";
 import { Chapter } from "@/components/home/Chapter";
 
@@ -33,6 +33,7 @@ interface HomeClientProps {
 /** Broadsheet home: hero + sentence calculator, charts, pull quote, billionaire slot, then short chapters. */
 export default function HomeClient({ topics }: HomeClientProps) {
   const geo = useGeoCountry();
+  const [hero, setHero] = useState<HeroState | null>(null);
   const t = useDictionary();
   const { locale } = useLanguage();
   const copy = HOME_COPY[locale];
@@ -43,9 +44,9 @@ export default function HomeClient({ topics }: HomeClientProps) {
 
   return (
     <main id="main" className="flex-1">
-      <HomeHero locale={locale} h1={t.home.h1} copy={bs} geo={geo} viewCountry={full} />
+      <HomeHero locale={locale} h1={t.home.h1} copy={bs} geo={geo} viewCountry={full} onHeroChange={setHero} />
       <PullQuote {...QUOTES.wir2022} sourceLabel={copy.sourceLabel} />
-      <BillionaireSection />
+      <BillionaireSection hero={hero ?? undefined} />
 
       <Chapter no="02" id="what-we-mean-by-poor" title={copy.poorHeading}>
         <p className="m-0 max-w-[62ch] text-lg leading-relaxed text-fg-muted">{copy.poor[0]}</p>
@@ -72,7 +73,7 @@ export default function HomeClient({ topics }: HomeClientProps) {
         </ul>
         <p className="mt-3 text-xs text-fg-subtle">{t.incomePage.statMedian}</p>
         <Link href={localePath(locale, "/compare-countries")} className="link-draw mt-4 inline-block text-sm font-semibold text-accent-text">
-          {t.home.compareAcrossCountriesCtaButton} →
+          {t.home.compareAcrossCountriesCtaButton}
         </Link>
       </Chapter>
 

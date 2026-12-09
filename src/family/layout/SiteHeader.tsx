@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "../ui/Link";
 import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "../brand/Wordmark";
 import { CHROME } from "../i18n/chrome";

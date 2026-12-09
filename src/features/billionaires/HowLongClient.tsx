@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import CountrySelector from "@/components/CountrySelector";
 import { useLanguage } from "@/components/LanguageProvider";
-import { ALL_COUNTRY_MAP } from "@/data/countries-extended";
+import { ALL_COUNTRIES, ALL_COUNTRY_MAP, GLOBAL_COUNTRY } from "@/data/countries-extended";
 import { formatCurrency, formatNumber } from "@/lib/format";
 import { interpolate } from "@/lib/i18n/dictionary";
 import { localizedCountryName } from "@family/i18n/countries";
 import FormattedNumber from "@family/ui/FormattedNumber";
+import { LOCALES } from "@family/i18n/locales";
 import { BILLIONAIRE_COPY } from "./copy";
 import { BILLIONAIRE_CITATION, richestFor } from "./data";
 import { funnyYearsLine } from "./funny";
@@ -31,6 +31,15 @@ export default function HowLongClient() {
   const [code, setCode] = useState("US");
   const [salary, setSalary] = useState("");
 
+  const bcp47 = LOCALES[locale].bcp47;
+  const options = useMemo(
+    () =>
+      [GLOBAL_COUNTRY, ...ALL_COUNTRIES]
+        .map((k) => ({ code: k.code, name: localizedCountryName(k.code, locale, k.name) }))
+        .sort((a, b) => a.name.localeCompare(b.name, bcp47)),
+    [locale, bcp47],
+  );
+
   const country = ALL_COUNTRY_MAP[code];
   const countryName = localizedCountryName(code, locale, country?.name ?? code);
   const richest = richestFor(code);
@@ -46,7 +55,17 @@ export default function HowLongClient() {
         <p className="mt-5 max-w-[46ch] text-lg leading-[1.45] text-fg-muted">{c.subtitle}</p>
       </header>
       <div className="mt-10 max-w-sm">
-        <CountrySelector selected={code} onSelect={setCode} />
+        <label htmlFor="country-select" className="block text-sm font-medium text-fg-subtle">{c.countryLabel}</label>
+        <select
+          id="country-select"
+          value={code}
+          onChange={(e) => setCode(e.target.value)}
+          className="mt-2 block w-full cursor-pointer appearance-none rounded-none border-0 border-b-2 border-accent bg-transparent px-0 py-2 pr-6 font-display text-2xl text-fg outline-none transition-colors focus:bg-accent-soft"
+        >
+          {options.map((o) => (
+            <option key={o.code} value={o.code} className="text-[#15171A]">{o.name}</option>
+          ))}
+        </select>
       </div>
       {!richest ? (
         <p className="mt-10 text-lg text-fg-muted">{interpolate(c.noData, { country: countryName })}</p>

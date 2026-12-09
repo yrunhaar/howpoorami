@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import Link from "@family/ui/Link";
 import { CountUp } from "@family/ui/motion/CountUp";
 import { RiseWords, toRiseWords } from "@family/ui/motion/RiseWords";
@@ -23,6 +23,15 @@ export interface HomeHeroProps {
   /** Detected country (null until hydrated). */
   readonly geo: string | null;
   readonly viewCountry: string;
+  /** Reports the calculator state (country, currency, local amount) so sibling sections follow the hero. */
+  readonly onHeroChange?: (state: HeroState) => void;
+}
+
+export interface HeroState {
+  readonly iso: string;
+  readonly currency: string;
+  /** Amount typed in the hero, in `currency`. */
+  readonly amount: number;
 }
 
 const DEFAULT_AMOUNT = 42000;
@@ -44,7 +53,7 @@ function currencyFor(iso: string): string {
 }
 
 /** Hero (H1, one line, sentence calculator) + live result, then the tabbed charts fed by the same state. */
-export function HomeHero({ locale, h1, copy, geo, viewCountry }: HomeHeroProps) {
+export function HomeHero({ locale, h1, copy, geo, viewCountry, onHeroChange }: HomeHeroProps) {
   const id = useId();
   const bcp47 = LOCALES[locale].bcp47;
   const [picked, setPicked] = useState<string | null>(null);
@@ -54,6 +63,9 @@ export function HomeHero({ locale, h1, copy, geo, viewCountry }: HomeHeroProps) 
   const model = getIncomePage(iso);
   const currency = currencyFor(iso);
   const usd = toUSD(amount, currency);
+  useEffect(() => {
+    onHeroChange?.({ iso, currency, amount });
+  }, [onHeroChange, iso, currency, amount]);
   const country = getCountryByIso2(iso);
   const name = country?.forms[locale].name ?? iso;
 

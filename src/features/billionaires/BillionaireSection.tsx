@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@family/ui/Link";
 import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useGeoCountry } from "@/hooks/useGeoCountry";
 import { ALL_COUNTRY_MAP } from "@/data/countries-extended";
 import { formatCurrency, formatNumber } from "@/lib/format";
+import { fromUSD, toUSD } from "@/lib/currency";
 import { interpolate } from "@/lib/i18n/dictionary";
 import { localePath } from "@family/i18n/urls";
 import { Reveal } from "@family/ui/motion/Reveal";
@@ -33,22 +34,26 @@ function useTicker(perSecond: number): number {
 interface Props {
   /** ISO2 of the visitor's country; its median income sets the years. Falls back to the detected country, then the US. */
   readonly countryCode?: string;
+  /** Hero calculator state: when present, its country, currency and income drive this section. */
+  readonly hero?: { readonly iso: string; readonly currency: string; readonly amount: number };
 }
 
 /** Broadsheet chapter: a big years figure, a log timeline, three comparisons on hairlines and a live ticker. */
-export default function BillionaireSection({ countryCode }: Props) {
+export default function BillionaireSection({ countryCode, hero }: Props) {
   const { locale } = useLanguage();
   const geo = useGeoCountry();
   const c = BILLIONAIRE_COPY[locale] ?? BILLIONAIRE_COPY.en;
-  const iso = countryCode ?? (geo && ALL_COUNTRY_MAP[geo] ? geo : "US");
-  const income = ALL_COUNTRY_MAP[iso]?.medianIncome ?? ALL_COUNTRY_MAP.US?.medianIncome ?? 1;
+  const iso = hero?.iso ?? countryCode ?? (geo && ALL_COUNTRY_MAP[geo] ? geo : "US");
+  const currency = hero?.currency ?? "USD";
+  // Income in USD drives the maths; amounts are shown in the hero currency.
+  const income = hero ? toUSD(hero.amount, currency) || 1 : (ALL_COUNTRY_MAP[iso]?.medianIncome ?? ALL_COUNTRY_MAP.US?.medianIncome ?? 1);
   const top = useMemo(() => BILLIONAIRES.slice(0, PICK), []);
   const [idx, setIdx] = useState(0);
   const who = top[idx] ?? top[0];
   const perSecond = who ? growthPerSecond(who.netWorth) : 0;
   const perSecondAll = top.reduce((sum, b) => sum + growthPerSecond(b.netWorth), 0);
   const ticked = useTicker(perSecondAll);
-  const usd = (v: number, compact = false) => formatCurrency(v, "USD", compact);
+  const usd = (v: number, compact = false) => formatCurrency(fromUSD(v, currency), currency, compact);
   if (!who) return null;
 
   const years = yearsToMatch(who.netWorth, income);

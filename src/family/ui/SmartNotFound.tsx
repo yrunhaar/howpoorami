@@ -106,10 +106,11 @@ export function SmartNotFound({ site, sisters }: SmartNotFoundProps) {
       <p className="text-hero-number text-accent-text" aria-hidden="true">404</p>
       <StateBlock
         kind="empty"
+        plain
         title={copy.title}
         body={copy.body}
         action={
-          <Link href={localePath(locale, "/")} className="inline-flex min-h-11 items-center rounded-sm bg-accent px-5 text-sm font-medium text-accent-fg hover:bg-accent-hover">
+          <Link href={localePath(locale, "/")} className="link-draw inline-flex min-h-11 items-center text-sm font-medium text-accent-text no-underline">
             {ui.backHome}
           </Link>
         }
@@ -122,7 +123,7 @@ export function SmartNotFound({ site, sisters }: SmartNotFoundProps) {
               <ul className="flex flex-wrap justify-center gap-3">
                 {links.map((l) => (
                   <li key={l.site}>
-                    <a href={l.url} className="inline-flex min-h-11 items-center rounded-sm border border-hairline px-4 hover:text-fg hover:underline">{l.brand}</a>
+                    <a href={l.url} className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-fg">{l.brand}</a>
                   </li>
                 ))}
               </ul>
