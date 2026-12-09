@@ -57,10 +57,7 @@ export function HomeHero({ locale, h1, copy, geo, viewCountry }: HomeHeroProps) 
         .sort((a, b) => a.name.localeCompare(b.name, bcp47)),
     [locale, bcp47],
   );
-  const compact = useMemo(
-    () => new Intl.NumberFormat(bcp47, { style: "currency", currency, notation: "compact", maximumFractionDigits: 0 }),
-    [bcp47, currency],
-  );
+  const compact = new Intl.NumberFormat(bcp47, { style: "currency", currency, notation: "compact", maximumFractionDigits: 0 });
   const pctFmt = useMemo(() => new Intl.NumberFormat(bcp47, { maximumFractionDigits: 1 }), [bcp47]);
   const grouped = useMemo(() => new Intl.NumberFormat(bcp47, { maximumFractionDigits: 0 }), [bcp47]);
 
@@ -76,10 +73,8 @@ export function HomeHero({ locale, h1, copy, geo, viewCountry }: HomeHeroProps) 
   const tier = result ? quipTier(result) : null;
   const source = model?.source === "pip-dist" ? "World Bank PIP" : "WID.world";
   const amountText = grouped.format(amount);
-  const symbol = useMemo(
-    () => new Intl.NumberFormat(bcp47, { style: "currency", currency, currencyDisplay: "narrowSymbol" }).formatToParts(0).find((p) => p.type === "currency")?.value ?? currency,
-    [bcp47, currency],
-  );
+  const symbol =
+    new Intl.NumberFormat(bcp47, { style: "currency", currency, currencyDisplay: "narrowSymbol" }).formatToParts(0).find((p) => p.type === "currency")?.value ?? currency;
   const fmtLocal = (n: number): string => compact.format(fromUSD(n, currency));
 
   return (
