@@ -3,15 +3,15 @@
   "source_id": "frankfurter-fx",
   "source_url": "https://frankfurter.dev/",
   "licence": "ECB reference rates, free reuse with attribution",
-  "retrieved_at": "2026-12-10",
-  "checked_at": "2026-12-10",
+  "retrieved_at": "2026-12-11",
+  "checked_at": "2026-12-11",
   "latest_year": 2026,
-  "vintage": "2026-12-10",
-  "sha256": "9f6dfa5051229e257e57b03b5235f31ee2fd3b6ead4b7c872ffd5338cf366351",
-  "snapshot_sha256": "2ef5a74166f6fe4540595a464263f8f7762152ac95264ff1d6fb66fcfc7715b1",
+  "vintage": "2026-12-11",
+  "sha256": "55d95368b2dc0b473dcd788c2ffb774b3a06579b874015e52fde6306099ea891",
+  "snapshot_sha256": "c402c17e74db827cf698a6409ea5453290a927f837851284655b6a7ab0a7070d",
   "rows": 30,
   "countries": 30,
   "schema_v": 1,
   "fetcher_v": 1,
-  "updated_at": "2026-12-10"
+  "updated_at": "2026-12-11"
 }
