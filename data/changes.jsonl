@@ -19,3 +19,4 @@
 {"date":"2026-12-14","dataset":"forbes-rtb","source_id":"forbes-rtb","vintage_from":"2026-12-13","vintage_to":"2026-12-14","kind":"new-vintage","changes":0,"rows":79}
 {"date":"2026-12-16","dataset":"frankfurter-fx","source_id":"frankfurter-fx","vintage_from":"2026-12-14","vintage_to":"2026-12-15","kind":"new-vintage","changes":29,"rows":30}
 {"date":"2026-12-16","dataset":"forbes-rtb","source_id":"forbes-rtb","vintage_from":"2026-12-14","vintage_to":"2026-12-16","kind":"new-vintage","changes":0,"rows":79}
+{"date":"2026-12-16","dataset":"frankfurter-fx","source_id":"frankfurter-fx","vintage_from":"2026-12-15","vintage_to":"2026-12-16","kind":"new-vintage","changes":29,"rows":30}
