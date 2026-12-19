@@ -3,15 +3,15 @@
   "source_id": "forbes-rtb",
   "source_url": "https://github.com/komed3/rtb-api",
   "licence": "MIT (komed3/rtb-api); underlying estimates by Forbes",
-  "retrieved_at": "2026-12-17",
-  "checked_at": "2026-12-17",
+  "retrieved_at": "2026-12-19",
+  "checked_at": "2026-12-19",
   "latest_year": 2026,
-  "vintage": "2026-12-17",
+  "vintage": "2026-12-19",
   "sha256": "6020fd023fc99763e02fa1ae27593275b6f3a918f6dcb5ed05daeabb1d599b7b",
-  "snapshot_sha256": "cca93c5c6cc70b457e7c53fc79fb4c9b9575d881ffbe3d8212d0c717fa9db5d8",
+  "snapshot_sha256": "d93fd621b133e78ce9ba006272012cd14d25ce26c2f0145ad05579ee93572eb4",
   "rows": 79,
   "countries": 79,
   "schema_v": 1,
   "fetcher_v": 1,
-  "updated_at": "2026-12-17"
+  "updated_at": "2026-12-19"
 }
