@@ -21,3 +21,9 @@
 {"date":"2026-12-16","dataset":"forbes-rtb","source_id":"forbes-rtb","vintage_from":"2026-12-14","vintage_to":"2026-12-16","kind":"new-vintage","changes":0,"rows":79}
 {"date":"2026-12-16","dataset":"frankfurter-fx","source_id":"frankfurter-fx","vintage_from":"2026-12-15","vintage_to":"2026-12-16","kind":"new-vintage","changes":29,"rows":30}
 {"date":"2026-12-17","dataset":"forbes-rtb","source_id":"forbes-rtb","vintage_from":"2026-12-16","vintage_to":"2026-12-17","kind":"new-vintage","changes":0,"rows":79}
+{"date":"2026-12-25","dataset":"wid-wealth","source_id":"wid-wealth","vintage_from":"y2024","vintage_to":"y2025","kind":"new-vintage","changes":3958,"rows":7309}
+{"date":"2026-12-25","dataset":"wid-income","source_id":"wid-income","vintage_from":"y2025","vintage_to":"y2025","kind":"revised","changes":1669,"rows":2480}
+{"date":"2026-12-25","dataset":"wid-fx-ppp","source_id":"wid-fx-ppp","vintage_from":"y2025","vintage_to":"y2025","kind":"revised","changes":8,"rows":3504}
+{"date":"2026-12-25","dataset":"wb-pop","source_id":"wb-pop","vintage_from":"y2025","vintage_to":"y2025","kind":"revised","changes":45,"rows":217}
+{"date":"2026-12-25","dataset":"frankfurter-fx","source_id":"frankfurter-fx","vintage_from":"2026-12-16","vintage_to":"2026-12-24","kind":"new-vintage","changes":29,"rows":30}
+{"date":"2026-12-25","dataset":"forbes-rtb","source_id":"forbes-rtb","vintage_from":"2026-12-17","vintage_to":"2026-12-25","kind":"new-vintage","changes":0,"rows":79}
